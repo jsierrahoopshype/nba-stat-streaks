@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "season": "2026-27",
  "page": "https://hoopsmatic.com/streaks-droughts/on-a-run.html",
  "count": 19,
@@ -58,6 +58,134 @@
   ]
  },
  "cards": [
+  {
+   "player_id": 1642845,
+   "name": "VJ Edgecombe",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/vj-edgecombe-1642845.html",
+   "team": "Philadelphia 76ers",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/philadelphia-76ers.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1642845-vj-edgecombe.webp",
+   "stat": "AST",
+   "stat_label": "assists",
+   "number": 5,
+   "label": "5+ assists",
+   "last10": [
+    {
+     "date": "2026-11-10",
+     "game_id": "22600212",
+     "opponent": "Boston Celtics",
+     "value": 5,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-12",
+     "game_id": "22600227",
+     "opponent": "Toronto Raptors",
+     "value": 8,
+     "minutes": 36,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-15",
+     "game_id": "22600236",
+     "opponent": "Indiana Pacers",
+     "value": 6,
+     "minutes": 30,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-16",
+     "game_id": "22600248",
+     "opponent": "Brooklyn Nets",
+     "value": 4,
+     "minutes": 33,
+     "cleared": false
+    },
+    {
+     "date": "2026-11-18",
+     "game_id": "22600261",
+     "opponent": "Orlando Magic",
+     "value": 6,
+     "minutes": 43,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-21",
+     "game_id": "22600274",
+     "opponent": "Milwaukee Bucks",
+     "value": 6,
+     "minutes": 37,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-23",
+     "game_id": "22600288",
+     "opponent": "Portland Trail Blazers",
+     "value": 7,
+     "minutes": 35,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-25",
+     "game_id": "22600055",
+     "opponent": "Miami Heat",
+     "value": 5,
+     "minutes": 35,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-27",
+     "game_id": "22600066",
+     "opponent": "Indiana Pacers",
+     "value": 7,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-28",
+     "game_id": "22600301",
+     "opponent": "Houston Rockets",
+     "value": 7,
+     "minutes": 31,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 5,
+     "games": 5,
+     "pct": 100
+    },
+    "l10": {
+     "hits": 9,
+     "games": 10,
+     "pct": 90
+    },
+    "l15": {
+     "hits": 10,
+     "games": 15,
+     "pct": 67
+    },
+    "season": {
+     "hits": 11,
+     "games": 20,
+     "pct": 55
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 10,
+    "hits": 2,
+    "pct": 20
+   },
+   "gap_points": 70,
+   "streak": 6,
+   "season_average": 4.5,
+   "pre_stretch_average": 2.9,
+   "note": "Edgecombe has reached 5 assists in 9 of his last 10 games. Earlier this season, that happened in 20% of his games."
+  },
   {
    "player_id": 1630558,
    "name": "Davion Mitchell",
@@ -184,7 +312,7 @@
    "streak": 0,
    "season_average": 16.9,
    "pre_stretch_average": 9.3,
-   "note": "Mitchell has reached 15 points in 8 of his last 10 games. Last season, that happened in 13% of his games."
+   "note": "8 of the last 10 at 15 or more points, up from a 13% clip last season."
   },
   {
    "player_id": 1630532,
@@ -199,14 +327,6 @@
    "number": 5,
    "label": "5+ assists",
    "last10": [
-    {
-     "date": "2026-11-05",
-     "game_id": "22600187",
-     "opponent": "Phoenix Suns",
-     "value": 15,
-     "minutes": 37,
-     "cleared": true
-    },
     {
      "date": "2026-11-07",
      "game_id": "22600193",
@@ -278,6 +398,14 @@
      "value": 6,
      "minutes": 37,
      "cleared": true
+    },
+    {
+     "date": "2026-11-28",
+     "game_id": "22600297",
+     "opponent": "Washington Wizards",
+     "value": 6,
+     "minutes": 30,
+     "cleared": true
     }
    ],
    "hit_rates": {
@@ -297,8 +425,8 @@
      "pct": 93
     },
     "season": {
-     "hits": 16,
-     "games": 17,
+     "hits": 17,
+     "games": 18,
      "pct": 94
     }
    },
@@ -309,10 +437,10 @@
     "pct": 27
    },
    "gap_points": 63,
-   "streak": 6,
-   "season_average": 8.1,
+   "streak": 7,
+   "season_average": 8.0,
    "pre_stretch_average": 3.4,
-   "note": "9 of the last 10 at 5 or more assists, up from a 27% clip last season."
+   "note": "Before this stretch he got to 5 assists in 27% of games last season. Now it is 9 out of 10."
   },
   {
    "player_id": 1630217,
@@ -327,14 +455,6 @@
    "number": 3,
    "label": "3+ 3-pointers",
    "last10": [
-    {
-     "date": "2026-11-02",
-     "game_id": "22600162",
-     "opponent": "Washington Wizards",
-     "value": 4,
-     "minutes": 36,
-     "cleared": true
-    },
     {
      "date": "2026-11-05",
      "game_id": "22600187",
@@ -406,18 +526,26 @@
      "value": 4,
      "minutes": 33,
      "cleared": true
+    },
+    {
+     "date": "2026-11-28",
+     "game_id": "22600297",
+     "opponent": "Washington Wizards",
+     "value": 1,
+     "minutes": 28,
+     "cleared": false
     }
    ],
    "hit_rates": {
     "l5": {
-     "hits": 5,
+     "hits": 4,
      "games": 5,
-     "pct": 100
+     "pct": 80
     },
     "l10": {
-     "hits": 10,
+     "hits": 9,
      "games": 10,
-     "pct": 100
+     "pct": 90
     },
     "l15": {
      "hits": 13,
@@ -426,8 +554,8 @@
     },
     "season": {
      "hits": 14,
-     "games": 16,
-     "pct": 88
+     "games": 17,
+     "pct": 82
     }
    },
    "baseline": {
@@ -436,11 +564,11 @@
     "hits": 33,
     "pct": 37
    },
-   "gap_points": 63,
-   "streak": 12,
-   "season_average": 4.2,
+   "gap_points": 53,
+   "streak": 0,
+   "season_average": 4.0,
    "pre_stretch_average": 2.2,
-   "note": "Before this stretch he got to 3 3-pointers in 37% of games last season. Now it is 10 out of 10."
+   "note": "He is averaging 4.3 3-pointers across the last 10, compared with 2.2 last season."
   },
   {
    "player_id": 1641710,
@@ -568,7 +696,7 @@
    "streak": 0,
    "season_average": 5.1,
    "pre_stretch_average": 3.5,
-   "note": "He is averaging 5.3 assists across the last 10, compared with 3.5 last season."
+   "note": "The high point so far: 8 assists against the Jazz on Nov 11."
   },
   {
    "player_id": 1630567,
@@ -696,7 +824,7 @@
    "streak": 5,
    "season_average": 25.5,
    "pre_stretch_average": 18.6,
-   "note": "This is his longest run of the season at 20+ points: 5 games and counting."
+   "note": "One miss in the last 10, and even that was 17 points on Nov 4."
   },
   {
    "player_id": 1641783,
@@ -711,14 +839,6 @@
    "number": 2,
    "label": "2+ 3-pointers",
    "last10": [
-    {
-     "date": "2026-11-01",
-     "game_id": "22600154",
-     "opponent": "Boston Celtics",
-     "value": 5,
-     "minutes": 35,
-     "cleared": true
-    },
     {
      "date": "2026-11-02",
      "game_id": "22600162",
@@ -790,6 +910,14 @@
      "value": 4,
      "minutes": 33,
      "cleared": true
+    },
+    {
+     "date": "2026-11-28",
+     "game_id": "22600297",
+     "opponent": "Washington Wizards",
+     "value": 6,
+     "minutes": 26,
+     "cleared": true
     }
    ],
    "hit_rates": {
@@ -809,9 +937,9 @@
      "pct": 93
     },
     "season": {
-     "hits": 14,
-     "games": 15,
-     "pct": 93
+     "hits": 15,
+     "games": 16,
+     "pct": 94
     }
    },
    "baseline": {
@@ -821,138 +949,10 @@
     "pct": 50
    },
    "gap_points": 50,
-   "streak": 13,
-   "season_average": 3.3,
+   "streak": 14,
+   "season_average": 3.4,
    "pre_stretch_average": 1.6,
-   "note": "The high point so far: 5 3-pointers against the Warriors on Nov 7."
-  },
-  {
-   "player_id": 1642845,
-   "name": "VJ Edgecombe",
-   "player_url": "https://hoopsmatic.com/streaks-droughts/players/vj-edgecombe-1642845.html",
-   "team": "Philadelphia 76ers",
-   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/philadelphia-76ers.html",
-   "position": "G",
-   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1642845-vj-edgecombe.webp",
-   "stat": "AST",
-   "stat_label": "assists",
-   "number": 5,
-   "label": "5+ assists",
-   "last10": [
-    {
-     "date": "2026-11-08",
-     "game_id": "22600196",
-     "opponent": "Chicago Bulls",
-     "value": 3,
-     "minutes": 34,
-     "cleared": false
-    },
-    {
-     "date": "2026-11-10",
-     "game_id": "22600212",
-     "opponent": "Boston Celtics",
-     "value": 5,
-     "minutes": 32,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-12",
-     "game_id": "22600227",
-     "opponent": "Toronto Raptors",
-     "value": 8,
-     "minutes": 36,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-15",
-     "game_id": "22600236",
-     "opponent": "Indiana Pacers",
-     "value": 6,
-     "minutes": 30,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-16",
-     "game_id": "22600248",
-     "opponent": "Brooklyn Nets",
-     "value": 4,
-     "minutes": 33,
-     "cleared": false
-    },
-    {
-     "date": "2026-11-18",
-     "game_id": "22600261",
-     "opponent": "Orlando Magic",
-     "value": 6,
-     "minutes": 43,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-21",
-     "game_id": "22600274",
-     "opponent": "Milwaukee Bucks",
-     "value": 6,
-     "minutes": 37,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-23",
-     "game_id": "22600288",
-     "opponent": "Portland Trail Blazers",
-     "value": 7,
-     "minutes": 35,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-25",
-     "game_id": "22600055",
-     "opponent": "Miami Heat",
-     "value": 5,
-     "minutes": 35,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-27",
-     "game_id": "22600066",
-     "opponent": "Indiana Pacers",
-     "value": 7,
-     "minutes": 32,
-     "cleared": true
-    }
-   ],
-   "hit_rates": {
-    "l5": {
-     "hits": 5,
-     "games": 5,
-     "pct": 100
-    },
-    "l10": {
-     "hits": 8,
-     "games": 10,
-     "pct": 80
-    },
-    "l15": {
-     "hits": 9,
-     "games": 15,
-     "pct": 60
-    },
-    "season": {
-     "hits": 10,
-     "games": 19,
-     "pct": 53
-    }
-   },
-   "baseline": {
-    "source": "last_season",
-    "games": 86,
-    "hits": 27,
-    "pct": 31
-   },
-   "gap_points": 49,
-   "streak": 5,
-   "season_average": 4.4,
-   "pre_stretch_average": 4.1,
-   "note": "That is a jump of 49 points in hit rate at 5+ assists compared with last season."
+   "note": "A perfect 10 for 10 at 2 or more 3-pointers."
   },
   {
    "player_id": 203507,
@@ -1080,7 +1080,7 @@
    "streak": 5,
    "season_average": 13.3,
    "pre_stretch_average": 10.2,
-   "note": "All five of his most recent games got there, and 8 of the last 10 did."
+   "note": "That is a jump of 48 points in hit rate at 12+ rebounds compared with last season."
   },
   {
    "player_id": 1630558,
@@ -1851,6 +1851,134 @@
    "note": "Before this stretch he got to 10 points in 51% of games last season. Now it is 9 out of 10."
   },
   {
+   "player_id": 1629675,
+   "name": "Naz Reid",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/naz-reid-1629675.html",
+   "team": "Charlotte Hornets",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/charlotte-hornets.html",
+   "position": "C-F",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1629675-naz-reid.webp",
+   "stat": "PTS",
+   "stat_label": "points",
+   "number": 15,
+   "label": "15+ points",
+   "last10": [
+    {
+     "date": "2026-11-04",
+     "game_id": "22600176",
+     "opponent": "Brooklyn Nets",
+     "value": 28,
+     "minutes": 36,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-06",
+     "game_id": "22600026",
+     "opponent": "Boston Celtics",
+     "value": 14,
+     "minutes": 25,
+     "cleared": false
+    },
+    {
+     "date": "2026-11-09",
+     "game_id": "22600204",
+     "opponent": "Cleveland Cavaliers",
+     "value": 25,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-12",
+     "game_id": "22600230",
+     "opponent": "Phoenix Suns",
+     "value": 16,
+     "minutes": 33,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-15",
+     "game_id": "22600238",
+     "opponent": "LA Clippers",
+     "value": 17,
+     "minutes": 27,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-17",
+     "game_id": "22600256",
+     "opponent": "Los Angeles Lakers",
+     "value": 23,
+     "minutes": 41,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-20",
+     "game_id": "22600043",
+     "opponent": "Atlanta Hawks",
+     "value": 12,
+     "minutes": 39,
+     "cleared": false
+    },
+    {
+     "date": "2026-11-23",
+     "game_id": "22600287",
+     "opponent": "Memphis Grizzlies",
+     "value": 24,
+     "minutes": 38,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-25",
+     "game_id": "22600056",
+     "opponent": "Chicago Bulls",
+     "value": 18,
+     "minutes": 35,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-28",
+     "game_id": "22600298",
+     "opponent": "Brooklyn Nets",
+     "value": 27,
+     "minutes": 38,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 4,
+     "games": 5,
+     "pct": 80
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 9,
+     "games": 15,
+     "pct": 60
+    },
+    "season": {
+     "hits": 12,
+     "games": 18,
+     "pct": 67
+    }
+   },
+   "baseline": {
+    "source": "last_season",
+    "games": 88,
+    "hits": 38,
+    "pct": 43
+   },
+   "gap_points": 37,
+   "streak": 3,
+   "season_average": 18.2,
+   "pre_stretch_average": 13.6,
+   "note": "He is averaging 20.4 points across the last 10, compared with 13.6 last season."
+  },
+  {
    "player_id": 1642849,
    "name": "Nolan Traore",
    "player_url": "https://hoopsmatic.com/streaks-droughts/players/nolan-traore-1642849.html",
@@ -1976,7 +2104,7 @@
    "streak": 0,
    "season_average": 12.9,
    "pre_stretch_average": 9.9,
-   "note": "He is averaging 14.2 points across the last 10, compared with 9.9 last season."
+   "note": "The high point so far: 23 points against the 76ers on Nov 16."
   },
   {
    "player_id": 1642264,
@@ -2104,7 +2232,7 @@
    "streak": 8,
    "season_average": 6.5,
    "pre_stretch_average": 5.0,
-   "note": "This is his longest run of the season at 5+ assists: 8 games and counting."
+   "note": "One miss in the last 10, and even that was 3 assists on Nov 11."
   },
   {
    "player_id": 1629680,
@@ -2232,135 +2360,7 @@
    "streak": 1,
    "season_average": 2.4,
    "pre_stretch_average": 2.3,
-   "note": "The high point so far: 4 steals against the Spurs on Nov 27."
-  },
-  {
-   "player_id": 1627783,
-   "name": "Pascal Siakam",
-   "player_url": "https://hoopsmatic.com/streaks-droughts/players/pascal-siakam-1627783.html",
-   "team": "Indiana Pacers",
-   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/indiana-pacers.html",
-   "position": "F",
-   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1627783-pascal-siakam.webp",
-   "stat": "3PM",
-   "stat_label": "3-pointers",
-   "number": 2,
-   "label": "2+ 3-pointers",
-   "last10": [
-    {
-     "date": "2026-11-07",
-     "game_id": "22600189",
-     "opponent": "Denver Nuggets",
-     "value": 2,
-     "minutes": 31,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-09",
-     "game_id": "22600207",
-     "opponent": "Dallas Mavericks",
-     "value": 5,
-     "minutes": 35,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-11",
-     "game_id": "22600217",
-     "opponent": "Washington Wizards",
-     "value": 2,
-     "minutes": 31,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-13",
-     "game_id": "22600034",
-     "opponent": "New York Knicks",
-     "value": 2,
-     "minutes": 31,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-15",
-     "game_id": "22600236",
-     "opponent": "Philadelphia 76ers",
-     "value": 0,
-     "minutes": 33,
-     "cleared": false
-    },
-    {
-     "date": "2026-11-18",
-     "game_id": "22600259",
-     "opponent": "Houston Rockets",
-     "value": 2,
-     "minutes": 32,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-20",
-     "game_id": "22600045",
-     "opponent": "Cleveland Cavaliers",
-     "value": 2,
-     "minutes": 29,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-22",
-     "game_id": "22600285",
-     "opponent": "New York Knicks",
-     "value": 3,
-     "minutes": 33,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-23",
-     "game_id": "22600289",
-     "opponent": "Oklahoma City Thunder",
-     "value": 2,
-     "minutes": 35,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-27",
-     "game_id": "22600066",
-     "opponent": "Philadelphia 76ers",
-     "value": 0,
-     "minutes": 24,
-     "cleared": false
-    }
-   ],
-   "hit_rates": {
-    "l5": {
-     "hits": 4,
-     "games": 5,
-     "pct": 80
-    },
-    "l10": {
-     "hits": 8,
-     "games": 10,
-     "pct": 80
-    },
-    "l15": {
-     "hits": 9,
-     "games": 15,
-     "pct": 60
-    },
-    "season": {
-     "hits": 11,
-     "games": 18,
-     "pct": 61
-    }
-   },
-   "baseline": {
-    "source": "last_season",
-    "games": 62,
-    "hits": 31,
-    "pct": 50
-   },
-   "gap_points": 30,
-   "streak": 0,
-   "season_average": 1.7,
-   "pre_stretch_average": 1.7,
-   "note": "That is a jump of 30 points in hit rate at 2+ 3-pointers compared with last season."
+   "note": "That is a jump of 30 points in hit rate at 3+ steals compared with last season."
   },
   {
    "player_id": 1628369,
