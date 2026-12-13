@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "current_season_year": 2026,
- "data_through": "2026-12-10",
+ "data_through": "2026-12-12",
  "floors": {
   "pts10": 10,
   "pts20": 5,
@@ -24,7 +24,7 @@
   "p20r10": 3,
   "p30r5a5": 3
  },
- "count": 214,
+ "count": 216,
  "streaks": [
   {
    "personId": 201142,
@@ -1515,6 +1515,18 @@
    "team": "Toronto"
   },
   {
+   "personId": 1629639,
+   "player": "Tyler Herro",
+   "slug": "tyler-herro-1629639",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 10,
+   "last_date": "2026-12-12",
+   "started": "2026-11-19",
+   "team": "Milwaukee"
+  },
+  {
    "personId": 1631094,
    "player": "Paolo Banchero",
    "slug": "paolo-banchero-1631094",
@@ -1633,6 +1645,18 @@
    "last_date": "2026-12-10",
    "started": "2026-11-01",
    "team": "Toronto"
+  },
+  {
+   "personId": 1629639,
+   "player": "Tyler Herro",
+   "slug": "tyler-herro-1629639",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 10,
+   "last_date": "2026-12-12",
+   "started": "2026-11-19",
+   "team": "Milwaukee"
   },
   {
    "personId": 1630162,
@@ -1923,6 +1947,18 @@
    "team": "LA Clippers"
   },
   {
+   "personId": 1642285,
+   "player": "Cam Spencer",
+   "slug": "cam-spencer-1642285",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 6,
+   "last_date": "2026-12-12",
+   "started": "2026-11-29",
+   "team": "Memphis"
+  },
+  {
    "personId": 1642843,
    "player": "Cooper Flagg",
    "slug": "cooper-flagg-1642843",
@@ -2031,6 +2067,18 @@
    "team": "LA Clippers"
   },
   {
+   "personId": 1642285,
+   "player": "Cam Spencer",
+   "slug": "cam-spencer-1642285",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 6,
+   "last_date": "2026-12-12",
+   "started": "2026-11-29",
+   "team": "Memphis"
+  },
+  {
    "personId": 1642843,
    "player": "Cooper Flagg",
    "slug": "cooper-flagg-1642843",
@@ -2137,18 +2185,6 @@
    "last_date": "2026-12-10",
    "started": "2026-11-29",
    "team": "Detroit"
-  },
-  {
-   "personId": 1642285,
-   "player": "Cam Spencer",
-   "slug": "cam-spencer-1642285",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "regular",
-   "length": 5,
-   "last_date": "2026-12-08",
-   "started": "2026-11-29",
-   "team": "Memphis"
   },
   {
    "personId": 1630183,
@@ -2317,18 +2353,6 @@
    "last_date": "2026-12-10",
    "started": "2026-11-29",
    "team": "Detroit"
-  },
-  {
-   "personId": 1642285,
-   "player": "Cam Spencer",
-   "slug": "cam-spencer-1642285",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "combined",
-   "length": 5,
-   "last_date": "2026-12-08",
-   "started": "2026-11-29",
-   "team": "Memphis"
   },
   {
    "personId": 1630183,

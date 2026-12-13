@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "season": "2026-27",
  "page": "https://hoopsmatic.com/streaks-droughts/on-a-run.html",
- "count": 11,
+ "count": 13,
  "rules": {
   "window": 10,
   "min_hits": 8,
@@ -1465,6 +1465,262 @@
    "season_average": 1.9,
    "pre_stretch_average": 1.9,
    "note": "White has reached 2 3-pointers in 8 of his last 10 games. Earlier this season, that happened in 46% of his games."
+  },
+  {
+   "player_id": 1642276,
+   "name": "Kel'el Ware",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/kelel-ware-1642276.html",
+   "team": "Milwaukee Bucks",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/milwaukee-bucks.html",
+   "position": "C",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1642276-kelel-ware.webp",
+   "stat": "REB",
+   "stat_label": "rebounds",
+   "number": 8,
+   "label": "8+ rebounds",
+   "last10": [
+    {
+     "date": "2026-11-21",
+     "game_id": "22600274",
+     "opponent": "Philadelphia 76ers",
+     "value": 8,
+     "minutes": 21,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-23",
+     "game_id": "22600290",
+     "opponent": "Toronto Raptors",
+     "value": 3,
+     "minutes": 23,
+     "cleared": false
+    },
+    {
+     "date": "2026-11-25",
+     "game_id": "22600060",
+     "opponent": "Brooklyn Nets",
+     "value": 14,
+     "minutes": 22,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-27",
+     "game_id": "22600065",
+     "opponent": "Detroit Pistons",
+     "value": 7,
+     "minutes": 19,
+     "cleared": false
+    },
+    {
+     "date": "2026-11-28",
+     "game_id": "22600300",
+     "opponent": "Oklahoma City Thunder",
+     "value": 13,
+     "minutes": 30,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-30",
+     "game_id": "22600317",
+     "opponent": "San Antonio Spurs",
+     "value": 11,
+     "minutes": 29,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-02",
+     "game_id": "22600331",
+     "opponent": "New York Knicks",
+     "value": 13,
+     "minutes": 29,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-06",
+     "game_id": "22601206",
+     "opponent": "Utah Jazz",
+     "value": 9,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601221",
+     "opponent": "Toronto Raptors",
+     "value": 10,
+     "minutes": 27,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600341",
+     "opponent": "Memphis Grizzlies",
+     "value": 9,
+     "minutes": 26,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 5,
+     "games": 5,
+     "pct": 100
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 9,
+     "games": 15,
+     "pct": 60
+    },
+    "season": {
+     "hits": 14,
+     "games": 26,
+     "pct": 54
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 13,
+    "hits": 6,
+    "pct": 46
+   },
+   "gap_points": 34,
+   "streak": 6,
+   "season_average": 7.7,
+   "pre_stretch_average": 7.5,
+   "note": "Before this stretch he got to 8 rebounds in 46% of games earlier this season. Now it is 8 out of 10."
+  },
+  {
+   "player_id": 1629639,
+   "name": "Tyler Herro",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/tyler-herro-1629639.html",
+   "team": "Milwaukee Bucks",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/milwaukee-bucks.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1629639-tyler-herro.webp",
+   "stat": "3PM",
+   "stat_label": "3-pointers",
+   "number": 3,
+   "label": "3+ 3-pointers",
+   "last10": [
+    {
+     "date": "2026-11-19",
+     "game_id": "22600271",
+     "opponent": "Portland Trail Blazers",
+     "value": 4,
+     "minutes": 30,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-21",
+     "game_id": "22600274",
+     "opponent": "Philadelphia 76ers",
+     "value": 7,
+     "minutes": 39,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-23",
+     "game_id": "22600290",
+     "opponent": "Toronto Raptors",
+     "value": 4,
+     "minutes": 36,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-25",
+     "game_id": "22600060",
+     "opponent": "Brooklyn Nets",
+     "value": 3,
+     "minutes": 36,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-27",
+     "game_id": "22600065",
+     "opponent": "Detroit Pistons",
+     "value": 2,
+     "minutes": 35,
+     "cleared": false
+    },
+    {
+     "date": "2026-11-30",
+     "game_id": "22600317",
+     "opponent": "San Antonio Spurs",
+     "value": 2,
+     "minutes": 31,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-02",
+     "game_id": "22600331",
+     "opponent": "New York Knicks",
+     "value": 3,
+     "minutes": 35,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-06",
+     "game_id": "22601206",
+     "opponent": "Utah Jazz",
+     "value": 4,
+     "minutes": 29,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601221",
+     "opponent": "Toronto Raptors",
+     "value": 5,
+     "minutes": 38,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600341",
+     "opponent": "Memphis Grizzlies",
+     "value": 3,
+     "minutes": 31,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 4,
+     "games": 5,
+     "pct": 80
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 8,
+     "games": 15,
+     "pct": 53
+    },
+    "season": {
+     "hits": 15,
+     "games": 24,
+     "pct": 62
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 14,
+    "hits": 7,
+    "pct": 50
+   },
+   "gap_points": 30,
+   "streak": 4,
+   "season_average": 3.0,
+   "pre_stretch_average": 2.5,
+   "note": "He is averaging 3.7 3-pointers across the last 10, compared with 2.5 earlier this season."
   }
  ]
 }
