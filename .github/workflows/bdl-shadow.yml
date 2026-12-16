@@ -1,0 +1,80 @@
+name: BDL shadow test
+
+# Ball Don't Lie 7-day trial (ends 2026-12-23): pulls the 2026-27 regular-season
+# player box scores from BDL and compares them with the box lines the live Stat
+# Streaks pipeline uses. Side experiment only: it reads nothing the site builds
+# from, and commits ONLY data/bdl-shadow/ (never pages, data the site reads, or
+# the sitemap). Daily at 11:00 UTC, by hand from the Actions tab, and once when
+# its own files change on main (so merging it starts the first run).
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/bdl-shadow.yml
+      - scripts/bdl_shadow_fetch.py
+      - scripts/bdl_shadow_compare.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bdl-shadow
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Trial still running?
+        id: trial
+        run: |
+          # The trial key stops working after 2026-12-23; skip quietly after that.
+          if [ "$(date -u +%Y%m%d)" -gt 20261224 ]; then
+            echo "::notice::Ball Don't Lie trial has ended; nothing to do."
+            echo "over=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.trial.outputs.over != '1'
+
+      - uses: actions/setup-python@v5
+        if: steps.trial.outputs.over != '1'
+        with:
+          python-version: "3.13"
+
+      # Standard library only: no packages installed.
+      - name: Fetch from Ball Don't Lie
+        if: steps.trial.outputs.over != '1'
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_fetch.py
+
+      - name: Compare with the live pipeline's data
+        if: steps.trial.outputs.over != '1'
+        run: python scripts/bdl_shadow_compare.py
+
+      - name: Commit ONLY data/bdl-shadow/
+        if: steps.trial.outputs.over != '1'
+        run: |
+          git config user.name  "nba-streaks-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # data/* is gitignored, so -f is needed for this one folder.
+          git add -f -A -- data/bdl-shadow
+          staged="$(git diff --cached --name-only)"
+          if echo "$staged" | grep -v '^$' | grep -qvE '^data/bdl-shadow/[^/]+$'; then
+            echo "::error::Out-of-scope file staged; refusing to commit."
+            exit 1
+          fi
+          if [ -z "$staged" ]; then echo "No changes."; exit 0; fi
+          git commit -q -m "BDL shadow test: fetch + compare ($(date -u +%Y-%m-%d))"
+          # The nightly streak job may push in between: rebase our one commit and retry.
+          for i in 1 2 3 4; do
+            if git push; then exit 0; fi
+            sleep $((i * 10))
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Push failed 4 times."; exit 1
