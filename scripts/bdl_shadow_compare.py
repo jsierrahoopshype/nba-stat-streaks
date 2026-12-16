@@ -25,6 +25,7 @@ import os
 import re
 import csv
 import json
+import time
 import argparse
 import datetime
 import unicodedata
@@ -196,14 +197,24 @@ def history_verdict(seasons, row_ratio):
 
 
 # --------------------------------------------------------------------------- #
-# Official NBA data (cdn.nba.com): schedule + box scores. Fetched from the Actions
-# runner; any failure is reported in COMPARE.md instead of stopping the run.
+# Reference data for the missing-games and 10-mismatch checks. First choice is the
+# official NBA feed on cdn.nba.com. cdn.nba.com refuses GitHub's runners (HTTP 403),
+# so when it does, the checks use ESPN's public API instead and COMPARE.md says so:
+# ESPN is a cross-check, NOT the official record. Any failure is reported in the
+# file instead of stopping the run.
 # --------------------------------------------------------------------------- #
 SCHEDULE_URL = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
 BOX_URL = "https://cdn.nba.com/static/json/liveData/boxscore/boxscore_{gid}.json"
-OFFICIAL_STATS = [("pts", "PTS", "points"), ("reb", "REB", "reboundsTotal"), ("ast", "AST", "assists"),
-                  ("stl", "STL", "steals"), ("blk", "BLK", "blocks"), ("fg3m", "FG3M", "threePointersMade")]
+ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={d}"
+ESPN_SUM = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}"
+ESPN_ABBR = {"SA": "SAS", "GS": "GSW", "NY": "NYK", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS"}
+CUP_FINAL = "NBA Cup Championship"
+# stat key -> (live column, cdn.nba.com field, ESPN box label)
+REF_STATS = {"pts": ("PTS", "points", "PTS"), "reb": ("REB", "reboundsTotal", "REB"), "ast": ("AST", "assists", "AST"),
+             "stl": ("STL", "steals", "STL"), "blk": ("BLK", "blocks", "BLK"), "fg3m": ("FG3M", "threePointersMade", None),
+             "min": ("MIN", "minutes", "MIN")}
 CHECK_QUOTA = [("pts", 2), ("min", 2), ("reb", 2), ("stl", 2), ("ast", 1), ("blk", 1)]   # = 10 player-games
+OFFICIAL, ESPN = "cdn.nba.com (official NBA)", "ESPN public API (cross-check, not official)"
 
 
 def get_json(url):
@@ -224,128 +235,184 @@ def official_minutes(v):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
-def schedule_games():
-    """{(date, home, away): game dict} for the season, or (None, error)."""
+def reference_schedule(first_date, last_date):
+    """(games, source, notes). games = {(date, home, away): {"id", "counts", "label", "final"}}."""
     js, err = get_json(SCHEDULE_URL)
-    if err:
-        return None, err
-    out = {}
-    for gd in js["leagueSchedule"]["gameDates"]:
-        for g in gd["games"]:
-            d = (g.get("gameDateEst") or "")[:10]
-            out[(d, g["homeTeam"]["teamTricode"], g["awayTeam"]["teamTricode"])] = g
-    return out, None
+    if js:
+        out = {}
+        for gd in js["leagueSchedule"]["gameDates"]:
+            for g in gd["games"]:
+                k = ((g.get("gameDateEst") or "")[:10], g["homeTeam"]["teamTricode"], g["awayTeam"]["teamTricode"])
+                # Game ids starting 002 count in regular-season stats (Cup group and knockout games
+                # included); the Cup final has its own 006 id and does not count.
+                out[k] = {"id": g["gameId"], "counts": str(g["gameId"]).startswith("002"),
+                          "final": g.get("gameStatus") == 3,
+                          "label": " / ".join(x for x in (g.get("gameLabel"), g.get("gameSubLabel")) if x)}
+        return out, OFFICIAL, []
+    notes = [f"cdn.nba.com schedule refused ({err})"]
+    out, d = {}, datetime.date.fromisoformat(first_date)
+    end = datetime.date.fromisoformat(last_date)
+    while d <= end:
+        sb, e2 = get_json(ESPN_SB.format(d=d.strftime("%Y%m%d")))
+        if sb is None:
+            notes.append(f"ESPN scoreboard {d} failed ({e2})")
+        for ev in (sb or {}).get("events", []):
+            c = ev["competitions"][0]
+            t = {x["homeAway"]: ESPN_ABBR.get(x["team"]["abbreviation"], x["team"]["abbreviation"]) for x in c["competitors"]}
+            label = " / ".join(n.get("headline", "") for n in c.get("notes", []) if n.get("headline"))
+            # ESPN files the Cup final as regular season (type 2); the NBA does not count it.
+            out[(d.isoformat(), t["home"], t["away"])] = {
+                "id": ev["id"], "final": bool(c["status"]["type"].get("completed")), "label": label,
+                "counts": ev.get("season", {}).get("type") == 2 and CUP_FINAL not in label}
+        d += datetime.timedelta(days=1)
+        time.sleep(0.3)
+    return out, ESPN, notes
 
 
 def pick_checks(mismatches):
-    """10 mismatched player-games: a quota per stat, spread across the season, no repeats."""
+    """10 mismatched player-games: a quota per stat, spread evenly across the season, no repeats."""
     chosen, seen = [], set()
     for stat, n in CHECK_QUOTA:
         rows = sorted([m for m in mismatches if m[3] == stat and (m[0], m[1]) not in seen], key=lambda m: (m[0], m[1]))
         if not rows:
             continue
-        step = max(1, len(rows) // n)
-        for m in rows[::step][:n]:
+        idx = [len(rows) // 2] if n == 1 else sorted({round(i * (len(rows) - 1) / (n - 1)) for i in range(n)})
+        for m in [rows[i] for i in idx]:
             seen.add((m[0], m[1])); chosen.append(m)
     return chosen
 
 
-def official_check(chosen, pair_by_key):
-    """For each chosen player-game, the official cdn.nba.com numbers next to live and BDL."""
-    results, boxes = [], {}
-    for k, name, team, stat, lv, bv in chosen:
-        l, b = pair_by_key[(k, name)]
+def _ref_line(k, l, sched, source, cache):
+    """(stats dict, None) for one live line from the reference source, or (None, error)."""
+    if source == OFFICIAL:
         gid = l["GAME_ID"]
-        if gid not in boxes:
-            boxes[gid] = get_json(BOX_URL.format(gid=gid))
-        js, err = boxes[gid]
+        if gid not in cache:
+            cache[gid] = get_json(BOX_URL.format(gid=gid))
+        js, err = cache[gid]
         if err:
-            results.append({"k": k, "name": name, "team": team, "stat": stat, "error": err}); continue
+            return None, err
         g = js["game"]
         pl = next((p for t in (g["homeTeam"], g["awayTeam"]) for p in t.get("players", [])
                    if str(p.get("personId")) == str(l["PLAYER_ID"])), None)
         if pl is None:
-            results.append({"k": k, "name": name, "team": team, "stat": stat, "error": "player not in box score"}); continue
+            return None, "player not in box score"
         st = pl.get("statistics", {})
+        out = {s: st.get(f) for s, (_, f, _) in REF_STATS.items() if s != "min"}
+        out["min"] = official_minutes(st.get("minutes"))        # (mm, ss)
+        return out, None
+    g = sched.get(k)
+    if not g:
+        return None, "game not found on ESPN"
+    if g["id"] not in cache:
+        cache[g["id"]] = get_json(ESPN_SUM.format(eid=g["id"]))
+    js, err = cache[g["id"]]
+    if err:
+        return None, err
+    want = norm(l["PLAYER_NAME"]).split()
+    for team in js.get("boxscore", {}).get("players", []):
+        st = team["statistics"][0]
+        labels = st.get("labels", [])
+        for a in st.get("athletes", []):
+            n = norm(a["athlete"].get("displayName", "")).split()
+            if n == want or (n[-1:] == want[-1:] and n[:1] and want[:1] and n[0][0] == want[0][0]):
+                if not a.get("stats"):
+                    return None, "no stat line on ESPN"
+                val = lambda lab: as_int(a["stats"][labels.index(lab)]) if lab in labels else None
+                out = {s: val(e) for s, (_, _, e) in REF_STATS.items() if e and s != "min"}
+                out["min"] = (val("MIN"), None)                   # ESPN: whole minutes, rounded
+                return out, None
+    return None, "player not found on ESPN"
+
+
+def reference_check(chosen, pair_by_key, sched, source):
+    results, cache = [], {}
+    for k, name, team, stat, lv, bv in chosen:
+        l, b = pair_by_key[(k, name)]
+        ref, err = _ref_line(k, l, sched, source, cache)
+        if err or (stat != "min" and ref.get(stat) is None):
+            results.append({"k": k, "name": name, "stat": stat, "error": err or "stat not on reference"}); continue
         if stat == "min":
-            om = official_minutes(st.get("minutes"))
-            off = f"{om[0]}:{om[1]:02d}" if om else None
-            live_ok = om is not None and as_int(l["MIN"]) == om[0]
+            om = ref["min"]
+            if not om or om[0] is None:
+                results.append({"k": k, "name": name, "stat": stat, "error": "no minutes"}); continue
             bt = str(b["min"] or "")
-            bm = official_minutes("PT" + bt.replace(":", "M") + "S") if ":" in bt else (as_int(bt), None)
-            bdl_ok = om is not None and bm is not None and bm[0] == om[0] and (bm[1] is None or bm[1] == om[1])
+            bmm = (as_int(bt.split(":")[0]), as_int(bt.split(":")[1])) if ":" in bt else (as_int(bt), None)
+            if om[1] is None:   # ESPN: whole minutes, rounded; compare BDL rounded, live as-is
+                off = str(om[0])
+                live_ok = as_int(l["MIN"]) == om[0]
+                bdl_ok = bdl_minutes(b["min"])[1] == om[0]
+            else:               # official: mm:ss; live whole minutes = truncated, BDL to the second
+                off = f"{om[0]}:{om[1]:02d}"
+                live_ok = as_int(l["MIN"]) == om[0]
+                bdl_ok = bmm[0] == om[0] and (bmm[1] is None or bmm[1] == om[1])
             lshow, bshow = l["MIN"], b["min"]
         else:
-            col = next(c for sk, _, c in OFFICIAL_STATS if sk == stat)
-            lk = next(c for sk, c, _ in OFFICIAL_STATS if sk == stat)
-            off = st.get(col)
-            live_ok, bdl_ok = as_int(l[lk]) == off, as_int(b[stat]) == off
-            lshow, bshow = l[lk], b[stat]
-        verdict = ("both" if live_ok and bdl_ok else "live" if live_ok else "BDL" if bdl_ok else "neither")
-        results.append({"k": k, "name": name, "team": team, "stat": stat, "gid": gid,
-                        "live": lshow, "bdl": bshow, "official": off, "match": verdict})
+            off = ref[stat]
+            live_ok, bdl_ok = as_int(l[REF_STATS[stat][0]]) == off, as_int(b[stat]) == off
+            lshow, bshow = l[REF_STATS[stat][0]], b[stat]
+        verdict = "both" if live_ok and bdl_ok else "live" if live_ok else "BDL" if bdl_ok else "neither"
+        results.append({"k": k, "name": name, "stat": stat, "live": lshow, "bdl": bshow, "ref": off, "match": verdict})
     return results
 
 
-def official_sections(checks, sched, sched_err, lg, bdl_only_games, live_last, gname):
-    L = ["## Missing games, checked against the official NBA schedule\n"]
-    if sched is None:
-        L.append(f"Could not read the official schedule from cdn.nba.com ({sched_err}), so this check did not run.\n")
-    else:
-        # Regular-season stats = game ids starting 002 (NBA Cup group and knockout games before the
-        # final included; the Cup final is 006 and does not count). Final games only (status 3).
-        rs = {k: g for k, g in sched.items() if str(g["gameId"]).startswith("002") and g.get("gameStatus") == 3
-              and k[0] <= live_last}
-        miss = sorted(k for k in rs if k not in lg)
-        extra = sorted(k for k in lg if k not in rs)
-        L.append(f"Official schedule: {len(rs)} final games through {live_last} that count in regular-season stats "
-                 f"(game id 002...). The live file has {len(lg)}.\n")
-        L.append(f"**Counting games the live data is missing: {len(miss)}**\n")
-        if miss:
-            L.append("| Date | Game | NBA game id | Label | Sub-label | In BDL? |\n|---|---|---|---|---|---|")
-            for k in miss:
-                g = rs[k]
-                L.append(f"| {k[0]} | {k[2]} @ {k[1]} | {g['gameId']} | {g.get('gameLabel') or ''} | "
-                         f"{g.get('gameSubLabel') or ''} | {'yes' if k in bdl_only_games else 'no'} |")
-            L.append("")
-        if extra:
-            L.append(f"Live games not found as final 002 games on the schedule ({len(extra)}): "
-                     + ", ".join(gname(k) for k in extra) + "\n")
-        for k in bdl_only_games:
-            g = sched.get(k)
-            if g:
-                L.append(f"BDL-only game {gname(k)}: official game id {g['gameId']}, status {g.get('gameStatus')}, "
-                         f"label \"{g.get('gameLabel') or ''}\" / \"{g.get('gameSubLabel') or ''}\", "
-                         f"counts in regular-season stats: **{'yes' if str(g['gameId']).startswith('002') else 'no'}**.\n")
-                box, err = get_json(BOX_URL.format(gid=g["gameId"]))
-                if box:
-                    n = sum(len(t.get("players", [])) for t in (box["game"]["homeTeam"], box["game"]["awayTeam"]))
-                    L.append(f"Its official box score is on cdn.nba.com ({n} player lines, final score "
-                             f"{box['game']['awayTeam']['score']}-{box['game']['homeTeam']['score']}).\n")
-                else:
-                    L.append(f"Its official box score could not be read ({err}).\n")
-            else:
-                L.append(f"BDL-only game {gname(k)} is not on the official schedule.\n")
+def official_sections(checks, sched, source, ref_notes, lg, bdl_only_games, live_first, live_last, gname):
+    L = ["## Missing games, checked against the schedule\n"]
+    L.append(f"Reference: **{source}**." + (f" ({'; '.join(ref_notes[:3])}.)" if ref_notes else "") + "\n")
+    if source == ESPN:
+        L.append("cdn.nba.com refuses requests from GitHub's runners, so this uses ESPN's public scoreboard as a "
+                 "stand-in. ESPN files the NBA Cup final as a regular-season game; it is excluded here because the "
+                 "NBA does not count it in regular-season stats.\n")
+    rs = {k: g for k, g in sched.items() if g["counts"] and g["final"] and live_first <= k[0] <= live_last}
+    miss = sorted(k for k in rs if k not in lg)
+    extra = sorted(k for k in lg if k not in rs)
+    L.append(f"Final games from {live_first} through {live_last} that count in regular-season stats: **{len(rs)}**. "
+             f"The live file has {len(lg)}.\n")
+    L.append(f"**Counting games the live data is missing: {len(miss)}**" + (":" if miss else ".") + "\n")
+    if miss:
+        L.append("| Date | Game | Game id | Label | In BDL? |\n|---|---|---|---|---|")
+        for k in miss:
+            L.append(f"| {k[0]} | {k[2]} @ {k[1]} | {rs[k]['id']} | {rs[k]['label']} | {'yes' if k in bdl_only_games else 'no'} |")
+        L.append("")
+    if extra:
+        L.append(f"Live games not found as counting games on the reference ({len(extra)}): "
+                 + ", ".join(gname(k) for k in extra) + "\n")
+    for k in bdl_only_games:
+        g = sched.get(k)
+        if not g:
+            L.append(f"BDL-only game {gname(k)}: not found on the reference schedule.\n"); continue
+        L.append(f"BDL-only game **{gname(k)}**: a real game (id {g['id']}, label \"{g['label'] or 'none'}\", "
+                 f"{'final' if g['final'] else 'not final'}). Counts in regular-season stats: "
+                 f"**{'yes' if g['counts'] else 'no'}**.")
+        if not g["counts"]:
+            L[-1] += (" The live data is right to leave it out. BDL's default `/v1/stats` season pull includes it "
+                     "(with `postseason: false`), so a pipeline built on BDL would have to drop it, for example "
+                     "with `season_type=regular`.\n")
+        else:
+            L[-1] += " The live data should have it: worth checking upstream (nba-editorial-bots).\n"
 
-    L.append("## 10 mismatches checked against the official box score\n")
-    L.append("Ten of the mismatched player-games (a fixed number per stat, spread across the season), checked "
-             "against the current box score on cdn.nba.com. Minutes: the live file has whole minutes, so it counts "
-             "as matching when it equals the official whole minutes; BDL must match to the second when it has seconds.\n")
+    L.append("## 10 mismatches checked against a reference box score\n")
+    L.append(f"Reference: **{source}**. Ten of the mismatched player-games (a fixed number per stat, spread evenly "
+             "across the season). Minutes: the live file has whole minutes. Against the official feed (mm:ss) the "
+             "live value must equal the whole minutes and BDL must match to the second; ESPN shows rounded whole "
+             "minutes, so there BDL's minutes are rounded before comparing.\n")
+    if source == ESPN:
+        L.append("ESPN is not the official record and can itself lag or lead an NBA stat correction, so treat this "
+                 "as a pointer, not a verdict.\n")
     if not checks:
         L.append("No mismatches to check.\n")
         return L
-    L.append("| Game | Player | Stat | Live | BDL | Official | Matches official |\n|---|---|---|---|---|---|---|")
+    L.append("| Game | Player | Stat | Live | BDL | Reference | Matches reference |\n|---|---|---|---|---|---|---|")
     tally = Counter()
     for c in checks:
         if "error" in c:
-            L.append(f"| {gname(c['k'])} | {c['name']} | {STAT_LABEL[c['stat']]} | | | not read ({c['error']}) | |")
             tally["not checked"] += 1
+            L.append(f"| {gname(c['k'])} | {c['name']} | {STAT_LABEL[c['stat']]} | | | not read ({c['error']}) | |")
             continue
         tally[c["match"]] += 1
         L.append(f"| {gname(c['k'])} | {c['name']} | {STAT_LABEL[c['stat']]} | {c['live']} | {c['bdl']} | "
-                 f"{c['official']} | **{c['match']}** |")
+                 f"{c['ref']} | **{c['match']}** |")
     L.append("")
-    L.append("Result: " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items(), key=lambda x: -x[1])) + ".\n")
+    L.append("Result: " + ", ".join(f"{k} {v}" for k, v in sorted(tally.items(), key=lambda x: (-x[1], x[0]))) + ".\n")
     return L
 
 
@@ -439,8 +506,9 @@ def main():
         f.write("\n")
 
     pair_by_key = {(k, l["PLAYER_NAME"]): (l, b) for k, l, b in pairs}
-    checks = official_check(pick_checks(mismatches), pair_by_key)
-    sched, sched_err = schedule_games()
+    live_first = min(k[0] for k in lg) if lg else ""
+    sched, ref_source, ref_notes = reference_schedule(live_first, live_last)
+    checks = reference_check(pick_checks(mismatches), pair_by_key, sched, ref_source)
 
     live_pg_in_range = sum(len(lg[k]["lines"]) for k in lg if in_range(k))
     pct = lambda n, d: f"{100.0 * n / d:.2f}%" if d else "n/a"
@@ -513,12 +581,8 @@ def main():
              (", ".join(gname(k) for k in live_only_games) or "none") + "\n")
     L.append(f"In BDL but not the live file ({len(bdl_only_games)}): " +
              (", ".join(gname(k) for k in bdl_only_games) or "none") + "\n")
-    lone = [k for k in bdl_only_games if k[0] not in live_dates]
-    if lone:
-        L.append("Note: the live file has no games at all on " + ", ".join(sorted({k[0] for k in lone})) +
-                 ". A lone December game is most likely an NBA Cup knockout game. Cup knockout games before the "
-                 "final count in regular-season stats, so if that is what it is, the live season file is missing "
-                 "it and that is worth checking upstream (nba-editorial-bots).\n")
+    if bdl_only_games:
+        L.append("See \"Missing games, checked against the schedule\" below for what the BDL-only game is.\n")
 
     L.append(f"## Players missing on one side (in matched games)\n")
     L.append(f"Live line with no BDL line ({len(live_only_p)}):\n")
@@ -537,7 +601,7 @@ def main():
         L.append("None.")
     L.append("")
 
-    L += official_sections(checks, sched, sched_err, lg, bdl_only_games, live_last, gname)
+    L += official_sections(checks, sched, ref_source, ref_notes, lg, bdl_only_games, live_first, live_last, gname)
 
     L.append("## Could the historical streaks and droughts come from Ball Don't Lie?\n")
     if hist:
