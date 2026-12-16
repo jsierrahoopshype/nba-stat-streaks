@@ -1,0 +1,105 @@
+name: BDL switch compare
+
+# Before (and whenever the Ball Don't Lie code changes): pull 2026-27 from Ball Don't
+# Lie, build the section from it, and compare with the live build on main
+# (scripts/bdl_switch_compare.py). The report goes to the run summary and, on a pull
+# request, to a PR comment. Commits nothing. Raw BDL data stays in data/bdl-cache/
+# (actions/cache), never committed or uploaded; the artifact holds the report and the
+# id maps (ids and names only), after the key guard.
+on:
+  pull_request:
+    paths:
+      - bdl_season.py
+      - scripts/bdl_switch_compare.py
+      - .github/workflows/bdl-switch-compare.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: bdl-switch-compare
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    # never for pull requests from forks (no key there, and none should be offered)
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out main (the live build) into live/
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install deps
+        run: pip install pandas==3.0.5 numpy==2.5.3
+
+      - name: Restore the Ball Don't Lie cache (never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/bdl-cache
+          key: bdl-season-v1-${{ github.run_id }}
+          restore-keys: bdl-season-v1-
+
+      - name: Pull from Ball Don't Lie
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python bdl_season.py
+
+      - name: Key guard on the pulled data
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+
+      - name: Save the Ball Don't Lie cache (never committed)
+        uses: actions/cache/save@v4
+        with:
+          path: data/bdl-cache
+          key: bdl-season-v1-${{ github.run_id }}
+
+      - name: Build from BDL and compare with live
+        id: cmp
+        run: |
+          set +e
+          python scripts/bdl_switch_compare.py --live live --espn 2>&1 | tail -n 40
+          rc=${PIPESTATUS[0]}
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          [ "$rc" = "0" ] || [ "$rc" = "3" ]
+
+      - name: Key guard on the report, then summary, PR comment and artifact files
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          python scripts/bdl_shadow_keyguard.py
+          f=data/bdl-cache/switch-compare.md
+          cat "$f" >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$f" data/bdl-cache/run-report.md data/bdl-cache/unmatched.json data/bdl/player-map.json data/bdl/game-map.json "$RUNNER_TEMP/out/"
+          if [ -n "$PR" ]; then
+            python -c "import json,sys;print(json.dumps({'body':open(sys.argv[1]).read()[:65000]}))" "$f" \
+              | gh api -X POST "repos/${{ github.repository }}/issues/$PR/comments" --input - > /dev/null
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bdl-switch-compare
+          path: ${{ runner.temp }}/out/
+          retention-days: 14
+
+      - name: Verdict
+        run: |
+          if [ "${{ steps.cmp.outputs.rc }}" = "3" ]; then
+            echo "::error::Something other than a stat correction or the Cup final differs. Do not switch."; exit 1
+          fi

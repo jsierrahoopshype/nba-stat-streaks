@@ -3,6 +3,8 @@ data/*
 !data/daily/
 !data/on-a-run.json
 !data/player-meta-cache.json
+# Ball Don't Lie id maps (ids and names only). data/bdl-cache/ (raw BDL data) stays ignored.
+!data/bdl/
 *.csv
 *.parquet
 
