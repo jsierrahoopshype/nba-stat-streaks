@@ -1,0 +1,3488 @@
+{
+ "100": {
+  "bdl_name": "Jordan Clarkson",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jordan Clarkson",
+  "nba_id": 203903
+ },
+ "101": {
+  "bdl_name": "John Collins",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "John Collins",
+  "nba_id": 1628381
+ },
+ "102": {
+  "bdl_name": "Zach Collins",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Zach Collins",
+  "nba_id": 1628380
+ },
+ "1028025177": {
+  "bdl_name": "Matas Buzelis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Matas Buzelis",
+  "nba_id": 1641824
+ },
+ "1028025235": {
+  "bdl_name": "Carlton Carrington",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Bub Carrington",
+  "nba_id": 1642267
+ },
+ "1028025242": {
+  "bdl_name": "Devin Carter",
+  "first_seen": "2026-11-15",
+  "how": "name",
+  "name": "Devin Carter",
+  "nba_id": 1642269
+ },
+ "1028025261": {
+  "bdl_name": "Stephon Castle",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Stephon Castle",
+  "nba_id": 1642264
+ },
+ "1028025344": {
+  "bdl_name": "Donovan Clingan",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Donovan Clingan",
+  "nba_id": 1642270
+ },
+ "1028025362": {
+  "bdl_name": "Isaiah Collier",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Isaiah Collier",
+  "nba_id": 1642268
+ },
+ "1028025497": {
+  "bdl_name": "Tristan Da Silva",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tristan da Silva",
+  "nba_id": 1641783
+ },
+ "1028025498": {
+  "bdl_name": "Pacome Dadiet",
+  "first_seen": "2026-10-27",
+  "how": "name",
+  "name": "Pacôme Dadiet",
+  "nba_id": 1642359
+ },
+ "1028025723": {
+  "bdl_name": "Ryan Dunn",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ryan Dunn",
+  "nba_id": 1642346
+ },
+ "1028025754": {
+  "bdl_name": "Zach Edey",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Zach Edey",
+  "nba_id": 1641744
+ },
+ "1028026060": {
+  "bdl_name": "KyShawn George",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kyshawn George",
+  "nba_id": 1642273
+ },
+ "1028026508": {
+  "bdl_name": "Ronald Holland II",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Ronald Holland II",
+  "nba_id": 1641842
+ },
+ "1028026514": {
+  "bdl_name": "DaRon Holmes II",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "DaRon Holmes II",
+  "nba_id": 1641747
+ },
+ "1028026717": {
+  "bdl_name": "AJ Johnson",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "AJ Johnson",
+  "nba_id": 1642358
+ },
+ "1028026974": {
+  "bdl_name": "Dalton Knecht",
+  "first_seen": "2026-11-04",
+  "how": "name",
+  "name": "Dalton Knecht",
+  "nba_id": 1642261
+ },
+ "1028027372": {
+  "bdl_name": "Jared McCain",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jared McCain",
+  "nba_id": 1642272
+ },
+ "1028027567": {
+  "bdl_name": "Yves Missi",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Yves Missi",
+  "nba_id": 1642274
+ },
+ "1028028244": {
+  "bdl_name": "Zaccharie Risacher",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Zaccharie Risacher",
+  "nba_id": 1642258
+ },
+ "1028028379": {
+  "bdl_name": "Tidjane Salaun",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Tidjane Salaün",
+  "nba_id": 1642275
+ },
+ "1028028405": {
+  "bdl_name": "Alexandre Sarr",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Alex Sarr",
+  "nba_id": 1642259
+ },
+ "1028028434": {
+  "bdl_name": "Baylor Scheierman",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Baylor Scheierman",
+  "nba_id": 1631248
+ },
+ "1028028501": {
+  "bdl_name": "Terrence Shannon Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Terrence Shannon Jr",
+  "nba_id": 1630545
+ },
+ "1028028519": {
+  "bdl_name": "Reed Sheppard",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Reed Sheppard",
+  "nba_id": 1642263
+ },
+ "1028028932": {
+  "bdl_name": "Nikola Topic",
+  "first_seen": "2026-11-13",
+  "how": "name",
+  "name": "Nikola Topić",
+  "nba_id": 1642260
+ },
+ "1028028993": {
+  "bdl_name": "Jaylon Tyson",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Jaylon Tyson",
+  "nba_id": 1642281
+ },
+ "1028029111": {
+  "bdl_name": "Ja'Kobe Walter",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ja'Kobe Walter",
+  "nba_id": 1642266
+ },
+ "1028029127": {
+  "bdl_name": "Kel'el Ware",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kel'el Ware",
+  "nba_id": 1642276
+ },
+ "1028029291": {
+  "bdl_name": "Cody Williams",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Cody Williams",
+  "nba_id": 1642262
+ },
+ "1028034846": {
+  "bdl_name": "Adem Bona",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Adem Bona",
+  "nba_id": 1641737
+ },
+ "1028035215": {
+  "bdl_name": "Cam Christie",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Cam Christie",
+  "nba_id": 1642353
+ },
+ "1028035794": {
+  "bdl_name": "Kyle Filipowski",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kyle Filipowski",
+  "nba_id": 1642271
+ },
+ "1028036515": {
+  "bdl_name": "Oso Ighodaro",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Oso Ighodaro",
+  "nba_id": 1642345
+ },
+ "1028036898": {
+  "bdl_name": "Tyler Kolek",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Tyler Kolek",
+  "nba_id": 1642278
+ },
+ "1028036986": {
+  "bdl_name": "Pelle Larsson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Pelle Larsson",
+  "nba_id": 1641796
+ },
+ "1028037477": {
+  "bdl_name": "Ajay Mitchell",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Ajay Mitchell",
+  "nba_id": 1642349
+ },
+ "1028037494": {
+  "bdl_name": "Jonathan Mogbo",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jonathan Mogbo",
+  "nba_id": 1642367
+ },
+ "1028038426": {
+  "bdl_name": "Jamal Shead",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jamal Shead",
+  "nba_id": 1642347
+ },
+ "1028039105": {
+  "bdl_name": "Jaylen Wells",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaylen Wells",
+  "nba_id": 1642377
+ },
+ "1028046464": {
+  "bdl_name": "Harrison Ingram",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Harrison Ingram",
+  "nba_id": 1631127
+ },
+ "1028046517": {
+  "bdl_name": "Bronny James",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bronny James",
+  "nba_id": 1642355
+ },
+ "1028047928": {
+  "bdl_name": "Quinten Post",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Quinten Post",
+  "nba_id": 1642366
+ },
+ "1028048549": {
+  "bdl_name": "Cam Spencer",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Cam Spencer",
+  "nba_id": 1642285
+ },
+ "1028112004": {
+  "bdl_name": "Zyon Pullin",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Zyon Pullin",
+  "nba_id": 1642389
+ },
+ "1028125584": {
+  "bdl_name": "Keshad Johnson",
+  "first_seen": "2026-11-14",
+  "how": "name",
+  "name": "Keshad Johnson",
+  "nba_id": 1642352
+ },
+ "1028203324": {
+  "bdl_name": "Reece Beekman",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Reece Beekman",
+  "nba_id": 1641736
+ },
+ "1028203948": {
+  "bdl_name": "Isaiah Crawford",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Isaiah Crawford",
+  "nba_id": 1642384
+ },
+ "1028205331": {
+  "bdl_name": "Isaac Jones",
+  "first_seen": "2026-10-27",
+  "how": "name",
+  "name": "Isaac Jones",
+  "nba_id": 1642403
+ },
+ "1028214238": {
+  "bdl_name": "Justin Edwards",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Justin Edwards",
+  "nba_id": 1642348
+ },
+ "1028218679": {
+  "bdl_name": "Branden Carlson",
+  "first_seen": "2026-10-29",
+  "how": "name",
+  "name": "Branden Carlson",
+  "nba_id": 1642382
+ },
+ "1028240128": {
+  "bdl_name": "Daniss Jenkins",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Daniss Jenkins",
+  "nba_id": 1642450
+ },
+ "1028243201": {
+  "bdl_name": "Jamison Battle",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jamison Battle",
+  "nba_id": 1642419
+ },
+ "1028244219": {
+  "bdl_name": "Tristan Enaruna",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Tristan Enaruna",
+  "nba_id": 1642400
+ },
+ "1028244692": {
+  "bdl_name": "PJ Hall",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "PJ Hall",
+  "nba_id": 1641790
+ },
+ "1028245237": {
+  "bdl_name": "David Jones",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "David Jones Garcia",
+  "nba_id": 1642357
+ },
+ "1028245777": {
+  "bdl_name": "Karlo Matkovic",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Karlo Matković",
+  "nba_id": 1631255
+ },
+ "1028245994": {
+  "bdl_name": "Riley Minix",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Riley Minix",
+  "nba_id": 1642434
+ },
+ "1028246478": {
+  "bdl_name": "Daeqwon Plowden",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Daeqwon Plowden",
+  "nba_id": 1631342
+ },
+ "1028255289": {
+  "bdl_name": "Spencer Jones",
+  "first_seen": "2026-11-07",
+  "how": "name",
+  "name": "Spencer Jones",
+  "nba_id": 1642461
+ },
+ "1028264794": {
+  "bdl_name": "Elijah Harkless",
+  "first_seen": "2026-10-27",
+  "how": "name",
+  "name": "Elijah Harkless",
+  "nba_id": 1641989
+ },
+ "1028265620": {
+  "bdl_name": "Malevy Leons",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Malevy Leons",
+  "nba_id": 1642502
+ },
+ "1028266882": {
+  "bdl_name": "Cormac Ryan",
+  "first_seen": "2026-12-12",
+  "how": "name",
+  "name": "Cormac Ryan",
+  "nba_id": 1642504
+ },
+ "1028267166": {
+  "bdl_name": "Tolu Smith",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Tolu Smith",
+  "nba_id": 1642449
+ },
+ "1028271147": {
+  "bdl_name": "Alex Morales",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Alex Morales",
+  "nba_id": 1631457
+ },
+ "1028274126": {
+  "bdl_name": "RayJ Dennis",
+  "first_seen": "2026-11-02",
+  "how": "name",
+  "name": "RayJ Dennis",
+  "nba_id": 1642484
+ },
+ "104": {
+  "bdl_name": "Mike Conley",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Mike Conley",
+  "nba_id": 201144
+ },
+ "1046672580": {
+  "bdl_name": "Drew Timme",
+  "first_seen": "2026-12-14",
+  "how": "name",
+  "name": "Drew Timme",
+  "nba_id": 1631166
+ },
+ "1057260888": {
+  "bdl_name": "Airious Bailey",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Ace Bailey",
+  "nba_id": 1642846
+ },
+ "1057261935": {
+  "bdl_name": "VJ Edgecombe",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "VJ Edgecombe",
+  "nba_id": 1642845
+ },
+ "1057262088": {
+  "bdl_name": "Cooper Flagg",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Cooper Flagg",
+  "nba_id": 1642843
+ },
+ "1057262518": {
+  "bdl_name": "Dylan Harper",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Dylan Harper",
+  "nba_id": 1642844
+ },
+ "1057262985": {
+  "bdl_name": "Tre Johnson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tre Johnson",
+  "nba_id": 1642848
+ },
+ "1057263194": {
+  "bdl_name": "Kon Knueppel",
+  "first_seen": "2026-11-04",
+  "how": "name",
+  "name": "Kon Knueppel",
+  "nba_id": 1642851
+ },
+ "1057266649": {
+  "bdl_name": "Cedric Coward",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Cedric Coward",
+  "nba_id": 1642907
+ },
+ "1057266813": {
+  "bdl_name": "Egor Demin",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Egor Dëmin",
+  "nba_id": 1642856
+ },
+ "1057267077": {
+  "bdl_name": "Jeremiah Fears",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jeremiah Fears",
+  "nba_id": 1642847
+ },
+ "1057268513": {
+  "bdl_name": "Khaman Maluach",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Khaman Maluach",
+  "nba_id": 1642863
+ },
+ "1057268940": {
+  "bdl_name": "Collin Murray-Boyles",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Collin Murray-Boyles",
+  "nba_id": 1642867
+ },
+ "1057271099": {
+  "bdl_name": "Joan Beringer",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Joan Beringer",
+  "nba_id": 1642866
+ },
+ "1057271360": {
+  "bdl_name": "Carter Bryant",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Carter Bryant",
+  "nba_id": 1642868
+ },
+ "1057271583": {
+  "bdl_name": "Walter Clayton Jr.",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Walter Clayton Jr.",
+  "nba_id": 1642383
+ },
+ "1057272081": {
+  "bdl_name": "Noa Essengue",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Noa Essengue",
+  "nba_id": 1642855
+ },
+ "1057272939": {
+  "bdl_name": "Kasparas Jakučionis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kasparas Jakučionis",
+  "nba_id": 1642857
+ },
+ "1057274415": {
+  "bdl_name": "Derik Queen",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Derik Queen",
+  "nba_id": 1642852
+ },
+ "1057275262": {
+  "bdl_name": "Nolan Traoré",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nolan Traore",
+  "nba_id": 1642849
+ },
+ "1057275769": {
+  "bdl_name": "Hansen Yang",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Yang Hansen",
+  "nba_id": 1642905
+ },
+ "1057276634": {
+  "bdl_name": "Nique Clifford",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nique Clifford",
+  "nba_id": 1642363
+ },
+ "1057277425": {
+  "bdl_name": "Hugo González",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Hugo González",
+  "nba_id": 1642864
+ },
+ "1057278805": {
+  "bdl_name": "Liam McNeeley",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Liam McNeeley",
+  "nba_id": 1642862
+ },
+ "1057279093": {
+  "bdl_name": "Asa Newell",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Asa Newell",
+  "nba_id": 1642854
+ },
+ "1057279105": {
+  "bdl_name": "Yanic Konan Niederhauser",
+  "first_seen": "2026-11-19",
+  "how": "name",
+  "name": "Yanic Konan Niederhäuser",
+  "nba_id": 1642949
+ },
+ "1057279425": {
+  "bdl_name": "Drake Powell",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Drake Powell",
+  "nba_id": 1642962
+ },
+ "1057279571": {
+  "bdl_name": "Jase Richardson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jase Richardson",
+  "nba_id": 1642859
+ },
+ "1057279594": {
+  "bdl_name": "Will Riley",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Will Riley",
+  "nba_id": 1642860
+ },
+ "1057279760": {
+  "bdl_name": "Ben Saraf",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Ben Saraf",
+  "nba_id": 1642879
+ },
+ "1057280779": {
+  "bdl_name": "Danny Wolf",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Danny Wolf",
+  "nba_id": 1642874
+ },
+ "1057382509": {
+  "bdl_name": "Johni Broome",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Johni Broome",
+  "nba_id": 1641780
+ },
+ "1057383369": {
+  "bdl_name": "Rasheer Fleming",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Rasheer Fleming",
+  "nba_id": 1642853
+ },
+ "1057384156": {
+  "bdl_name": "Sion James",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Sion James",
+  "nba_id": 1642883
+ },
+ "1057384362": {
+  "bdl_name": "Ryan Kalkbrenner",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ryan Kalkbrenner",
+  "nba_id": 1641750
+ },
+ "1057386376": {
+  "bdl_name": "Adou Thiero",
+  "first_seen": "2026-11-06",
+  "how": "name",
+  "name": "Adou Thiero",
+  "nba_id": 1642876
+ },
+ "1057389625": {
+  "bdl_name": "Chaz Lanier",
+  "first_seen": "2026-10-27",
+  "how": "name",
+  "name": "Chaz Lanier",
+  "nba_id": 1642404
+ },
+ "1057389862": {
+  "bdl_name": "Alijah Martin",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Alijah Martin",
+  "nba_id": 1642918
+ },
+ "1057390538": {
+  "bdl_name": "Micah Peavy",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Micah Peavy",
+  "nba_id": 1642877
+ },
+ "1057390745": {
+  "bdl_name": "Maxime Raynaud",
+  "first_seen": "2026-12-02",
+  "how": "name",
+  "name": "Maxime Raynaud",
+  "nba_id": 1642875
+ },
+ "1057392335": {
+  "bdl_name": "Brooks Barnhizer",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Brooks Barnhizer",
+  "nba_id": 1642964
+ },
+ "1057393207": {
+  "bdl_name": "Mohamed Diawara",
+  "first_seen": "2026-10-27",
+  "how": "name",
+  "name": "Mohamed Diawara",
+  "nba_id": 1642885
+ },
+ "1057394921": {
+  "bdl_name": "Bogoljub Marković",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Bogoljub Marković",
+  "nba_id": 1642881
+ },
+ "1057394959": {
+  "bdl_name": "Jahmai Mashack",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Jahmai Mashack",
+  "nba_id": 1642942
+ },
+ "1057395754": {
+  "bdl_name": "Tyrese Proctor",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Tyrese Proctor",
+  "nba_id": 1642878
+ },
+ "1057395872": {
+  "bdl_name": "Will Richard",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Will Richard",
+  "nba_id": 1642954
+ },
+ "1057396055": {
+  "bdl_name": "Kobe Sanders",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kobe Sanders",
+  "nba_id": 1642920
+ },
+ "1057396260": {
+  "bdl_name": "Javon Small",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Javon Small",
+  "nba_id": 1642914
+ },
+ "1057396603": {
+  "bdl_name": "John Tonje",
+  "first_seen": "2026-10-29",
+  "how": "name",
+  "name": "John Tonje",
+  "nba_id": 1642910
+ },
+ "1057396966": {
+  "bdl_name": "Amari Williams",
+  "first_seen": "2026-12-13",
+  "how": "name",
+  "name": "Amari Williams",
+  "nba_id": 1642873
+ },
+ "1057397172": {
+  "bdl_name": "Rocco Zikarsky",
+  "first_seen": "2026-11-08",
+  "how": "name",
+  "name": "Rocco Zikarsky",
+  "nba_id": 1642911
+ },
+ "1057844738": {
+  "bdl_name": "Zack Austin",
+  "first_seen": "2026-12-03",
+  "how": "name",
+  "name": "Zack Austin",
+  "nba_id": 1643113
+ },
+ "1057845274": {
+  "bdl_name": "Dylan Cardwell",
+  "first_seen": "2026-11-04",
+  "how": "name",
+  "name": "Dylan Cardwell",
+  "nba_id": 1642928
+ },
+ "1057845382": {
+  "bdl_name": "Moussa Cisse",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Moussa Cisse",
+  "nba_id": 1630619
+ },
+ "1057846109": {
+  "bdl_name": "Myron Gardner",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Myron Gardner",
+  "nba_id": 1642066
+ },
+ "1057846840": {
+  "bdl_name": "Chaney Johnson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Chaney Johnson",
+  "nba_id": 1643052
+ },
+ "1057847330": {
+  "bdl_name": "Caleb Love",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Caleb Love",
+  "nba_id": 1631126
+ },
+ "1057847334": {
+  "bdl_name": "Lawson Lovering",
+  "first_seen": "2026-11-02",
+  "how": "name",
+  "name": "Lawson Lovering",
+  "nba_id": 1643133
+ },
+ "1057847504": {
+  "bdl_name": "Chris Mañon",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Chris Mañon",
+  "nba_id": 1643024
+ },
+ "1057847894": {
+  "bdl_name": "Ryan Nembhard",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Ryan Nembhard",
+  "nba_id": 1642948
+ },
+ "1057848025": {
+  "bdl_name": "Norchad Omier",
+  "first_seen": "2026-11-06",
+  "how": "name",
+  "name": "Norchad Omier",
+  "nba_id": 1641807
+ },
+ "1057849685": {
+  "bdl_name": "Chris Youngblood",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Chris Youngblood",
+  "nba_id": 1642959
+ },
+ "1057968644": {
+  "bdl_name": "LJ Cryer",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "LJ Cryer",
+  "nba_id": 1643018
+ },
+ "1059276748": {
+  "bdl_name": "Jaden Akins",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Jaden Akins",
+  "nba_id": 1643022
+ },
+ "1059753274": {
+  "bdl_name": "Malachi Smith",
+  "first_seen": "2026-11-09",
+  "how": "name",
+  "name": "Malachi Smith",
+  "nba_id": 1641869
+ },
+ "1059872205": {
+  "bdl_name": "Jonas Aidoo",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Jonas Aidoo",
+  "nba_id": 1643265
+ },
+ "1059875475": {
+  "bdl_name": "Grant Nelson",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Grant Nelson",
+  "nba_id": 1641761
+ },
+ "1060111739": {
+  "bdl_name": "Julian Reese",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Julian Reese",
+  "nba_id": 1642882
+ },
+ "1076658911": {
+  "bdl_name": "Jayson Kent",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jayson Kent",
+  "nba_id": 1643257
+ },
+ "1091338860": {
+  "bdl_name": "Darius Acuff Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Darius Acuff Jr.",
+  "nba_id": 1643411
+ },
+ "1091339280": {
+  "bdl_name": "Cameron Boozer",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Cameron Boozer",
+  "nba_id": 1643409
+ },
+ "1091339436": {
+  "bdl_name": "Mikel Brown Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Mikel Brown Jr.",
+  "nba_id": 1643414
+ },
+ "1091340077": {
+  "bdl_name": "AJ Dybantsa",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "AJ Dybantsa",
+  "nba_id": 1643407
+ },
+ "1091340263": {
+  "bdl_name": "Kingston Flemings",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kingston Flemings",
+  "nba_id": 1643412
+ },
+ "1091341156": {
+  "bdl_name": "Morez Johnson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Morez Johnson Jr.",
+  "nba_id": 1643516
+ },
+ "1091342427": {
+  "bdl_name": "Darryn Peterson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Darryn Peterson",
+  "nba_id": 1643408
+ },
+ "1091343544": {
+  "bdl_name": "Keaton Wagler",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Keaton Wagler",
+  "nba_id": 1643413
+ },
+ "1091343852": {
+  "bdl_name": "Caleb Wilson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Caleb Wilson",
+  "nba_id": 1643410
+ },
+ "1091349196": {
+  "bdl_name": "Nate Ament",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Nate Ament",
+  "nba_id": 1643417
+ },
+ "1091349204": {
+  "bdl_name": "Christian Anderson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Christian Anderson",
+  "nba_id": 1643515
+ },
+ "1091349754": {
+  "bdl_name": "Brayden Burries",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Brayden Burries",
+  "nba_id": 1643415
+ },
+ "1091349831": {
+  "bdl_name": "Cameron Carr",
+  "first_seen": "2026-11-01",
+  "how": "name",
+  "name": "Cameron Carr",
+  "nba_id": 1643418
+ },
+ "1091350193": {
+  "bdl_name": "Sergio De Larrea",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Sergio de Larrea",
+  "nba_id": 1643547
+ },
+ "1091350401": {
+  "bdl_name": "Zuby Ejiofor",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Zuby Ejiofor",
+  "nba_id": 1643544
+ },
+ "1091350801": {
+  "bdl_name": "Allen Graves",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Allen Graves",
+  "nba_id": 1643512
+ },
+ "1091351802": {
+  "bdl_name": "Yaxel Lendeborg",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Yaxel Lendeborg",
+  "nba_id": 1642865
+ },
+ "1091351869": {
+  "bdl_name": "Karim Lopez",
+  "first_seen": "2026-10-29",
+  "how": "name",
+  "name": "Karim López",
+  "nba_id": 1643510
+ },
+ "1091351965": {
+  "bdl_name": "Aday Mara",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Aday Mara",
+  "nba_id": 1643530
+ },
+ "1091352549": {
+  "bdl_name": "Ebuka Okorie",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Ebuka Okorie",
+  "nba_id": 1643536
+ },
+ "1091352730": {
+  "bdl_name": "Labaron Philon",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Labaron Philon Jr.",
+  "nba_id": 1642889
+ },
+ "1091353463": {
+  "bdl_name": "Hannes Steinbach",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Hannes Steinbach",
+  "nba_id": 1643419
+ },
+ "1091353486": {
+  "bdl_name": "Bennett Stirtz",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Bennett Stirtz",
+  "nba_id": 1642892
+ },
+ "1091353537": {
+  "bdl_name": "Dailyn Swain",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Dailyn Swain",
+  "nba_id": 1643517
+ },
+ "1091360181": {
+  "bdl_name": "Chris Cenac Jr.",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Chris Cenac Jr.",
+  "nba_id": 1643416
+ },
+ "1091361657": {
+  "bdl_name": "Joshua Jefferson",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Joshua Jefferson",
+  "nba_id": 1643538
+ },
+ "1091361855": {
+  "bdl_name": "Alex Karaban",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Alex Karaban",
+  "nba_id": 1642284
+ },
+ "1091362981": {
+  "bdl_name": "Koa Peat",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Koa Peat",
+  "nba_id": 1643520
+ },
+ "1091363216": {
+  "bdl_name": "Tarris Reed Jr.",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Tarris Reed Jr.",
+  "nba_id": 1643542
+ },
+ "1091462892": {
+  "bdl_name": "Tyler Bilodeau",
+  "first_seen": "2026-12-07",
+  "how": "name",
+  "name": "Tyler Bilodeau",
+  "nba_id": 1643548
+ },
+ "1091463018": {
+  "bdl_name": "Jaden Bradley",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaden Bradley",
+  "nba_id": 1643558
+ },
+ "1091463040": {
+  "bdl_name": "Trevon Brazile",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Trevon Brazile",
+  "nba_id": 1642350
+ },
+ "1091463115": {
+  "bdl_name": "Maliq Brown",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Maliq Brown",
+  "nba_id": 1643576
+ },
+ "1091463429": {
+  "bdl_name": "Ryan Conwell",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ryan Conwell",
+  "nba_id": 1643553
+ },
+ "1091463885": {
+  "bdl_name": "Isaiah Evans",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Isaiah Evans",
+  "nba_id": 1642912
+ },
+ "1091464155": {
+  "bdl_name": "Ja'Kobi Gillespie",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Ja'Kobi Gillespie",
+  "nba_id": 1643551
+ },
+ "1091464608": {
+  "bdl_name": "Bryce Hopkins",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Bryce Hopkins",
+  "nba_id": 1643624
+ },
+ "1091465199": {
+  "bdl_name": "Tobi Lawal",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Tobi Lawal",
+  "nba_id": 1643588
+ },
+ "1091465658": {
+  "bdl_name": "Baba Miller",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Baba Miller",
+  "nba_id": 1642394
+ },
+ "1091465698": {
+  "bdl_name": "Dillon Mitchell",
+  "first_seen": "2026-11-02",
+  "how": "name",
+  "name": "Dillon Mitchell",
+  "nba_id": 1641759
+ },
+ "1091465898": {
+  "bdl_name": "Tyler Nickel",
+  "first_seen": "2026-11-25",
+  "how": "name",
+  "name": "Tyler Nickel",
+  "nba_id": 1643589
+ },
+ "1091465991": {
+  "bdl_name": "Felix Okpara",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Felix Okpara",
+  "nba_id": 1643590
+ },
+ "1091466685": {
+  "bdl_name": "Emanuel Sharp",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Emanuel Sharp",
+  "nba_id": 1643567
+ },
+ "1091466792": {
+  "bdl_name": "Braden Smith",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Braden Smith",
+  "nba_id": 1643552
+ },
+ "1091467074": {
+  "bdl_name": "Meleek Thomas",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Meleek Thomas",
+  "nba_id": 1643509
+ },
+ "1091467104": {
+  "bdl_name": "Bruce Thornton",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bruce Thornton",
+  "nba_id": 1643570
+ },
+ "1091475805": {
+  "bdl_name": "Nick Martinelli",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nick Martinelli",
+  "nba_id": 1643568
+ },
+ "1091481720": {
+  "bdl_name": "Jaron Pierre Jr.",
+  "first_seen": "2026-11-11",
+  "how": "name",
+  "name": "Jaron Pierre Jr.",
+  "nba_id": 1643555
+ },
+ "1091903404": {
+  "bdl_name": "Tobe Awaka",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tobe Awaka",
+  "nba_id": 1643591
+ },
+ "1091904395": {
+  "bdl_name": "Josh Dix",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Josh Dix",
+  "nba_id": 1643717
+ },
+ "1091904403": {
+  "bdl_name": "Tre Donaldson",
+  "first_seen": "2026-11-14",
+  "how": "name",
+  "name": "Tre Donaldson",
+  "nba_id": 1643621
+ },
+ "1091907371": {
+  "bdl_name": "Jaylin Sellers",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaylin Sellers",
+  "nba_id": 1643637
+ },
+ "1091907917": {
+  "bdl_name": "Ernest Udeh, Jr.",
+  "first_seen": "2026-12-06",
+  "how": "name",
+  "name": "Ernest Udeh Jr.",
+  "nba_id": 1643640
+ },
+ "1092199652": {
+  "bdl_name": "Nate Bittle",
+  "first_seen": "2026-12-02",
+  "how": "name",
+  "name": "Nate Bittle",
+  "nba_id": 1642927
+ },
+ "1092288834": {
+  "bdl_name": "Alpha Diallo",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Alpha Diallo",
+  "nba_id": 1643813
+ },
+ "1094002723": {
+  "bdl_name": "Malik Dia",
+  "first_seen": "2026-11-13",
+  "how": "name",
+  "name": "Malik Dia",
+  "nba_id": 1643738
+ },
+ "1095497363": {
+  "bdl_name": "Khalifa Diop",
+  "first_seen": "2026-12-03",
+  "how": "name",
+  "name": "Khalifa Diop",
+  "nba_id": 1631215
+ },
+ "1097894227": {
+  "bdl_name": "Graham Ike",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Graham Ike",
+  "nba_id": 1643633
+ },
+ "1098712849": {
+  "bdl_name": "John Ukomadu",
+  "first_seen": "2026-12-14",
+  "how": "name",
+  "name": "John Ukomadu",
+  "nba_id": 1642578
+ },
+ "1098740501": {
+  "bdl_name": "Carson Cooper",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Carson Cooper",
+  "nba_id": 1643721
+ },
+ "115": {
+  "bdl_name": "Stephen Curry",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Stephen Curry",
+  "nba_id": 201939
+ },
+ "117": {
+  "bdl_name": "Anthony Davis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Anthony Davis",
+  "nba_id": 203076
+ },
+ "12": {
+  "bdl_name": "Kyle Anderson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kyle Anderson",
+  "nba_id": 203937
+ },
+ "125": {
+  "bdl_name": "DeMar DeRozan",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "DeMar DeRozan",
+  "nba_id": 201942
+ },
+ "132": {
+  "bdl_name": "Luka Doncic",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Luka Dončić",
+  "nba_id": 1629029
+ },
+ "137": {
+  "bdl_name": "Andre Drummond",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Andre Drummond",
+  "nba_id": 203083
+ },
+ "139": {
+  "bdl_name": "Kris Dunn",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kris Dunn",
+  "nba_id": 1627739
+ },
+ "140": {
+  "bdl_name": "Kevin Durant",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kevin Durant",
+  "nba_id": 201142
+ },
+ "145": {
+  "bdl_name": "Joel Embiid",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Joel Embiid",
+  "nba_id": 203954
+ },
+ "15": {
+  "bdl_name": "Giannis Antetokounmpo",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Giannis Antetokounmpo",
+  "nba_id": 203507
+ },
+ "158": {
+  "bdl_name": "Dorian Finney-Smith",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Dorian Finney-Smith",
+  "nba_id": 1627827
+ },
+ "1603383": {
+  "bdl_name": "Gabe Vincent",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Gabe Vincent",
+  "nba_id": 1629216
+ },
+ "161": {
+  "bdl_name": "De'Aaron Fox",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "De'Aaron Fox",
+  "nba_id": 1628368
+ },
+ "172": {
+  "bdl_name": "Paul George",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Paul George",
+  "nba_id": 202331
+ },
+ "175": {
+  "bdl_name": "Shai Gilgeous-Alexander",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Shai Gilgeous-Alexander",
+  "nba_id": 1628983
+ },
+ "17553967": {
+  "bdl_name": "Neemias Queta",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Neemias Queta",
+  "nba_id": 1629674
+ },
+ "17553979": {
+  "bdl_name": "Jonathan Kuminga",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jonathan Kuminga",
+  "nba_id": 1630228
+ },
+ "17553994": {
+  "bdl_name": "Davion Mitchell",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Davion Mitchell",
+  "nba_id": 1630558
+ },
+ "17553995": {
+  "bdl_name": "Austin Reaves",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Austin Reaves",
+  "nba_id": 1630559
+ },
+ "176": {
+  "bdl_name": "Rudy Gobert",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Rudy Gobert",
+  "nba_id": 203497
+ },
+ "177": {
+  "bdl_name": "Aaron Gordon",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Aaron Gordon",
+  "nba_id": 203932
+ },
+ "17895854": {
+  "bdl_name": "Charles Bassey",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Charles Bassey",
+  "nba_id": 1629646
+ },
+ "17895858": {
+  "bdl_name": "Quentin Grimes",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Quentin Grimes",
+  "nba_id": 1629656
+ },
+ "17895966": {
+  "bdl_name": "Jalen Green",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jalen Green",
+  "nba_id": 1630224
+ },
+ "17895983": {
+  "bdl_name": "Ayo Dosunmu",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ayo Dosunmu",
+  "nba_id": 1630245
+ },
+ "17896024": {
+  "bdl_name": "Herbert Jones",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Herbert Jones",
+  "nba_id": 1630529
+ },
+ "17896026": {
+  "bdl_name": "Franz Wagner",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Franz Wagner",
+  "nba_id": 1630532
+ },
+ "17896027": {
+  "bdl_name": "Ziaire Williams",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ziaire Williams",
+  "nba_id": 1630533
+ },
+ "17896031": {
+  "bdl_name": "Nah'Shon Hyland",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Bones Hyland",
+  "nba_id": 1630538
+ },
+ "17896033": {
+  "bdl_name": "Miles McBride",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Miles McBride",
+  "nba_id": 1630540
+ },
+ "17896035": {
+  "bdl_name": "Isaiah Jackson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Isaiah Jackson",
+  "nba_id": 1630543
+ },
+ "17896036": {
+  "bdl_name": "Tre Mann",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Tre Mann",
+  "nba_id": 1630544
+ },
+ "17896038": {
+  "bdl_name": "Day'Ron Sharpe",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Day'Ron Sharpe",
+  "nba_id": 1630549
+ },
+ "17896039": {
+  "bdl_name": "Justin Champagnie",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Justin Champagnie",
+  "nba_id": 1630551
+ },
+ "17896040": {
+  "bdl_name": "Jalen Johnson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jalen Johnson",
+  "nba_id": 1630552
+ },
+ "17896045": {
+  "bdl_name": "Corey Kispert",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Corey Kispert",
+  "nba_id": 1630557
+ },
+ "17896048": {
+  "bdl_name": "Cam Thomas",
+  "first_seen": "2026-12-01",
+  "how": "name",
+  "name": "Cam Thomas",
+  "nba_id": 1630560
+ },
+ "17896055": {
+  "bdl_name": "Scottie Barnes",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Scottie Barnes",
+  "nba_id": 1630567
+ },
+ "17896056": {
+  "bdl_name": "Luka Garza",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Luka Garza",
+  "nba_id": 1630568
+ },
+ "17896058": {
+  "bdl_name": "Trendon Watford",
+  "first_seen": "2026-10-29",
+  "how": "name",
+  "name": "Trendon Watford",
+  "nba_id": 1630570
+ },
+ "17896059": {
+  "bdl_name": "Sandro Mamukelashvili",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Sandro Mamukelashvili",
+  "nba_id": 1630572
+ },
+ "17896060": {
+  "bdl_name": "Sam Hauser",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Sam Hauser",
+  "nba_id": 1630573
+ },
+ "17896062": {
+  "bdl_name": "Alperen Sengun",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Alperen Sengun",
+  "nba_id": 1630578
+ },
+ "17896063": {
+  "bdl_name": "Jericho Sims",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jericho Sims",
+  "nba_id": 1630579
+ },
+ "17896065": {
+  "bdl_name": "Josh Giddey",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Josh Giddey",
+  "nba_id": 1630581
+ },
+ "17896067": {
+  "bdl_name": "Santi Aldama",
+  "first_seen": "2026-11-06",
+  "how": "name",
+  "name": "Santi Aldama",
+  "nba_id": 1630583
+ },
+ "17896073": {
+  "bdl_name": "Jalen Suggs",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jalen Suggs",
+  "nba_id": 1630591
+ },
+ "17896075": {
+  "bdl_name": "Cade Cunningham",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Cade Cunningham",
+  "nba_id": 1630595
+ },
+ "17896076": {
+  "bdl_name": "Evan Mobley",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Evan Mobley",
+  "nba_id": 1630596
+ },
+ "17896078": {
+  "bdl_name": "Aaron Wiggins",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Aaron Wiggins",
+  "nba_id": 1630598
+ },
+ "17896097": {
+  "bdl_name": "Jose Alvarado",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jose Alvarado",
+  "nba_id": 1630631
+ },
+ "17896103": {
+  "bdl_name": "Jay Huff",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Jay Huff",
+  "nba_id": 1630643
+ },
+ "18": {
+  "bdl_name": "OG Anunoby",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "OG Anunoby",
+  "nba_id": 1628384
+ },
+ "182": {
+  "bdl_name": "Jerami Grant",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jerami Grant",
+  "nba_id": 203924
+ },
+ "185": {
+  "bdl_name": "Draymond Green",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Draymond Green",
+  "nba_id": 203110
+ },
+ "18677986": {
+  "bdl_name": "Trey Murphy III",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Trey Murphy III",
+  "nba_id": 1630530
+ },
+ "18678058": {
+  "bdl_name": "Jordan Goodwin",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jordan Goodwin",
+  "nba_id": 1630692
+ },
+ "191": {
+  "bdl_name": "Tim Hardaway Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tim Hardaway Jr.",
+  "nba_id": 203501
+ },
+ "192": {
+  "bdl_name": "James Harden",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "James Harden",
+  "nba_id": 201935
+ },
+ "19465326": {
+  "bdl_name": "Jock Landale",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jock Landale",
+  "nba_id": 1629111
+ },
+ "19465584": {
+  "bdl_name": "Micah Potter",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Micah Potter",
+  "nba_id": 1630695
+ },
+ "19465585": {
+  "bdl_name": "Dru Smith",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Dru Smith",
+  "nba_id": 1630696
+ },
+ "200": {
+  "bdl_name": "Tobias Harris",
+  "first_seen": "2026-12-13",
+  "how": "name",
+  "name": "Tobias Harris",
+  "nba_id": 202699
+ },
+ "201": {
+  "bdl_name": "Isaiah Hartenstein",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Isaiah Hartenstein",
+  "nba_id": 1628392
+ },
+ "202": {
+  "bdl_name": "Josh Hart",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Josh Hart",
+  "nba_id": 1628404
+ },
+ "208": {
+  "bdl_name": "Mario Hezonja",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Mario Hezonja",
+  "nba_id": 1626209
+ },
+ "210": {
+  "bdl_name": "Buddy Hield",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Buddy Hield",
+  "nba_id": 1627741
+ },
+ "214": {
+  "bdl_name": "Jrue Holiday",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jrue Holiday",
+  "nba_id": 201950
+ },
+ "2189": {
+  "bdl_name": "Gary Payton II",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Gary Payton II",
+  "nba_id": 1627780
+ },
+ "219": {
+  "bdl_name": "Al Horford",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Al Horford",
+  "nba_id": 201143
+ },
+ "22": {
+  "bdl_name": "Deandre Ayton",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Deandre Ayton",
+  "nba_id": 1629028
+ },
+ "221": {
+  "bdl_name": "Kevin Huerter",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Kevin Huerter",
+  "nba_id": 1628989
+ },
+ "227": {
+  "bdl_name": "Brandon Ingram",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Brandon Ingram",
+  "nba_id": 1627742
+ },
+ "228": {
+  "bdl_name": "Kyrie Irving",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kyrie Irving",
+  "nba_id": 202681
+ },
+ "231": {
+  "bdl_name": "Jaren Jackson Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaren Jackson Jr.",
+  "nba_id": 1628991
+ },
+ "237": {
+  "bdl_name": "LeBron James",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "LeBron James",
+  "nba_id": 2544
+ },
+ "24": {
+  "bdl_name": "Marvin Bagley III",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Marvin Bagley III",
+  "nba_id": 1628963
+ },
+ "24489167": {
+  "bdl_name": "Brandon Williams",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Brandon Williams",
+  "nba_id": 1630314
+ },
+ "246": {
+  "bdl_name": "Nikola Jokic",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Nikola Jokić",
+  "nba_id": 203999
+ },
+ "247": {
+  "bdl_name": "Derrick Jones Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Derrick Jones Jr.",
+  "nba_id": 1627884
+ },
+ "249": {
+  "bdl_name": "Tyus Jones",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Tyus Jones",
+  "nba_id": 1626145
+ },
+ "250": {
+  "bdl_name": "DeAndre Jordan",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "DeAndre Jordan",
+  "nba_id": 201599
+ },
+ "254": {
+  "bdl_name": "Luke Kennard",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Luke Kennard",
+  "nba_id": 1628379
+ },
+ "261": {
+  "bdl_name": "Luke Kornet",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Luke Kornet",
+  "nba_id": 1628436
+ },
+ "265": {
+  "bdl_name": "Kyle Kuzma",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kyle Kuzma",
+  "nba_id": 1628398
+ },
+ "268": {
+  "bdl_name": "Zach LaVine",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Zach LaVine",
+  "nba_id": 203897
+ },
+ "274": {
+  "bdl_name": "Kawhi Leonard",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kawhi Leonard",
+  "nba_id": 202695
+ },
+ "277": {
+  "bdl_name": "Caris LeVert",
+  "first_seen": "2026-11-18",
+  "how": "name",
+  "name": "Caris LeVert",
+  "nba_id": 1627747
+ },
+ "278": {
+  "bdl_name": "Damian Lillard",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Damian Lillard",
+  "nba_id": 203081
+ },
+ "28": {
+  "bdl_name": "Mo Bamba",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Mo Bamba",
+  "nba_id": 1628964
+ },
+ "282": {
+  "bdl_name": "Kevon Looney",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kevon Looney",
+  "nba_id": 1626172
+ },
+ "283": {
+  "bdl_name": "Brook Lopez",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Brook Lopez",
+  "nba_id": 201572
+ },
+ "290": {
+  "bdl_name": "Trey Lyles",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Trey Lyles",
+  "nba_id": 1626168
+ },
+ "297": {
+  "bdl_name": "Lauri Markkanen",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Lauri Markkanen",
+  "nba_id": 1628374
+ },
+ "3": {
+  "bdl_name": "Steven Adams",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Steven Adams",
+  "nba_id": 203500
+ },
+ "30": {
+  "bdl_name": "Harrison Barnes",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Harrison Barnes",
+  "nba_id": 203084
+ },
+ "303": {
+  "bdl_name": "CJ McCollum",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "CJ McCollum",
+  "nba_id": 203468
+ },
+ "304": {
+  "bdl_name": "T.J. McConnell",
+  "first_seen": "2026-11-07",
+  "how": "name",
+  "name": "T.J. McConnell",
+  "nba_id": 204456
+ },
+ "3089": {
+  "bdl_name": "Gary Trent Jr.",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Gary Trent Jr.",
+  "nba_id": 1629018
+ },
+ "313": {
+  "bdl_name": "De'Anthony Melton",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "De'Anthony Melton",
+  "nba_id": 1629001
+ },
+ "315": {
+  "bdl_name": "Khris Middleton",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Khris Middleton",
+  "nba_id": 203114
+ },
+ "322": {
+  "bdl_name": "Donovan Mitchell",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Donovan Mitchell",
+  "nba_id": 1628378
+ },
+ "324": {
+  "bdl_name": "Malik Monk",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Malik Monk",
+  "nba_id": 1628370
+ },
+ "334": {
+  "bdl_name": "Dejounte Murray",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Dejounte Murray",
+  "nba_id": 1627749
+ },
+ "335": {
+  "bdl_name": "Jamal Murray",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Jamal Murray",
+  "nba_id": 1627750
+ },
+ "338": {
+  "bdl_name": "Svi Mykhailiuk",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Svi Mykhailiuk",
+  "nba_id": 1629004
+ },
+ "340": {
+  "bdl_name": "Larry Nance Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Larry Nance Jr.",
+  "nba_id": 1626204
+ },
+ "344": {
+  "bdl_name": "Georges Niang",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Georges Niang",
+  "nba_id": 1627777
+ },
+ "349": {
+  "bdl_name": "Jusuf Nurkic",
+  "first_seen": "2026-11-27",
+  "how": "name",
+  "name": "Jusuf Nurkić",
+  "nba_id": 203994
+ },
+ "351": {
+  "bdl_name": "Royce O'Neale",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Royce O'Neale",
+  "nba_id": 1626220
+ },
+ "3547238": {
+  "bdl_name": "Anthony Edwards",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Anthony Edwards",
+  "nba_id": 1630162
+ },
+ "3547239": {
+  "bdl_name": "LaMelo Ball",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "LaMelo Ball",
+  "nba_id": 1630163
+ },
+ "3547240": {
+  "bdl_name": "James Wiseman",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "James Wiseman",
+  "nba_id": 1630164
+ },
+ "3547242": {
+  "bdl_name": "Deni Avdija",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Deni Avdija",
+  "nba_id": 1630166
+ },
+ "3547243": {
+  "bdl_name": "Obi Toppin",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Obi Toppin",
+  "nba_id": 1630167
+ },
+ "3547244": {
+  "bdl_name": "Onyeka Okongwu",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Onyeka Okongwu",
+  "nba_id": 1630168
+ },
+ "3547245": {
+  "bdl_name": "Tyrese Haliburton",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tyrese Haliburton",
+  "nba_id": 1630169
+ },
+ "3547246": {
+  "bdl_name": "Devin Vassell",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Devin Vassell",
+  "nba_id": 1630170
+ },
+ "3547247": {
+  "bdl_name": "Isaac Okoro",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Isaac Okoro",
+  "nba_id": 1630171
+ },
+ "3547248": {
+  "bdl_name": "Patrick Williams",
+  "first_seen": "2026-11-04",
+  "how": "name",
+  "name": "Patrick Williams",
+  "nba_id": 1630172
+ },
+ "3547249": {
+  "bdl_name": "Precious Achiuwa",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Precious Achiuwa",
+  "nba_id": 1630173
+ },
+ "3547250": {
+  "bdl_name": "Aaron Nesmith",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Aaron Nesmith",
+  "nba_id": 1630174
+ },
+ "3547254": {
+  "bdl_name": "Tyrese Maxey",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Tyrese Maxey",
+  "nba_id": 1630178
+ },
+ "3547256": {
+  "bdl_name": "Saddiq Bey",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Saddiq Bey",
+  "nba_id": 1630180
+ },
+ "3547258": {
+  "bdl_name": "Josh Green",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Josh Green",
+  "nba_id": 1630182
+ },
+ "3547259": {
+  "bdl_name": "Jaden McDaniels",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaden McDaniels",
+  "nba_id": 1630183
+ },
+ "3547264": {
+  "bdl_name": "Jalen Smith",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jalen Smith",
+  "nba_id": 1630188
+ },
+ "3547267": {
+  "bdl_name": "Isaiah Stewart",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Isaiah Stewart",
+  "nba_id": 1630191
+ },
+ "3547268": {
+  "bdl_name": "Zeke Nnaji",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Zeke Nnaji",
+  "nba_id": 1630192
+ },
+ "3547269": {
+  "bdl_name": "Immanuel Quickley",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Immanuel Quickley",
+  "nba_id": 1630193
+ },
+ "3547270": {
+  "bdl_name": "Paul Reed",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Paul Reed",
+  "nba_id": 1630194
+ },
+ "3547272": {
+  "bdl_name": "Isaiah Joe",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Isaiah Joe",
+  "nba_id": 1630198
+ },
+ "3547274": {
+  "bdl_name": "Tre Jones",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tre Jones",
+  "nba_id": 1630200
+ },
+ "3547276": {
+  "bdl_name": "Payton Pritchard",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Payton Pritchard",
+  "nba_id": 1630202
+ },
+ "3547282": {
+  "bdl_name": "Nick Richards",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nick Richards",
+  "nba_id": 1630208
+ },
+ "3547287": {
+  "bdl_name": "Desmond Bane",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Desmond Bane",
+  "nba_id": 1630217
+ },
+ "3547293": {
+  "bdl_name": "Naji Marshall",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Naji Marshall",
+  "nba_id": 1630230
+ },
+ "3547299": {
+  "bdl_name": "Sam Merrill",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Sam Merrill",
+  "nba_id": 1630241
+ },
+ "3547301": {
+  "bdl_name": "Jae'Sean Tate",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jae'Sean Tate",
+  "nba_id": 1630256
+ },
+ "3547302": {
+  "bdl_name": "Anthony Gill",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Anthony Gill",
+  "nba_id": 1630264
+ },
+ "356": {
+  "bdl_name": "Josh Okogie",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Josh Okogie",
+  "nba_id": 1629006
+ },
+ "360": {
+  "bdl_name": "Kelly Oubre Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Kelly Oubre Jr.",
+  "nba_id": 1626162
+ },
+ "371": {
+  "bdl_name": "Mason Plumlee",
+  "first_seen": "2026-11-15",
+  "how": "name",
+  "name": "Mason Plumlee",
+  "nba_id": 203486
+ },
+ "373": {
+  "bdl_name": "Jakob Poeltl",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jakob Poeltl",
+  "nba_id": 1627751
+ },
+ "375": {
+  "bdl_name": "Michael Porter Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Michael Porter Jr.",
+  "nba_id": 1629008
+ },
+ "377": {
+  "bdl_name": "Bobby Portis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bobby Portis Jr.",
+  "nba_id": 1626171
+ },
+ "380": {
+  "bdl_name": "Norman Powell",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Norman Powell",
+  "nba_id": 1626181
+ },
+ "38017507": {
+  "bdl_name": "Andrew Nembhard",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Andrew Nembhard",
+  "nba_id": 1629614
+ },
+ "38017649": {
+  "bdl_name": "Julian Champagnie",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Julian Champagnie",
+  "nba_id": 1630577
+ },
+ "38017656": {
+  "bdl_name": "Scotty Pippen Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Scotty Pippen Jr.",
+  "nba_id": 1630590
+ },
+ "38017677": {
+  "bdl_name": "Dyson Daniels",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Dyson Daniels",
+  "nba_id": 1630700
+ },
+ "38017679": {
+  "bdl_name": "Jaden Hardy",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaden Hardy",
+  "nba_id": 1630702
+ },
+ "38017683": {
+  "bdl_name": "Paolo Banchero",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Paolo Banchero",
+  "nba_id": 1631094
+ },
+ "38017684": {
+  "bdl_name": "Jabari Smith Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jabari Smith Jr.",
+  "nba_id": 1631095
+ },
+ "38017685": {
+  "bdl_name": "Chet Holmgren",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Chet Holmgren",
+  "nba_id": 1631096
+ },
+ "38017686": {
+  "bdl_name": "Bennedict Mathurin",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bennedict Mathurin",
+  "nba_id": 1631097
+ },
+ "38017688": {
+  "bdl_name": "Keegan Murray",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Keegan Murray",
+  "nba_id": 1631099
+ },
+ "38017693": {
+  "bdl_name": "Blake Wesley",
+  "first_seen": "2026-10-30",
+  "how": "name",
+  "name": "Blake Wesley",
+  "nba_id": 1631104
+ },
+ "38017694": {
+  "bdl_name": "Jalen Duren",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jalen Duren",
+  "nba_id": 1631105
+ },
+ "38017695": {
+  "bdl_name": "Tari Eason",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tari Eason",
+  "nba_id": 1631106
+ },
+ "38017696": {
+  "bdl_name": "Nikola Jovic",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nikola Jović",
+  "nba_id": 1631107
+ },
+ "38017697": {
+  "bdl_name": "Max Christie",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Max Christie",
+  "nba_id": 1631108
+ },
+ "38017703": {
+  "bdl_name": "Jalen Williams",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jalen Williams",
+  "nba_id": 1631114
+ },
+ "38017705": {
+  "bdl_name": "Walker Kessler",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Walker Kessler",
+  "nba_id": 1631117
+ },
+ "38017706": {
+  "bdl_name": "Jaylin Williams",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jaylin Williams",
+  "nba_id": 1631119
+ },
+ "38017708": {
+  "bdl_name": "Bryce McGowens",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Bryce McGowens",
+  "nba_id": 1631121
+ },
+ "38017709": {
+  "bdl_name": "Christian Braun",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Christian Braun",
+  "nba_id": 1631128
+ },
+ "38017711": {
+  "bdl_name": "Jabari Walker",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jabari Walker",
+  "nba_id": 1631133
+ },
+ "38017712": {
+  "bdl_name": "Ryan Rollins",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ryan Rollins",
+  "nba_id": 1631157
+ },
+ "38017714": {
+  "bdl_name": "Keon Ellis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Keon Ellis",
+  "nba_id": 1631165
+ },
+ "38017715": {
+  "bdl_name": "Josh Minott",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Josh Minott",
+  "nba_id": 1631169
+ },
+ "38017716": {
+  "bdl_name": "Ousmane Dieng",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ousmane Dieng",
+  "nba_id": 1631172
+ },
+ "38017717": {
+  "bdl_name": "Ron Harper Jr.",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Ron Harper Jr.",
+  "nba_id": 1631199
+ },
+ "38017719": {
+  "bdl_name": "Dalen Terry",
+  "first_seen": "2026-11-06",
+  "how": "name",
+  "name": "Dalen Terry",
+  "nba_id": 1631207
+ },
+ "38017721": {
+  "bdl_name": "Peyton Watson",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Peyton Watson",
+  "nba_id": 1631212
+ },
+ "38017725": {
+  "bdl_name": "Moussa Diabate",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Moussa Diabaté",
+  "nba_id": 1631217
+ },
+ "38017727": {
+  "bdl_name": "Collin Gillespie",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Collin Gillespie",
+  "nba_id": 1631221
+ },
+ "38017728": {
+  "bdl_name": "Jake LaRavia",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jake LaRavia",
+  "nba_id": 1631222
+ },
+ "38017730": {
+  "bdl_name": "Dominick Barlow",
+  "first_seen": "2026-11-21",
+  "how": "name",
+  "name": "Dominick Barlow",
+  "nba_id": 1631230
+ },
+ "38017733": {
+  "bdl_name": "A.J. Green",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "AJ Green",
+  "nba_id": 1631260
+ },
+ "38017734": {
+  "bdl_name": "Jamal Cain",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jamal Cain",
+  "nba_id": 1631288
+ },
+ "38017739": {
+  "bdl_name": "Simone Fontecchio",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Simone Fontecchio",
+  "nba_id": 1631323
+ },
+ "383": {
+  "bdl_name": "Taurean Prince",
+  "first_seen": "2026-10-27",
+  "how": "name",
+  "name": "Taurean Prince",
+  "nba_id": 1627752
+ },
+ "387": {
+  "bdl_name": "Julius Randle",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Julius Randle",
+  "nba_id": 203944
+ },
+ "397": {
+  "bdl_name": "Duncan Robinson",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Duncan Robinson",
+  "nba_id": 1629130
+ },
+ "399": {
+  "bdl_name": "Mitchell Robinson",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Mitchell Robinson",
+  "nba_id": 1629011
+ },
+ "4": {
+  "bdl_name": "Bam Adebayo",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bam Adebayo",
+  "nba_id": 1628389
+ },
+ "406": {
+  "bdl_name": "Domantas Sabonis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Domantas Sabonis",
+  "nba_id": 1627734
+ },
+ "409": {
+  "bdl_name": "Dennis Schroder",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Dennis Schröder",
+  "nba_id": 203471
+ },
+ "413": {
+  "bdl_name": "Collin Sexton",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Collin Sexton",
+  "nba_id": 1629012
+ },
+ "414": {
+  "bdl_name": "Landry Shamet",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Landry Shamet",
+  "nba_id": 1629013
+ },
+ "416": {
+  "bdl_name": "Pascal Siakam",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Pascal Siakam",
+  "nba_id": 1627783
+ },
+ "419": {
+  "bdl_name": "Anfernee Simons",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Anfernee Simons",
+  "nba_id": 1629014
+ },
+ "4197387": {
+  "bdl_name": "Vit Krejci",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Vít Krejčí",
+  "nba_id": 1630249
+ },
+ "420": {
+  "bdl_name": "Marcus Smart",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Marcus Smart",
+  "nba_id": 203935
+ },
+ "434": {
+  "bdl_name": "Jayson Tatum",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jayson Tatum",
+  "nba_id": 1628369
+ },
+ "443": {
+  "bdl_name": "Klay Thompson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Klay Thompson",
+  "nba_id": 202691
+ },
+ "44477062": {
+  "bdl_name": "Jamaree Bouyea",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jamaree Bouyea",
+  "nba_id": 1631123
+ },
+ "44477085": {
+  "bdl_name": "Quenton Jackson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Quenton Jackson",
+  "nba_id": 1631245
+ },
+ "447": {
+  "bdl_name": "Karl-Anthony Towns",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Karl-Anthony Towns",
+  "nba_id": 1626157
+ },
+ "452": {
+  "bdl_name": "Myles Turner",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Myles Turner",
+  "nba_id": 1626167
+ },
+ "457": {
+  "bdl_name": "Jarred Vanderbilt",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Jarred Vanderbilt",
+  "nba_id": 1629020
+ },
+ "458": {
+  "bdl_name": "Fred VanVleet",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Fred VanVleet",
+  "nba_id": 1627832
+ },
+ "460": {
+  "bdl_name": "Nikola Vucevic",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nikola Vučević",
+  "nba_id": 202696
+ },
+ "462": {
+  "bdl_name": "Moritz Wagner",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Moritz Wagner",
+  "nba_id": 1629021
+ },
+ "473": {
+  "bdl_name": "Derrick White",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Derrick White",
+  "nba_id": 1628401
+ },
+ "475": {
+  "bdl_name": "Andrew Wiggins",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Andrew Wiggins",
+  "nba_id": 203952
+ },
+ "476": {
+  "bdl_name": "Robert Williams III",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Robert Williams III",
+  "nba_id": 1629057
+ },
+ "480": {
+  "bdl_name": "Kenrich Williams",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Kenrich Williams",
+  "nba_id": 1629026
+ },
+ "490": {
+  "bdl_name": "Trae Young",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Trae Young",
+  "nba_id": 1629027
+ },
+ "493": {
+  "bdl_name": "Ivica Zubac",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ivica Zubac",
+  "nba_id": 1627826
+ },
+ "53": {
+  "bdl_name": "Bogdan Bogdanovic",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bogdan Bogdanović",
+  "nba_id": 203992
+ },
+ "56677582": {
+  "bdl_name": "Jalen Pickett",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jalen Pickett",
+  "nba_id": 1629618
+ },
+ "56677722": {
+  "bdl_name": "Jalen Wilson",
+  "first_seen": "2026-12-14",
+  "how": "name",
+  "name": "Jalen Wilson",
+  "nba_id": 1630592
+ },
+ "56677738": {
+  "bdl_name": "Colin Castleton",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Colin Castleton",
+  "nba_id": 1630658
+ },
+ "56677747": {
+  "bdl_name": "Scoot Henderson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Scoot Henderson",
+  "nba_id": 1630703
+ },
+ "56677776": {
+  "bdl_name": "Julian Strawther",
+  "first_seen": "2026-11-27",
+  "how": "name",
+  "name": "Julian Strawther",
+  "nba_id": 1631124
+ },
+ "56677778": {
+  "bdl_name": "Oscar Tshiebwe",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Oscar Tshiebwe",
+  "nba_id": 1631131
+ },
+ "56677782": {
+  "bdl_name": "Leonard Miller",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Leonard Miller",
+  "nba_id": 1631159
+ },
+ "56677785": {
+  "bdl_name": "Jaime Jaquez Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaime Jaquez Jr.",
+  "nba_id": 1631170
+ },
+ "56677791": {
+  "bdl_name": "Kris Murray",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Kris Murray",
+  "nba_id": 1631200
+ },
+ "56677792": {
+  "bdl_name": "Marcus Sasser",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Marcus Sasser",
+  "nba_id": 1631204
+ },
+ "56677799": {
+  "bdl_name": "Trayce Jackson-Davis",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Trayce Jackson-Davis",
+  "nba_id": 1631218
+ },
+ "56677817": {
+  "bdl_name": "Sidy Cissoko",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Sidy Cissoko",
+  "nba_id": 1631321
+ },
+ "56677822": {
+  "bdl_name": "Victor Wembanyama",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Victor Wembanyama",
+  "nba_id": 1641705
+ },
+ "56677823": {
+  "bdl_name": "Brandon Miller",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Brandon Miller",
+  "nba_id": 1641706
+ },
+ "56677824": {
+  "bdl_name": "Taylor Hendricks",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Taylor Hendricks",
+  "nba_id": 1641707
+ },
+ "56677825": {
+  "bdl_name": "Amen Thompson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Amen Thompson",
+  "nba_id": 1641708
+ },
+ "56677826": {
+  "bdl_name": "Ausar Thompson",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Ausar Thompson",
+  "nba_id": 1641709
+ },
+ "56677827": {
+  "bdl_name": "Anthony Black",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Anthony Black",
+  "nba_id": 1641710
+ },
+ "56677828": {
+  "bdl_name": "Gradey Dick",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Gradey Dick",
+  "nba_id": 1641711
+ },
+ "56677829": {
+  "bdl_name": "Rayan Rupert",
+  "first_seen": "2026-11-02",
+  "how": "name",
+  "name": "Rayan Rupert",
+  "nba_id": 1641712
+ },
+ "56677830": {
+  "bdl_name": "GG Jackson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "GG Jackson",
+  "nba_id": 1641713
+ },
+ "56677831": {
+  "bdl_name": "Cam Whitmore",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Cam Whitmore",
+  "nba_id": 1641715
+ },
+ "56677832": {
+  "bdl_name": "Jarace Walker",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jarace Walker",
+  "nba_id": 1641716
+ },
+ "56677833": {
+  "bdl_name": "Cason Wallace",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Cason Wallace",
+  "nba_id": 1641717
+ },
+ "56677834": {
+  "bdl_name": "Keyonte George",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Keyonte George",
+  "nba_id": 1641718
+ },
+ "56677837": {
+  "bdl_name": "Jordan Hawkins",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Jordan Hawkins",
+  "nba_id": 1641722
+ },
+ "56677838": {
+  "bdl_name": "Kobe Bufkin",
+  "first_seen": "2026-11-23",
+  "how": "name",
+  "name": "Kobe Bufkin",
+  "nba_id": 1641723
+ },
+ "56677839": {
+  "bdl_name": "Jett Howard",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Jett Howard",
+  "nba_id": 1641724
+ },
+ "56677842": {
+  "bdl_name": "Brice Sensabaugh",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Brice Sensabaugh",
+  "nba_id": 1641729
+ },
+ "56677843": {
+  "bdl_name": "Noah Clowney",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Noah Clowney",
+  "nba_id": 1641730
+ },
+ "56677844": {
+  "bdl_name": "Bilal Coulibaly",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Bilal Coulibaly",
+  "nba_id": 1641731
+ },
+ "56677849": {
+  "bdl_name": "Kobe Brown",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Kobe Brown",
+  "nba_id": 1641738
+ },
+ "56677850": {
+  "bdl_name": "Toumani Camara",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Toumani Camara",
+  "nba_id": 1641739
+ },
+ "56677851": {
+  "bdl_name": "Jaylen Clark",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaylen Clark",
+  "nba_id": 1641740
+ },
+ "56677858": {
+  "bdl_name": "Brandin Podziemski",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Brandin Podziemski",
+  "nba_id": 1641764
+ },
+ "56677859": {
+  "bdl_name": "Olivier-Maxence Prosper",
+  "first_seen": "2026-10-29",
+  "how": "name",
+  "name": "Olivier-Maxence Prosper",
+  "nba_id": 1641765
+ },
+ "56677861": {
+  "bdl_name": "Ben Sheppard",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ben Sheppard",
+  "nba_id": 1641767
+ },
+ "56677862": {
+  "bdl_name": "Jalen Slawson",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Jalen Slawson",
+  "nba_id": 1641771
+ },
+ "56677864": {
+  "bdl_name": "Jordan Walsh",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jordan Walsh",
+  "nba_id": 1641775
+ },
+ "56677866": {
+  "bdl_name": "Leaky Black",
+  "first_seen": "2026-10-25",
+  "how": "name",
+  "name": "Leaky Black",
+  "nba_id": 1641778
+ },
+ "56677872": {
+  "bdl_name": "Craig Porter",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Craig Porter Jr.",
+  "nba_id": 1641854
+ },
+ "56783340": {
+  "bdl_name": "Duop Reath",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Duop Reath",
+  "nba_id": 1641871
+ },
+ "57": {
+  "bdl_name": "Devin Booker",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Devin Booker",
+  "nba_id": 1626164
+ },
+ "57875092": {
+  "bdl_name": "Gui Santos",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Gui Santos",
+  "nba_id": 1630611
+ },
+ "60": {
+  "bdl_name": "Tony Bradley",
+  "first_seen": "2026-10-26",
+  "how": "name",
+  "name": "Tony Bradley",
+  "nba_id": 1628396
+ },
+ "61": {
+  "bdl_name": "Mikal Bridges",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Mikal Bridges",
+  "nba_id": 1628969
+ },
+ "62": {
+  "bdl_name": "Miles Bridges",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Miles Bridges",
+  "nba_id": 1628970
+ },
+ "64270026": {
+  "bdl_name": "Pete Nance",
+  "first_seen": "2026-11-11",
+  "how": "name",
+  "name": "Pete Nance",
+  "nba_id": 1631250
+ },
+ "66": {
+  "bdl_name": "Dillon Brooks",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Dillon Brooks",
+  "nba_id": 1628415
+ },
+ "666400": {
+  "bdl_name": "Nickeil Alexander-Walker",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Nickeil Alexander-Walker",
+  "nba_id": 1629638
+ },
+ "666423": {
+  "bdl_name": "RJ Barrett",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "RJ Barrett",
+  "nba_id": 1629628
+ },
+ "666442": {
+  "bdl_name": "Goga Bitadze",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Goga Bitadze",
+  "nba_id": 1629048
+ },
+ "666508": {
+  "bdl_name": "Nicolas Claxton",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Nic Claxton",
+  "nba_id": 1629651
+ },
+ "666541": {
+  "bdl_name": "Luguentz Dort",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Luguentz Dort",
+  "nba_id": 1629652
+ },
+ "666560": {
+  "bdl_name": "Tacko Fall",
+  "first_seen": "2026-11-06",
+  "how": "name",
+  "name": "Tacko Fall",
+  "nba_id": 1629605
+ },
+ "666577": {
+  "bdl_name": "Daniel Gafford",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Daniel Gafford",
+  "nba_id": 1629655
+ },
+ "666581": {
+  "bdl_name": "Darius Garland",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Darius Garland",
+  "nba_id": 1629636
+ },
+ "666604": {
+  "bdl_name": "Javonte Green",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Javonte Green",
+  "nba_id": 1629750
+ },
+ "666609": {
+  "bdl_name": "Rui Hachimura",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Rui Hachimura",
+  "nba_id": 1629060
+ },
+ "666626": {
+  "bdl_name": "Jaxson Hayes",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jaxson Hayes",
+  "nba_id": 1629637
+ },
+ "666633": {
+  "bdl_name": "Tyler Herro",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Tyler Herro",
+  "nba_id": 1629639
+ },
+ "666656": {
+  "bdl_name": "De'Andre Hunter",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "De'Andre Hunter",
+  "nba_id": 1629631
+ },
+ "666676": {
+  "bdl_name": "Ty Jerome",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ty Jerome",
+  "nba_id": 1629660
+ },
+ "666679": {
+  "bdl_name": "Cameron Johnson",
+  "first_seen": null,
+  "how": "shadow-test name map",
+  "name": "Cam Johnson",
+  "nba_id": 1629661
+ },
+ "666682": {
+  "bdl_name": "Keldon Johnson",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Keldon Johnson",
+  "nba_id": 1629640
+ },
+ "666743": {
+  "bdl_name": "Terance Mann",
+  "first_seen": "2026-10-30",
+  "how": "name",
+  "name": "Terance Mann",
+  "nba_id": 1629611
+ },
+ "666747": {
+  "bdl_name": "Caleb Martin",
+  "first_seen": "2026-10-28",
+  "how": "name",
+  "name": "Caleb Martin",
+  "nba_id": 1628997
+ },
+ "666767": {
+  "bdl_name": "Jordan McLaughlin",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Jordan McLaughlin",
+  "nba_id": 1629162
+ },
+ "666786": {
+  "bdl_name": "Ja Morant",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Ja Morant",
+  "nba_id": 1629630
+ },
+ "666848": {
+  "bdl_name": "Jordan Poole",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Jordan Poole",
+  "nba_id": 1629673
+ },
+ "666849": {
+  "bdl_name": "Kevin Porter Jr.",
+  "first_seen": "2026-12-02",
+  "how": "name",
+  "name": "Kevin Porter Jr.",
+  "nba_id": 1629645
+ },
+ "666908": {
+  "bdl_name": "Max Strus",
+  "first_seen": "2026-11-02",
+  "how": "name",
+  "name": "Max Strus",
+  "nba_id": 1629622
+ },
+ "666923": {
+  "bdl_name": "Matisse Thybulle",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Matisse Thybulle",
+  "nba_id": 1629680
+ },
+ "666940": {
+  "bdl_name": "Dean Wade",
+  "first_seen": "2026-10-24",
+  "how": "name",
+  "name": "Dean Wade",
+  "nba_id": 1629731
+ },
+ "666950": {
+  "bdl_name": "P.J. Washington",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "P.J. Washington",
+  "nba_id": 1629023
+ },
+ "666956": {
+  "bdl_name": "Coby White",
+  "first_seen": "2026-11-02",
+  "how": "name",
+  "name": "Coby White",
+  "nba_id": 1629632
+ },
+ "666965": {
+  "bdl_name": "Grant Williams",
+  "first_seen": "2026-11-12",
+  "how": "name",
+  "name": "Grant Williams",
+  "nba_id": 1629684
+ },
+ "666969": {
+  "bdl_name": "Zion Williamson",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Zion Williamson",
+  "nba_id": 1629627
+ },
+ "667378": {
+  "bdl_name": "Naz Reid",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Naz Reid",
+  "nba_id": 1629675
+ },
+ "70": {
+  "bdl_name": "Jaylen Brown",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jaylen Brown",
+  "nba_id": 1627759
+ },
+ "73": {
+  "bdl_name": "Jalen Brunson",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Jalen Brunson",
+  "nba_id": 1628973
+ },
+ "74": {
+  "bdl_name": "Thomas Bryant",
+  "first_seen": "2026-10-31",
+  "how": "name",
+  "name": "Thomas Bryant",
+  "nba_id": 1628418
+ },
+ "795959473": {
+  "bdl_name": "Pat Spencer",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Pat Spencer",
+  "nba_id": 1630311
+ },
+ "8": {
+  "bdl_name": "Grayson Allen",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Grayson Allen",
+  "nba_id": 1628960
+ },
+ "81": {
+  "bdl_name": "Kentavious Caldwell-Pope",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Kentavious Caldwell-Pope",
+  "nba_id": 203484
+ },
+ "83": {
+  "bdl_name": "Clint Capela",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Clint Capela",
+  "nba_id": 203991
+ },
+ "85": {
+  "bdl_name": "Wendell Carter Jr.",
+  "first_seen": "2026-10-21",
+  "how": "name",
+  "name": "Wendell Carter Jr.",
+  "nba_id": 1628976
+ },
+ "87": {
+  "bdl_name": "Jevon Carter",
+  "first_seen": "2026-10-23",
+  "how": "name",
+  "name": "Jevon Carter",
+  "nba_id": 1628975
+ },
+ "89": {
+  "bdl_name": "Alex Caruso",
+  "first_seen": "2026-10-20",
+  "how": "name",
+  "name": "Alex Caruso",
+  "nba_id": 1627936
+ },
+ "9": {
+  "bdl_name": "Jarrett Allen",
+  "first_seen": "2026-10-22",
+  "how": "name",
+  "name": "Jarrett Allen",
+  "nba_id": 1628386
+ }
+}
