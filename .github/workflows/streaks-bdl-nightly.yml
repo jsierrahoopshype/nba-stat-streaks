@@ -82,19 +82,19 @@ jobs:
           git config user.name  "nba-streaks-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          # Stage ONLY the build outputs and the two id maps: never scripts, history/,
+          # Stage ONLY the build outputs and the id files in data/bdl/: never scripts, history/,
           # data/bdl-cache/ (raw BDL data) or anything else under data/.
           git add -A -- active-state.json active-streaks.html lastgame.html index.html feats.html \
             droughts.html teams.html players teams streaks-data.js feats-data.js search-index.js \
             droughts-data.js droughts-leaderboard-data.js sitemap.xml sitemap-lastmod.json \
             on-a-run.html data/on-a-run.json data/player-meta-cache.json \
-            data/bdl/player-map.json data/bdl/game-map.json
+            data/bdl/player-map.json data/bdl/game-map.json data/bdl/sub-minute-appearances.json
 
           staged="$(git diff --cached --name-only)"
           echo "Staged $(echo "$staged" | grep -c . || true) file(s)"
 
           # Hard guard: abort if anything outside the allowed set got staged.
-          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|data/bdl/(player|game)-map\.json)$'; then
+          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|data/bdl/(player-map|game-map|sub-minute-appearances)\.json)$'; then
             echo "::error::Out-of-scope file staged; refusing to commit."
             git reset -q; exit 1
           fi

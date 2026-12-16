@@ -17,8 +17,12 @@ What it does, each run:
      play-in games; postseason -> PO, everything else -> RS (Cup group and
      knockout games count as regular season, as before).
   3. Zero-minute rows are did-not-play and are left out (the season file lists
-     only players who played). A row with 0:00 but a recorded stat is kept as an
-     appearance, as the engine would count it (logged; should not happen).
+     only players who played), with two exceptions that keep the pages unchanged:
+       - a 0:00 row with a recorded stat (he was on the floor);
+       - a 0:00 row for a player NBA.com lists as having played in that game: a few
+         seconds on the floor round to 0:00 and BDL cannot tell that apart from a
+         DNP (no DNP reasons). Confirmed once against the id reference, then kept
+         in data/bdl/sub-minute-appearances.json (ids only) so it never flips.
   4. Ids: BDL player and game ids -> NBA.com ids through the permanent maps in
      data/bdl/ (committed: ids and names only, no stats). New players and games
      are matched automatically by name + team + game against the nba-editorial-bots
@@ -59,6 +63,7 @@ CACHE_DIR = os.path.join(BASE, "data", "bdl-cache")      # gitignored, never com
 MAP_DIR = os.path.join(BASE, "data", "bdl")               # committed: ids + names only
 PLAYER_MAP = os.path.join(MAP_DIR, "player-map.json")
 GAME_MAP = os.path.join(MAP_DIR, "game-map.json")
+SUB_MINUTE = os.path.join(MAP_DIR, "sub-minute-appearances.json")
 SEED_NAME_MAP = os.path.join(BASE, "data", "bdl-shadow", "name-map.json")
 UNMATCHED = os.path.join(CACHE_DIR, "unmatched.json")
 RUN_REPORT = os.path.join(CACHE_DIR, "run-report.md")
@@ -488,7 +493,26 @@ def counted_games(cache, season):
     return out, skipped
 
 
-def build_csv(cache, season, ref, pmap, gmap, notes):
+def confirm_sub_minute(r, g, ref, pmap, claimed):
+    """NBA id if the reference lists this 0:00 player as having played in the game."""
+    cands = ref.rows().get((g["date"], r["team"]), [])
+    if not cands:
+        return None
+    k = str(r["pid"])
+    if k in pmap:
+        nid = pmap[k]["nba_id"]
+        return nid if any(int(c["PLAYER_ID"]) == nid for c in cands) else None
+    hit = match_in_game(r, cands, taken=set())
+    if hit and hit[0] not in claimed:
+        pmap[k] = {"nba_id": hit[0], "name": hit[1], "bdl_name": f"{r['first']} {r['last']}".strip(),
+                   "how": hit[2], "first_seen": g["date"]}
+        claimed[hit[0]] = k
+        return hit[0]
+    return None
+
+
+def build_csv(cache, season, ref, pmap, gmap, notes, submin=None):
+    submin = {} if submin is None else submin
     games, skipped = counted_games(cache, season)
     notes.extend(skipped)
     # 1) game ids
@@ -542,7 +566,7 @@ def build_csv(cache, season, ref, pmap, gmap, notes):
                 "reason": conflict or "no NBA.com match by name + team + game yet",
             })
     # 3) rows
-    rows, zero_with_stats, dnp = [], 0, 0
+    rows, zero_with_stats, dnp, sub_minute = [], 0, 0, 0
     for gid, g, stype in games:
         nba_gid = gmap.get(gid, {}).get("nba_id")
         if not nba_gid:
@@ -552,8 +576,17 @@ def build_csv(cache, season, ref, pmap, gmap, notes):
         for r in cache["stats"].get(gid, []):
             secs = minutes_seconds(r["min"])
             if not played(r):
-                dnp += 1                           # zero minutes, nothing recorded: did not play
-                continue
+                key = f"{gid}:{r['pid']}"
+                if key not in submin:
+                    nid = confirm_sub_minute(r, g, ref, pmap, claimed)
+                    if nid:
+                        submin[key] = {"nba_id": nid, "date": g["date"], "team": r["team"]}
+                        print(f"  sub-minute appearance: {r['first']} {r['last']} ({r['team']}) {g['date']}",
+                              flush=True)
+                if key not in submin:
+                    dnp += 1                       # zero minutes, nothing recorded: did not play
+                    continue
+                sub_minute += 1
             if secs <= 0:
                 zero_with_stats += 1               # 0:00 but a recorded stat: he was on the floor
             m = pmap.get(str(r["pid"]))
@@ -580,6 +613,8 @@ def build_csv(cache, season, ref, pmap, gmap, notes):
         notes.append(f"{placeholder} game(s) without an NBA.com game id yet (placeholder ids)")
     if zero_with_stats:
         notes.append(f"{zero_with_stats} zero-minute row(s) with a recorded stat kept as appearances")
+    if sub_minute:
+        notes.append(f"{sub_minute} 0:00 row(s) kept as appearances: NBA.com lists them as played (seconds)")
     notes.append(f"{dnp} zero-minute rows left out as did-not-play")
     return rows, unmatched
 
@@ -603,6 +638,7 @@ def main(argv=None):
     current = nba_season(last_night)
     pmap = load_json(PLAYER_MAP, {})
     gmap = load_json(GAME_MAP, {})
+    submin = load_json(SUB_MINUTE, {})
     seed_player_map(pmap)
     api = None
     if not a.offline:
@@ -628,7 +664,7 @@ def main(argv=None):
                 cache = update_cache(api, season, a.full, min(last_night, datetime.date(season + 1, 6, 30)), notes)
                 save_cache(season, cache)
         ref = Reference(season)
-        rows, unmatched = build_csv(cache, season, ref, pmap, gmap, notes)
+        rows, unmatched = build_csv(cache, season, ref, pmap, gmap, notes, submin)
         if ref.note:
             notes.append(ref.note)
         write_csv(rows, os.path.join(CACHE_DIR, f"player_games_{season_label(season)}.csv"))
@@ -653,6 +689,7 @@ def main(argv=None):
 
     write_json(PLAYER_MAP, pmap)
     write_json(GAME_MAP, gmap)
+    write_json(SUB_MINUTE, submin)
     write_json(UNMATCHED, all_unmatched)
     if api is not None:
         report.append(f"BDL calls this run: {api.calls}" + (" (rate limited: 5/min pace)" if api.limited else ""))

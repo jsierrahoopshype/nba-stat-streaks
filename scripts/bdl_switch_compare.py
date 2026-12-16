@@ -95,7 +95,7 @@ def data_diff(a, b):
             if r[f"{c}_a"] != r[f"{c}_b"]:
                 diffs.append({"game": r["GAME_ID"], "date": r["GAME_DATE_a"], "matchup": r["MATCHUP_a"],
                               "pid": r["PLAYER_ID"], "name": r["PLAYER_NAME_a"], "team": r["TEAM_ABBREVIATION_a"],
-                              "stat": c, "live": r[f"{c}_a"], "bdl": r[f"{c}_b"]})
+                              "stat": c, "live": int(r[f"{c}_a"]), "bdl": int(r[f"{c}_b"])})
     # teammate credit swaps: same game, team, stat; deltas cancel out
     by = defaultdict(list)
     for d in diffs:
@@ -211,6 +211,49 @@ def excerpt(live_p, new_p, n=6):
     return out
 
 
+# ---------------- official check: the NBA.com game page (current box score) ---------------- #
+NBA_GAME = "https://www.nba.com/game/{gid}/box-score"
+NBA_FIELD = {"MIN": "minutes", "PTS": "points", "REB": "reboundsTotal", "AST": "assists", "STL": "steals",
+             "BLK": "blocks", "FG3M": "threePointersMade", "FGA": "fieldGoalsAttempted", "FTA": "freeThrowsAttempted"}
+
+
+def official_check(diffs):
+    """d["official"] = which side the current official NBA.com box score agrees with. A value
+    where it agrees with BDL is a later official stat correction; with live, a BDL error."""
+    cache = {}
+    for d in diffs:
+        gid = d["game"]
+        if gid not in cache:
+            cache[gid] = None
+            try:
+                req = urllib.request.Request(NBA_GAME.format(gid=gid), headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "text/html"})
+                with urllib.request.urlopen(req, timeout=45) as r:
+                    h = r.read().decode("utf-8", "replace")
+                js = json.loads(re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+                                          h, re.S).group(1))
+                g = js["props"]["pageProps"]["game"]
+                cache[gid] = {str(p["personId"]): p.get("statistics") or {}
+                              for t in ("homeTeam", "awayTeam") for p in g[t].get("players", [])}
+            except Exception as e:
+                print(f"  NBA.com {gid}: {type(e).__name__}", flush=True)
+            time.sleep(0.5)
+        box = cache[gid]
+        st = (box or {}).get(d["pid"])
+        if st is None:
+            d["official"] = "not available"
+            continue
+        v = st.get(NBA_FIELD[d["stat"]])
+        if d["stat"] == "MIN":
+            d["official_raw"] = v
+            try:
+                v = int(str(v or "0:00").split(":")[0])
+            except ValueError:
+                v = None
+        d["official"] = ("= BDL (official correction)" if v == d["bdl"] else
+                         "= live (BDL differs from the official record)" if v == d["live"] else "neither")
+
+
 # ---------------- ESPN cross-check (agreement only) ---------------- #
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={d}"
 ESPN_SUM = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}"
@@ -301,6 +344,7 @@ def main():
         bdl_report = open(rp, encoding="utf-8").read()
     unmatched = json.load(open(os.path.join(CACHE, "unmatched.json"))) if os.path.exists(
         os.path.join(CACHE, "unmatched.json")) else []
+    official_check(dd["diffs"])
     if a.espn:
         espn_check(dd["diffs"])
 
@@ -315,6 +359,13 @@ def main():
         blockers.append(f"{len(dd['b_only'])} BDL player line(s) not in live")
     if dd["other"]:
         blockers.append(f"{len(dd['other'])} date/team/matchup mismatch(es)")
+    not_corr = [d for d in dd["diffs"] if not d["official"].startswith("= BDL")]
+    if not_corr:
+        blockers.append(f"{len(not_corr)} of {len(dd['diffs'])} differing values are NOT official stat corrections: "
+                        f"the current NBA.com box score does not match BDL "
+                        f"({sum(1 for d in not_corr if d['official'].startswith('= live'))} match live, "
+                        f"{sum(1 for d in not_corr if d['official'] == 'neither')} match neither, "
+                        f"{sum(1 for d in not_corr if d['official'] == 'not available')} not available)")
 
     builds = None
     if not a.skip_builds:
@@ -366,21 +417,27 @@ def main():
     kinds = defaultdict(int)
     for d in dd["diffs"]:
         kinds[d["kind"]] += 1
-    L += ["## Every value that differs (stat corrections)", "",
+    ok = defaultdict(int)
+    for d in dd["diffs"]:
+        ok[d["official"]] += 1
+    L += ["## Every value that differs", "",
           "Kinds: " + ", ".join(f"{k}: {v}" for k, v in sorted(kinds.items())) +
           ". A *teammate credit swap* is the same stat moving between teammates in one game "
-          "(total unchanged), the usual shape of an official stat correction.", ""]
+          "(total unchanged), the usual shape of an official stat correction.", "",
+          "**Official check** against the current box score on NBA.com (the official record, which carries "
+          "later stat corrections): " + ", ".join(f"{k}: {v}" for k, v in sorted(ok.items())) + ".", ""]
     if a.espn:
         ek = defaultdict(int)
         for d in dd["diffs"]:
             ek[d["espn"]] += 1
         L += ["ESPN cross-check (independent, not official; only agreement shown): " +
               ", ".join(f"{k}: {v}" for k, v in sorted(ek.items())), ""]
-    hdr = "| Game | Player | Team | Stat | Live | BDL | Kind |" + (" ESPN |" if a.espn else "")
+    hdr = "| Game | Player | Team | Stat | Live | BDL | Kind | NBA.com now |" + (" ESPN |" if a.espn else "")
     L += [hdr, "|" + "---|" * (hdr.count("|") - 1)]
-    for d in sorted(dd["diffs"], key=lambda d: (d["date"], d["game"], d["stat"], d["name"])):
+    for d in sorted(dd["diffs"], key=lambda d: (d["official"].startswith("= BDL"), d["date"], d["game"], d["stat"], d["name"])):
         L.append(f"| {d['date']} {d['matchup']} | {d['name']} | {d['team']} | {SHOWN[d['stat']]} | {d['live']} | "
-                 f"{d['bdl']} | {d['kind']} |" + (f" {d['espn']} |" if a.espn else ""))
+                 f"{d['bdl']} | {d['kind']} | {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else "")
+                 + " |" + (f" {d['espn']} |" if a.espn else ""))
     L.append("")
     L += ["## Cup final", "",
           "BDL lists the NBA Cup Championship (2026-12-11, SAS vs BOS) as an ordinary game; "

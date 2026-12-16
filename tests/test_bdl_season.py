@@ -82,6 +82,25 @@ class T(unittest.TestCase):
         self.assertTrue(any("NBA Cup Championship" in n for n in notes))
         self.assertEqual(pmap["100"]["nba_id"], 1627759)
 
+    def test_sub_minute_appearance(self):
+        g = {"id": 5, "date": "2026-11-29", "status": "Final", "post": False, "home": "POR", "vis": "NOP"}
+        cache = {"games": {"5": g}, "playin": [], "stats": {"5": [
+            stat(300, "DeAndre", "Jordan", "NOP", "0:00"),          # NBA.com: played a few seconds
+            stat(301, "Bench", "Guy", "NOP", "0:00"),               # real DNP
+            stat(302, "Jordan", "Poole", "NOP", "24:00", pts=23)]}}
+        r = StubRef({("2026-11-29", "NOP"): [ref(201599, "DeAndre Jordan", "NOP"),
+                                             ref(1629673, "Jordan Poole", "NOP", 23)]},
+                    {("2026-11-29", "POR", "NOP"): "0022600309"})
+        submin, notes = {}, []
+        rows, unmatched = S.build_csv(cache, 2026, r, {}, {}, notes, submin)
+        self.assertEqual(sorted((x["PLAYER_ID"], x["MIN"]) for x in rows), [(201599, 0), (1629673, 24)])
+        self.assertEqual(list(submin), ["5:300"])
+        self.assertEqual(unmatched, [])
+        # reference gone the next night: the confirmed appearance stays
+        rows2, _ = S.build_csv(cache, 2026, StubRef({}, {}), {"300": {"nba_id": 201599, "name": "DeAndre Jordan"},
+                               "302": {"nba_id": 1629673, "name": "Jordan Poole"}}, {}, [], submin)
+        self.assertEqual(len(rows2), 2)
+
     def test_placeholder_game_id(self):
         g = {"id": 7, "date": "2026-12-12", "status": "Final", "post": False, "home": "BOS", "vis": "NYK"}
         cache = {"games": {"7": g}, "playin": [], "stats": {"7": [stat(100, "Jaylen", "Brown", "BOS", "30:00")]}}

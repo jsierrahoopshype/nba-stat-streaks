@@ -86,7 +86,7 @@ jobs:
           f=data/bdl-cache/switch-compare.md
           cat "$f" >> "$GITHUB_STEP_SUMMARY"
           mkdir -p "$RUNNER_TEMP/out"
-          cp "$f" data/bdl-cache/run-report.md data/bdl-cache/unmatched.json data/bdl/player-map.json data/bdl/game-map.json "$RUNNER_TEMP/out/"
+          cp "$f" data/bdl-cache/run-report.md data/bdl-cache/unmatched.json data/bdl/*.json "$RUNNER_TEMP/out/"
           if [ -n "$PR" ]; then
             python -c "import json,sys;print(json.dumps({'body':open(sys.argv[1]).read()[:65000]}))" "$f" \
               | gh api -X POST "repos/${{ github.repository }}/issues/$PR/comments" --input - > /dev/null
