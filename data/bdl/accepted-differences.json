@@ -1,0 +1,222 @@
+[
+ {
+  "date": "2026-10-21",
+  "game": "MIN @ MIA",
+  "nba_game_id": "0022600004",
+  "player": "Anthony Edwards",
+  "nba_player_id": 1630162,
+  "team": "MIN",
+  "stat": "MIN",
+  "bdl": 33,
+  "official": "32:36"
+ },
+ {
+  "date": "2026-10-21",
+  "game": "MIN @ MIA",
+  "nba_game_id": "0022600004",
+  "player": "Joan Beringer",
+  "nba_player_id": 1642866,
+  "team": "MIN",
+  "stat": "MIN",
+  "bdl": 14,
+  "official": "13:32"
+ },
+ {
+  "date": "2026-10-21",
+  "game": "MIN @ MIA",
+  "nba_game_id": "0022600004",
+  "player": "Rudy Gobert",
+  "nba_player_id": 203497,
+  "team": "MIN",
+  "stat": "MIN",
+  "bdl": 32,
+  "official": "33:29"
+ },
+ {
+  "date": "2026-10-23",
+  "game": "LAC @ LAL",
+  "nba_game_id": "0022600102",
+  "player": "Kris Dunn",
+  "nba_player_id": 1627739,
+  "team": "LAC",
+  "stat": "REB",
+  "bdl": 5,
+  "official": 4
+ },
+ {
+  "date": "2026-11-16",
+  "game": "GSW @ NOP",
+  "nba_game_id": "0022600251",
+  "player": "AJ Johnson",
+  "nba_player_id": 1642358,
+  "team": "NOP",
+  "stat": "AST",
+  "bdl": 0,
+  "official": 1
+ },
+ {
+  "date": "2026-11-16",
+  "game": "GSW @ NOP",
+  "nba_game_id": "0022600251",
+  "player": "Malik Dia",
+  "nba_player_id": 1643738,
+  "team": "NOP",
+  "stat": "AST",
+  "bdl": 1,
+  "official": 0
+ },
+ {
+  "date": "2026-11-16",
+  "game": "GSW @ NOP",
+  "nba_game_id": "0022600251",
+  "player": "Brandin Podziemski",
+  "nba_player_id": 1641764,
+  "team": "GSW",
+  "stat": "BLK",
+  "bdl": 2,
+  "official": 1
+ },
+ {
+  "date": "2026-11-16",
+  "game": "GSW @ NOP",
+  "nba_game_id": "0022600251",
+  "player": "Karlo Matković",
+  "nba_player_id": 1631255,
+  "team": "NOP",
+  "stat": "FGA",
+  "bdl": 7,
+  "official": 6
+ },
+ {
+  "date": "2026-11-16",
+  "game": "GSW @ NOP",
+  "nba_game_id": "0022600251",
+  "player": "Jaron Pierre Jr.",
+  "nba_player_id": 1643555,
+  "team": "NOP",
+  "stat": "REB",
+  "bdl": 4,
+  "official": 3
+ },
+ {
+  "date": "2026-11-16",
+  "game": "GSW @ NOP",
+  "nba_game_id": "0022600251",
+  "player": "Jaron Pierre Jr.",
+  "nba_player_id": 1643555,
+  "team": "NOP",
+  "stat": "STL",
+  "bdl": 0,
+  "official": 1
+ },
+ {
+  "date": "2026-11-20",
+  "game": "PHX @ UTA",
+  "nba_game_id": "0022600049",
+  "player": "Brice Sensabaugh",
+  "nba_player_id": 1641729,
+  "team": "UTA",
+  "stat": "MIN",
+  "bdl": 26,
+  "official": "25:44"
+ },
+ {
+  "date": "2026-11-21",
+  "game": "NOP @ SAS",
+  "nba_game_id": "0022600278",
+  "player": "Devin Vassell",
+  "nba_player_id": 1630170,
+  "team": "SAS",
+  "stat": "REB",
+  "bdl": 3,
+  "official": 4
+ },
+ {
+  "date": "2026-11-21",
+  "game": "NOP @ SAS",
+  "nba_game_id": "0022600278",
+  "player": "Yves Missi",
+  "nba_player_id": 1642274,
+  "team": "NOP",
+  "stat": "REB",
+  "bdl": 13,
+  "official": 14
+ },
+ {
+  "date": "2026-11-30",
+  "game": "BOS @ DAL",
+  "nba_game_id": "0022600316",
+  "player": "Walter Clayton Jr.",
+  "nba_player_id": 1642383,
+  "team": "DAL",
+  "stat": "AST",
+  "bdl": 4,
+  "official": 3
+ },
+ {
+  "date": "2026-11-30",
+  "game": "BOS @ DAL",
+  "nba_game_id": "0022600316",
+  "player": "Santi Aldama",
+  "nba_player_id": 1630583,
+  "team": "DAL",
+  "stat": "BLK",
+  "bdl": 1,
+  "official": 0
+ },
+ {
+  "date": "2026-11-30",
+  "game": "SAS @ MIL",
+  "nba_game_id": "0022600317",
+  "player": "Carter Bryant",
+  "nba_player_id": 1642868,
+  "team": "SAS",
+  "stat": "REB",
+  "bdl": 5,
+  "official": 4
+ },
+ {
+  "date": "2026-12-01",
+  "game": "MEM @ PHI",
+  "nba_game_id": "0022600320",
+  "player": "Dominick Barlow",
+  "nba_player_id": 1631230,
+  "team": "PHI",
+  "stat": "STL",
+  "bdl": 2,
+  "official": 3
+ },
+ {
+  "date": "2026-12-01",
+  "game": "MEM @ PHI",
+  "nba_game_id": "0022600320",
+  "player": "VJ Edgecombe",
+  "nba_player_id": 1642845,
+  "team": "PHI",
+  "stat": "STL",
+  "bdl": 2,
+  "official": 1
+ },
+ {
+  "date": "2026-12-01",
+  "game": "UTA @ GSW",
+  "nba_game_id": "0022600326",
+  "player": "Charles Bassey",
+  "nba_player_id": 1629646,
+  "team": "GSW",
+  "stat": "STL",
+  "bdl": 1,
+  "official": 2
+ },
+ {
+  "date": "2026-12-01",
+  "game": "UTA @ GSW",
+  "nba_game_id": "0022600326",
+  "player": "Draymond Green",
+  "nba_player_id": 203110,
+  "team": "GSW",
+  "stat": "STL",
+  "bdl": 4,
+  "official": 3
+ }
+]

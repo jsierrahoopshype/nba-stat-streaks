@@ -9,7 +9,7 @@ Builds https://hoopsmatic.com/streaks-droughts/ : streaks, droughts, feats, play
 
 ## Nightly update
 
-`.github/workflows/streaks-bdl-nightly.yml` runs daily at 09:00 UTC and by hand (Actions > *Nightly streak update (Ball Don't Lie)* > Run workflow). It re-pulls the last 3 nights from Ball Don't Lie (stat corrections included), rebuilds the whole section with `nightly_build.py`, and commits only the built pages and the id maps, behind the key-leak guard. Players it cannot match to an NBA.com id are left out and listed in the issue *Stat Streaks: Ball Don't Lie players without an NBA.com id*.
+`.github/workflows/streaks-bdl-nightly.yml` runs daily at 09:00 UTC, re-pulls the whole season on Mondays at 10:30 UTC (so later Ball Don't Lie corrections reach the site), and runs by hand (Actions > *Nightly streak update (Ball Don't Lie)* > Run workflow). It re-pulls the last 3 nights from Ball Don't Lie (stat corrections included), rebuilds the whole section with `nightly_build.py`, and commits only the built pages and the id maps, behind the key-leak guard. 20 known values where Ball Don't Lie differs from the official NBA.com box score were accepted at the switch (`data/bdl/accepted-differences.json`, sent to Ball Don't Lie). Players it cannot match to an NBA.com id are left out and listed in the issue *Stat Streaks: Ball Don't Lie players without an NBA.com id*.
 
 The previous pipeline (nba-editorial-bots season file, `.github/workflows/nightly-streaks.yml`) is still here, disabled.
 

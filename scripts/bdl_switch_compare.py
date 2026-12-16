@@ -46,6 +46,9 @@ sys.path.insert(0, BASE)
 CACHE = os.path.join(BASE, "data", "bdl-cache")
 WORK = os.environ.get("RUNNER_TEMP") or os.path.join(BASE, "data", "bdl-cache", "work")
 OUT_MD = os.path.join(CACHE, "switch-compare.md")
+# Values where BDL differs from the official record and Jorge chose to switch anyway
+# (2026-12-16; sent to Ball Don't Lie). Any other non-correction still blocks.
+ACCEPTED = os.path.join(BASE, "data", "bdl", "accepted-differences.json")
 SEASON = "2026-27"
 VALS = ["MIN", "PTS", "REB", "AST", "STL", "BLK", "FG3M", "FGA", "FTA"]
 SHOWN = {"MIN": "minutes", "PTS": "points", "REB": "rebounds", "AST": "assists", "STL": "steals",
@@ -345,6 +348,13 @@ def main():
     unmatched = json.load(open(os.path.join(CACHE, "unmatched.json"))) if os.path.exists(
         os.path.join(CACHE, "unmatched.json")) else []
     official_check(dd["diffs"])
+    accepted = set()
+    if os.path.exists(ACCEPTED):
+        for e in json.load(open(ACCEPTED, encoding="utf-8")):
+            accepted.add((str(e["nba_game_id"]).zfill(10), str(e["nba_player_id"]), e["stat"], int(e["bdl"])))
+    for d in dd["diffs"]:
+        if not d["official"].startswith("= BDL") and (d["game"], d["pid"], d["stat"], d["bdl"]) in accepted:
+            d["official"] = "accepted: " + d["official"]
     if a.espn:
         espn_check(dd["diffs"])
 
@@ -359,7 +369,7 @@ def main():
         blockers.append(f"{len(dd['b_only'])} BDL player line(s) not in live")
     if dd["other"]:
         blockers.append(f"{len(dd['other'])} date/team/matchup mismatch(es)")
-    not_corr = [d for d in dd["diffs"] if not d["official"].startswith("= BDL")]
+    not_corr = [d for d in dd["diffs"] if not d["official"].startswith(("= BDL", "accepted"))]
     if not_corr:
         blockers.append(f"{len(not_corr)} of {len(dd['diffs'])} differing values are NOT official stat corrections: "
                         f"the current NBA.com box score does not match BDL "
@@ -387,8 +397,10 @@ def main():
          f"Generated {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC. "
          f"Live build on main covers games through **{through}**; both sources are cut at that date.", ""]
     L += ["## Verdict", ""]
-    L += (["**Switch: OK.** Every difference is a changed stat value on a player-game both sources have "
-           "(stat corrections) or the NBA Cup final, which is left out."] if not blockers else
+    n_acc = sum(1 for d in dd["diffs"] if d["official"].startswith("accepted"))
+    L += (["**Switch: OK.** Every difference is an official stat correction, the NBA Cup final (left out)"
+           + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
+              "from the official record; switch approved anyway)" if n_acc else "") + "."] if not blockers else
           ["**Do not switch.** Differences that are not stat corrections:"] + [f"- {x}" for x in blockers])
     L += ["", "## Data", "",
           f"| | |", "|---|---|",
@@ -434,7 +446,7 @@ def main():
               ", ".join(f"{k}: {v}" for k, v in sorted(ek.items())), ""]
     hdr = "| Game | Player | Team | Stat | Live | BDL | Kind | NBA.com now |" + (" ESPN |" if a.espn else "")
     L += [hdr, "|" + "---|" * (hdr.count("|") - 1)]
-    for d in sorted(dd["diffs"], key=lambda d: (d["official"].startswith("= BDL"), d["date"], d["game"], d["stat"], d["name"])):
+    for d in sorted(dd["diffs"], key=lambda d: (d["official"].startswith(("= BDL", "accepted")), d["official"].startswith("= BDL"), d["date"], d["game"], d["stat"], d["name"])):
         L.append(f"| {d['date']} {d['matchup']} | {d['name']} | {d['team']} | {SHOWN[d['stat']]} | {d['live']} | "
                  f"{d['bdl']} | {d['kind']} | {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else "")
                  + " |" + (f" {d['espn']} |" if a.espn else ""))

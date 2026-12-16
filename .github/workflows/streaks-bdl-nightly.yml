@@ -1,6 +1,7 @@
 name: Nightly streak update (Ball Don't Lie)
 
-# Daily at 09:00 UTC (every US game is final by then) and by hand from the Actions tab.
+# Daily at 09:00 UTC (every US game is final by then), a whole-season re-pull on Mondays
+# at 10:30 UTC, and by hand from the Actions tab.
 # The 2026-27 season's box scores come from Ball Don't Lie (bdl_season.py); history/
 # stays the source for every earlier season. Each run re-pulls the last 3 nights so
 # stat corrections are picked up (the whole season when there is no cache), maps BDL
@@ -17,7 +18,8 @@ name: Nightly streak update (Ball Don't Lie)
 # skips and nightly-streaks.yml runs again. See README.md.
 on:
   schedule:
-    - cron: "0 9 * * *"
+    - cron: "0 9 * * *"      # nightly: last 3 nights
+    - cron: "30 10 * * 1"    # Mondays, after the nightly run: whole season, so later BDL corrections land
   workflow_dispatch:
     inputs:
       full_pull:
@@ -62,7 +64,7 @@ jobs:
       - name: Pull from Ball Don't Lie
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-        run: python bdl_season.py ${{ inputs.full_pull && '--full' || '' }}
+        run: python bdl_season.py ${{ (inputs.full_pull || github.event.schedule == '30 10 * * 1') && '--full' || '' }}
 
       - name: Key guard on the pulled data
         env:
