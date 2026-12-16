@@ -3,9 +3,9 @@ name: BDL shadow test
 # Ball Don't Lie 7-day trial (ends 2026-12-23): pulls the 2026-27 regular-season
 # player box scores from BDL and compares them with the box lines the live Stat
 # Streaks pipeline uses. Side experiment only: it reads nothing the site builds
-# from, and commits ONLY data/bdl-shadow/ (never pages, data the site reads, or
-# the sitemap). Daily at 11:00 UTC, by hand from the Actions tab, and once when
-# its own files change on main (so merging it starts the first run).
+# from, and commits ONLY data/bdl-shadow/COMPARE.md and name-map.json (never raw
+# BDL data, pages, data the site reads, or the sitemap). Daily at 11:00 UTC, by
+# hand from the Actions tab, and once when its own files change on main.
 on:
   schedule:
     - cron: "0 11 * * *"
@@ -57,15 +57,17 @@ jobs:
         if: steps.trial.outputs.over != '1'
         run: python scripts/bdl_shadow_compare.py
 
-      - name: Commit ONLY data/bdl-shadow/
+      # Raw BDL data (season-2026-27.json, history-probe.json) stays inside this run:
+      # only the report and the small name map are committed.
+      - name: Commit ONLY COMPARE.md and name-map.json
         if: steps.trial.outputs.over != '1'
         run: |
           git config user.name  "nba-streaks-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # data/* is gitignored, so -f is needed for this one folder.
-          git add -f -A -- data/bdl-shadow
+          # data/* is gitignored, so -f is needed for these two files.
+          git add -f -- data/bdl-shadow/COMPARE.md data/bdl-shadow/name-map.json
           staged="$(git diff --cached --name-only)"
-          if echo "$staged" | grep -v '^$' | grep -qvE '^data/bdl-shadow/[^/]+$'; then
+          if echo "$staged" | grep -v '^$' | grep -qvE '^data/bdl-shadow/(COMPARE\.md|name-map\.json)$'; then
             echo "::error::Out-of-scope file staged; refusing to commit."
             exit 1
           fi
