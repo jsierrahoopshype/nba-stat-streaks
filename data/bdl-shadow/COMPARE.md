@@ -1,16 +1,16 @@
 # Ball Don't Lie shadow test: 2026-27 regular season
 
-Generated 2026-12-16 17:05 UTC. Side experiment only: the live Stat Streaks page and pipeline do not read anything in this folder.
+Generated 2026-12-16 17:39 UTC. Side experiment only: the live Stat Streaks page and pipeline do not read anything in this folder.
 
 ## Sources
 
-- **Ball Don't Lie**: `GET /v1/stats?seasons[]=2026` (2026-27 is written as its start year, 2026), fetched 2026-12-16T17:03:10Z. 12023 rows returned, 12023 kept (final, non-playoff games; dropped 0 postseason and 0 not-final rows).
+- **Ball Don't Lie**: `GET /v1/stats?seasons[]=2026` (2026-27 is written as its start year, 2026), fetched 2026-12-16T17:36:51Z. 12023 rows returned, 12023 kept (final, non-playoff games; dropped 0 postseason and 0 not-final rows).
 - **Live pipeline**: `https://jsierrahoopshype.github.io/nba-editorial-bots/data/player_games_2026-27.csv` (what `fetch_nightly.py` reads), regular-season rows: 8436.
 - Compared over games dated up to **2026-12-15** (live file through 2026-12-15, BDL through 2026-12-15). Games after that date are left out of the missing lists (live: 0, BDL: 0).
 
 ## Fetch time
 
-- 121 API calls (100 rows each), **26.0 minutes** (1560.8 s), at one call every 13 s for the trial's 5 requests/minute.
+- 121 API calls (100 rows each), **26.0 minutes** (1560.2 s), at one call every 13 s for the trial's 5 requests/minute.
 - At ALL-STAR (60/min) the same pull would take about 2.0 min; a nightly update needs only 1 to 3 calls (`dates[]=` last night).
 
 ## Summary
@@ -175,7 +175,7 @@ In the live file but not BDL (0): none
 
 In BDL but not the live file (1): 2026-12-11 SAS @ BOS
 
-Note: the live file has no games at all on 2026-12-11. A lone December game is most likely an NBA Cup knockout game. Cup knockout games before the final count in regular-season stats, so if that is what it is, the live season file is missing it and that is worth checking upstream (nba-editorial-bots).
+See "Missing games, checked against the schedule" below for what the BDL-only game is.
 
 ## Players missing on one side (in matched games)
 
@@ -187,32 +187,42 @@ BDL line (with minutes) with no live line (0):
 
 None.
 
-## Missing games, checked against the official NBA schedule
+## Missing games, checked against the schedule
 
-Could not read the official schedule from cdn.nba.com (HTTP 403), so this check did not run.
+Reference: **ESPN public API (cross-check, not official)**. (cdn.nba.com schedule refused (HTTP 403).)
 
-## 10 mismatches checked against the official box score
+cdn.nba.com refuses requests from GitHub's runners, so this uses ESPN's public scoreboard as a stand-in. ESPN files the NBA Cup final as a regular-season game; it is excluded here because the NBA does not count it in regular-season stats.
 
-Ten of the mismatched player-games (a fixed number per stat, spread across the season), checked against the current box score on cdn.nba.com. Minutes: the live file has whole minutes, so it counts as matching when it equals the official whole minutes; BDL must match to the second when it has seconds.
+Final games from 2026-10-20 through 2026-12-15 that count in regular-season stats: **382**. The live file has 382.
 
-| Game | Player | Stat | Live | BDL | Official | Matches official |
+**Counting games the live data is missing: 0**.
+
+BDL-only game **2026-12-11 SAS @ BOS**: a real game (id 401909456, label "NBA Cup Championship", final). Counts in regular-season stats: **no**. The live data is right to leave it out. BDL's default `/v1/stats` season pull includes it (with `postseason: false`), so a pipeline built on BDL would have to drop it, for example with `season_type=regular`.
+
+## 10 mismatches checked against a reference box score
+
+Reference: **ESPN public API (cross-check, not official)**. Ten of the mismatched player-games (a fixed number per stat, spread evenly across the season). Minutes: the live file has whole minutes. Against the official feed (mm:ss) the live value must equal the whole minutes and BDL must match to the second; ESPN shows rounded whole minutes, so there BDL's minutes are rounded before comparing.
+
+ESPN is not the official record and can itself lag or lead an NBA stat correction, so treat this as a pointer, not a verdict.
+
+| Game | Player | Stat | Live | BDL | Reference | Matches reference |
 |---|---|---|---|---|---|---|
-| 2026-10-25 MEM @ SAC | Cameron Boozer | points | | | not read (HTTP 403) | |
-| 2026-10-25 MEM @ SAC | Cedric Coward | points | | | not read (HTTP 403) | |
-| 2026-10-21 MIN @ MIA | Anthony Edwards | minutes | | | not read (HTTP 403) | |
-| 2026-10-23 POR @ SAC | Deni Avdija | minutes | | | not read (HTTP 403) | |
-| 2026-10-21 PHX @ POR | Jamaree Bouyea | rebounds | | | not read (HTTP 403) | |
-| 2026-10-26 ATL @ HOU | Fred VanVleet | rebounds | | | not read (HTTP 403) | |
-| 2026-10-21 CHA @ BKN | Day'Ron Sharpe | steals | | | not read (HTTP 403) | |
-| 2026-10-26 CHI @ BOS | Noa Essengue | steals | | | not read (HTTP 403) | |
-| 2026-10-22 DEN @ OKC | Alpha Diallo | assists | | | not read (HTTP 403) | |
-| 2026-10-23 POR @ SAC | Donovan Clingan | blocks | | | not read (HTTP 403) | |
+| 2026-10-25 MEM @ SAC | Cameron Boozer | points | 16 | 14 | 14 | **BDL** |
+| 2026-10-25 MEM @ SAC | Cedric Coward | points | 15 | 17 | 17 | **BDL** |
+| 2026-10-21 MIN @ MIA | Anthony Edwards | minutes | 32 | 33:24 | 33 | **BDL** |
+| 2026-11-20 PHX @ UTA | Brice Sensabaugh | minutes | 25 | 26:02 | 26 | **BDL** |
+| 2026-10-21 PHX @ POR | Jamaree Bouyea | rebounds | 2 | 1 | 1 | **BDL** |
+| 2026-12-10 IND @ WAS | Andrew Nembhard | rebounds | 3 | 4 | 4 | **BDL** |
+| 2026-10-21 CHA @ BKN | Day'Ron Sharpe | steals | 0 | 1 | 1 | **BDL** |
+| 2026-12-10 TOR @ MIL | Jamal Shead | steals | 1 | 0 | 0 | **BDL** |
+| 2026-10-25 MEM @ SAC | Ty Jerome | assists | 6 | 7 | 7 | **BDL** |
+| 2026-11-09 SAS @ PHX | Victor Wembanyama | blocks | 9 | 8 | 8 | **BDL** |
 
-Result: not checked 10.
+Result: BDL 10.
 
 ## Could the historical streaks and droughts come from Ball Don't Lie?
 
-History probe: one call (first 100 rows) per sample season, fetched 2026-12-16T17:03:10Z. "Filled" = rows where the field is present; "non-zero" = rows where it is above zero (a 0 in an old season usually means not recorded).
+History probe: one call (first 100 rows) per sample season, fetched 2026-12-16T17:36:51Z. "Filled" = rows where the field is present; "non-zero" = rows where it is above zero (a 0 in an old season usually means not recorded).
 
 | Season | Rows | Dates in sample | MIN filled / non-zero | PTS non-zero | REB non-zero | AST non-zero | STL non-zero | BLK non-zero | 3PM non-zero |
 |---|---|---|---|---|---|---|---|---|---|
