@@ -1,16 +1,16 @@
 # Ball Don't Lie shadow test: 2026-27 regular season
 
-Generated 2026-12-16 14:46 UTC. Side experiment only: the live Stat Streaks page and pipeline do not read anything in this folder.
+Generated 2026-12-16 15:18 UTC. Side experiment only: the live Stat Streaks page and pipeline do not read anything in this folder.
 
 ## Sources
 
-- **Ball Don't Lie**: `GET /v1/stats?seasons[]=2026` (2026-27 is written as its start year, 2026), fetched 2026-12-16T14:44:45Z. 12023 rows returned, 12023 kept (final, non-playoff games; dropped 0 postseason and 0 not-final rows).
+- **Ball Don't Lie**: `GET /v1/stats?seasons[]=2026` (2026-27 is written as its start year, 2026), fetched 2026-12-16T15:16:19Z. 12023 rows returned, 12023 kept (final, non-playoff games; dropped 0 postseason and 0 not-final rows).
 - **Live pipeline**: `https://jsierrahoopshype.github.io/nba-editorial-bots/data/player_games_2026-27.csv` (what `fetch_nightly.py` reads), regular-season rows: 8436.
 - Compared over games dated up to **2026-12-15** (live file through 2026-12-15, BDL through 2026-12-15). Games after that date are left out of the missing lists (live: 0, BDL: 0).
 
 ## Fetch time
 
-- 121 API calls (100 rows each), **26.0 minutes** (1560.2 s), at one call every 13 s for the trial's 5 requests/minute.
+- 121 API calls (100 rows each), **26.0 minutes** (1560.3 s), at one call every 13 s for the trial's 5 requests/minute.
 - At ALL-STAR (60/min) the same pull would take about 2.0 min; a nightly update needs only 1 to 3 calls (`dates[]=` last night).
 
 ## Summary
@@ -21,11 +21,11 @@ Generated 2026-12-16 14:46 UTC. Side experiment only: the live Stat Streaks page
 | Games in BDL (to 2026-12-15) | 383 |
 | Games matched | 382 |
 | Player-games in the live file (to 2026-12-15) | 8436 |
-| Player-games matched | 8371 |
-| Player-games where all 7 stats match exactly | **8271 (98.81%)** |
+| Player-games matched | 8436 |
+| Player-games where all 7 stats match exactly | **8336 (98.81%)** |
 | Player-games with at least one difference | 100 |
-| Live player-games with no BDL line (played minutes) | 65 |
-| BDL player-games with no live line (played minutes) | 65 |
+| Live player-games with no BDL line (played minutes) | 0 |
+| BDL player-games with no live line (played minutes) | 0 |
 | Zero-minute lines on one side only (ignored): live / BDL | 0 / 3553 |
 
 Differences by stat:
@@ -40,7 +40,22 @@ Differences by stat:
 | 3PM | 0 |
 | minutes | 8 |
 
-Minutes: the live file has whole minutes. 8370 of 8371 matched BDL lines had seconds. Truncating BDL seconds matches 8363, rounding matches 4222; this report uses **truncation**.
+Minutes: the live file has whole minutes. 8435 of 8436 matched BDL lines had seconds. Truncating BDL seconds matches 8428, rounding matches 4251; this report uses **truncation**.
+
+Of the 99 differences in counting stats, **68** are teammate credit swaps: in the same game the same stat moves by the same amount from one teammate to another (for example a steal credited to a different player). That pattern usually means one source has an official stat correction the other does not. This test cannot tell which source is the corrected one.
+
+Players matched under different names (8), which an id map would need:
+
+| Live name | BDL name | Team | Games |
+|---|---|---|---|
+| Ace Bailey | Airious Bailey | UTA | 27 |
+| Alex Sarr | Alexandre Sarr | WAS | 25 |
+| Bones Hyland | Nah'Shon Hyland | MIN | 27 |
+| Bub Carrington | Carlton Carrington | WAS | 20 |
+| Cam Johnson | Cameron Johnson | DEN | 1 |
+| David Jones Garcia | David Jones | SAS | 7 |
+| Nic Claxton | Nicolas Claxton | CHI | 15 |
+| Yang Hansen | Hansen Yang | POR | 11 |
 
 ## Every mismatch (107)
 
@@ -160,151 +175,21 @@ In the live file but not BDL (0): none
 
 In BDL but not the live file (1): 2026-12-11 SAS @ BOS
 
+Note: the live file has no games at all on 2026-12-11. A lone December game is most likely an NBA Cup knockout game. Cup knockout games before the final count in regular-season stats, so if that is what it is, the live season file is missing it and that is worth checking upstream (nba-editorial-bots).
+
 ## Players missing on one side (in matched games)
 
-Live line with no BDL line (65):
+Live line with no BDL line (0):
 
-| Game | Player | Team | MIN | PTS |
-|---|---|---|---|---|
-| 2026-10-20 OKC @ SAS | David Jones Garcia | SAS | 1 | 2 |
-| 2026-10-21 MIN @ MIA | Bones Hyland | MIN | 3 | 3 |
-| 2026-10-21 PHX @ POR | Yang Hansen | POR | 12 | 5 |
-| 2026-10-21 MIL @ WAS | Bub Carrington | WAS | 18 | 10 |
-| 2026-10-23 MIN @ ORL | Bones Hyland | MIN | 7 | 3 |
-| 2026-10-23 TOR @ WAS | Bub Carrington | WAS | 11 | 3 |
-| 2026-10-24 WAS @ CHI | Bub Carrington | WAS | 20 | 9 |
-| 2026-10-25 TOR @ MIN | Bones Hyland | MIN | 15 | 3 |
-| 2026-10-26 WAS @ CHA | Bub Carrington | WAS | 28 | 6 |
-| 2026-10-26 MIN @ CLE | Bones Hyland | MIN | 4 | 0 |
-| 2026-10-28 WAS @ CLE | Bub Carrington | WAS | 20 | 3 |
-| 2026-10-28 GSW @ MIN | Bones Hyland | MIN | 16 | 13 |
-| 2026-10-29 MEM @ POR | Yang Hansen | POR | 4 | 3 |
-| 2026-10-30 LAC @ MIN | Bones Hyland | MIN | 20 | 19 |
-| 2026-10-30 CHA @ WAS | Bub Carrington | WAS | 19 | 9 |
-| 2026-10-31 MIN @ SAS | Bones Hyland | MIN | 13 | 6 |
-| 2026-10-31 POR @ UTA | Yang Hansen | POR | 13 | 6 |
-| 2026-11-02 MIL @ MIN | Bones Hyland | MIN | 14 | 10 |
-| 2026-11-02 WAS @ ORL | Bub Carrington | WAS | 18 | 3 |
-| 2026-11-04 MIN @ HOU | Bones Hyland | MIN | 15 | 19 |
-| 2026-11-04 POR @ PHX | Yang Hansen | POR | 1 | 0 |
-| 2026-11-04 ATL @ WAS | Bub Carrington | WAS | 19 | 0 |
-| 2026-11-06 WAS @ ATL | Bub Carrington | WAS | 14 | 5 |
-| 2026-11-06 POR @ LAL | Yang Hansen | POR | 3 | 2 |
-| 2026-11-06 MIN @ NOP | Bones Hyland | MIN | 9 | 4 |
-| 2026-11-06 SAS @ SAC | David Jones Garcia | SAS | 3 | 0 |
-| 2026-11-07 WAS @ OKC | Bub Carrington | WAS | 21 | 9 |
-| 2026-11-07 SAS @ POR | Yang Hansen | POR | 26 | 12 |
-| 2026-11-08 UTA @ MIN | Bones Hyland | MIN | 13 | 14 |
-| 2026-11-09 WAS @ DET | Bub Carrington | WAS | 19 | 4 |
-| 2026-11-09 SAS @ PHX | David Jones Garcia | SAS | 7 | 2 |
-| 2026-11-10 OKC @ POR | Yang Hansen | POR | 4 | 0 |
-| 2026-11-11 SAS @ CHI | David Jones Garcia | SAS | 2 | 0 |
-| 2026-11-11 WAS @ IND | Bub Carrington | WAS | 10 | 0 |
-| 2026-11-12 DAL @ MIN | Bones Hyland | MIN | 22 | 24 |
-| 2026-11-12 DET @ WAS | Bub Carrington | WAS | 15 | 2 |
-| 2026-11-14 CHI @ MIN | Bones Hyland | MIN | 21 | 12 |
-| 2026-11-15 HOU @ WAS | Bub Carrington | WAS | 22 | 11 |
-| 2026-11-16 POR @ MIN | Bones Hyland | MIN | 12 | 5 |
-| 2026-11-16 POR @ MIN | Yang Hansen | POR | 7 | 0 |
-| 2026-11-16 MEM @ WAS | Bub Carrington | WAS | 2 | 0 |
-| 2026-11-17 POR @ MIN | Bones Hyland | MIN | 16 | 13 |
-| 2026-11-19 POR @ MIL | Yang Hansen | POR | 12 | 2 |
-| 2026-11-19 NYK @ MIN | Bones Hyland | MIN | 15 | 6 |
-| 2026-11-20 WAS @ CHI | Bub Carrington | WAS | 5 | 3 |
-| 2026-11-21 MEM @ MIN | Bones Hyland | MIN | 15 | 7 |
-| 2026-11-21 NOP @ SAS | David Jones Garcia | SAS | 3 | 0 |
-| 2026-11-22 ORL @ WAS | Bub Carrington | WAS | 3 | 0 |
-| 2026-11-23 BKN @ MIN | Bones Hyland | MIN | 15 | 14 |
-| 2026-11-23 POR @ PHI | Yang Hansen | POR | 2 | 2 |
-| 2026-11-23 SAS @ SAC | David Jones Garcia | SAS | 1 | 2 |
-| 2026-11-24 BOS @ WAS | Bub Carrington | WAS | 6 | 0 |
-| 2026-11-25 MIN @ OKC | Bones Hyland | MIN | 16 | 9 |
-| 2026-11-25 SAS @ POR | Yang Hansen | POR | 4 | 0 |
-| 2026-11-27 MEM @ MIN | Bones Hyland | MIN | 27 | 16 |
-| 2026-11-28 ORL @ WAS | Bub Carrington | WAS | 13 | 0 |
-| 2026-11-29 MIN @ SAC | Bones Hyland | MIN | 23 | 15 |
-| 2026-12-01 MIN @ POR | Bones Hyland | MIN | 22 | 16 |
-| 2026-12-02 MIN @ LAC | Bones Hyland | MIN | 25 | 32 |
-| 2026-12-06 LAC @ MIN | Bones Hyland | MIN | 27 | 17 |
-| 2026-12-08 SAS @ MEM | David Jones Garcia | SAS | 1 | 0 |
-| 2026-12-10 MIN @ SAC | Bones Hyland | MIN | 24 | 21 |
-| 2026-12-12 MIN @ PHX | Bones Hyland | MIN | 33 | 28 |
-| 2026-12-14 WAS @ BOS | Bub Carrington | WAS | 16 | 5 |
-| 2026-12-14 MIN @ UTA | Bones Hyland | MIN | 25 | 20 |
+None.
 
-BDL line (with minutes) with no live line (65):
+BDL line (with minutes) with no live line (0):
 
-| Game | Player | Team | MIN | PTS |
-|---|---|---|---|---|
-| 2026-10-20 OKC @ SAS | David Jones | SAS | 1:14 | 2 |
-| 2026-10-21 MIN @ MIA | Nah'Shon Hyland | MIN | 3:51 | 3 |
-| 2026-10-21 PHX @ POR | Hansen Yang | POR | 12:00 | 5 |
-| 2026-10-21 MIL @ WAS | Carlton Carrington | WAS | 18:30 | 10 |
-| 2026-10-23 MIN @ ORL | Nah'Shon Hyland | MIN | 7:53 | 3 |
-| 2026-10-23 TOR @ WAS | Carlton Carrington | WAS | 11:01 | 3 |
-| 2026-10-24 WAS @ CHI | Carlton Carrington | WAS | 20:54 | 9 |
-| 2026-10-25 TOR @ MIN | Nah'Shon Hyland | MIN | 15:05 | 3 |
-| 2026-10-26 WAS @ CHA | Carlton Carrington | WAS | 28:01 | 6 |
-| 2026-10-26 MIN @ CLE | Nah'Shon Hyland | MIN | 4:45 | 0 |
-| 2026-10-28 WAS @ CLE | Carlton Carrington | WAS | 20:15 | 3 |
-| 2026-10-28 GSW @ MIN | Nah'Shon Hyland | MIN | 16:22 | 13 |
-| 2026-10-29 MEM @ POR | Hansen Yang | POR | 4:32 | 3 |
-| 2026-10-30 LAC @ MIN | Nah'Shon Hyland | MIN | 20:11 | 19 |
-| 2026-10-30 CHA @ WAS | Carlton Carrington | WAS | 19:40 | 9 |
-| 2026-10-31 MIN @ SAS | Nah'Shon Hyland | MIN | 13:47 | 6 |
-| 2026-10-31 POR @ UTA | Hansen Yang | POR | 13:14 | 6 |
-| 2026-11-02 MIL @ MIN | Nah'Shon Hyland | MIN | 14:12 | 10 |
-| 2026-11-02 WAS @ ORL | Carlton Carrington | WAS | 18:39 | 3 |
-| 2026-11-04 MIN @ HOU | Nah'Shon Hyland | MIN | 15:42 | 19 |
-| 2026-11-04 POR @ PHX | Hansen Yang | POR | 1:52 | 0 |
-| 2026-11-04 ATL @ WAS | Carlton Carrington | WAS | 19:25 | 0 |
-| 2026-11-06 WAS @ ATL | Carlton Carrington | WAS | 14:50 | 5 |
-| 2026-11-06 POR @ LAL | Hansen Yang | POR | 3:00 | 2 |
-| 2026-11-06 MIN @ NOP | Nah'Shon Hyland | MIN | 9:55 | 4 |
-| 2026-11-06 SAS @ SAC | David Jones | SAS | 3:17 | 0 |
-| 2026-11-07 WAS @ OKC | Carlton Carrington | WAS | 21:15 | 9 |
-| 2026-11-07 SAS @ POR | Hansen Yang | POR | 26:09 | 12 |
-| 2026-11-08 UTA @ MIN | Nah'Shon Hyland | MIN | 13:05 | 14 |
-| 2026-11-09 WAS @ DET | Carlton Carrington | WAS | 19:13 | 4 |
-| 2026-11-09 SAS @ PHX | David Jones | SAS | 7:53 | 2 |
-| 2026-11-10 OKC @ POR | Hansen Yang | POR | 4:34 | 0 |
-| 2026-11-11 SAS @ CHI | David Jones | SAS | 2:03 | 0 |
-| 2026-11-11 WAS @ IND | Carlton Carrington | WAS | 10:04 | 0 |
-| 2026-11-12 DAL @ MIN | Nah'Shon Hyland | MIN | 22:41 | 24 |
-| 2026-11-12 DET @ WAS | Carlton Carrington | WAS | 15:46 | 2 |
-| 2026-11-14 CHI @ MIN | Nah'Shon Hyland | MIN | 21:18 | 12 |
-| 2026-11-15 HOU @ WAS | Carlton Carrington | WAS | 22:49 | 11 |
-| 2026-11-16 POR @ MIN | Nah'Shon Hyland | MIN | 12:31 | 5 |
-| 2026-11-16 POR @ MIN | Hansen Yang | POR | 7:28 | 0 |
-| 2026-11-16 MEM @ WAS | Carlton Carrington | WAS | 2:12 | 0 |
-| 2026-11-17 POR @ MIN | Nah'Shon Hyland | MIN | 16:43 | 13 |
-| 2026-11-19 POR @ MIL | Hansen Yang | POR | 12:07 | 2 |
-| 2026-11-19 NYK @ MIN | Nah'Shon Hyland | MIN | 15:07 | 6 |
-| 2026-11-20 WAS @ CHI | Carlton Carrington | WAS | 5:46 | 3 |
-| 2026-11-21 MEM @ MIN | Nah'Shon Hyland | MIN | 15:48 | 7 |
-| 2026-11-21 NOP @ SAS | David Jones | SAS | 3:34 | 0 |
-| 2026-11-22 ORL @ WAS | Carlton Carrington | WAS | 3:19 | 0 |
-| 2026-11-23 BKN @ MIN | Nah'Shon Hyland | MIN | 15:36 | 14 |
-| 2026-11-23 POR @ PHI | Hansen Yang | POR | 2:51 | 2 |
-| 2026-11-23 SAS @ SAC | David Jones | SAS | 1:59 | 2 |
-| 2026-11-24 BOS @ WAS | Carlton Carrington | WAS | 6:50 | 0 |
-| 2026-11-25 MIN @ OKC | Nah'Shon Hyland | MIN | 16:32 | 9 |
-| 2026-11-25 SAS @ POR | Hansen Yang | POR | 4:30 | 0 |
-| 2026-11-27 MEM @ MIN | Nah'Shon Hyland | MIN | 27:51 | 16 |
-| 2026-11-28 ORL @ WAS | Carlton Carrington | WAS | 13:57 | 0 |
-| 2026-11-29 MIN @ SAC | Nah'Shon Hyland | MIN | 23:45 | 15 |
-| 2026-12-01 MIN @ POR | Nah'Shon Hyland | MIN | 22:00 | 16 |
-| 2026-12-02 MIN @ LAC | Nah'Shon Hyland | MIN | 25:25 | 32 |
-| 2026-12-06 LAC @ MIN | Nah'Shon Hyland | MIN | 27:57 | 17 |
-| 2026-12-08 SAS @ MEM | David Jones | SAS | 1:27 | 0 |
-| 2026-12-10 MIN @ SAC | Nah'Shon Hyland | MIN | 24:56 | 21 |
-| 2026-12-12 MIN @ PHX | Nah'Shon Hyland | MIN | 33:47 | 28 |
-| 2026-12-14 WAS @ BOS | Carlton Carrington | WAS | 16:31 | 5 |
-| 2026-12-14 MIN @ UTA | Nah'Shon Hyland | MIN | 25:03 | 20 |
+None.
 
 ## Could the historical streaks and droughts come from Ball Don't Lie?
 
-History probe: one call (first 100 rows) per sample season, fetched 2026-12-16T14:44:45Z. "Filled" = rows where the field is present; "non-zero" = rows where it is above zero (a 0 in an old season usually means not recorded).
+History probe: one call (first 100 rows) per sample season, fetched 2026-12-16T15:16:19Z. "Filled" = rows where the field is present; "non-zero" = rows where it is above zero (a 0 in an old season usually means not recorded).
 
 | Season | Rows | Dates in sample | MIN filled / non-zero | PTS non-zero | REB non-zero | AST non-zero | STL non-zero | BLK non-zero | 3PM non-zero |
 |---|---|---|---|---|---|---|---|---|---|
@@ -320,8 +205,9 @@ History probe: one call (first 100 rows) per sample season, fetched 2026-12-16T1
 | 2024-25 | 100 | 2024-10-22 to 2024-10-23 | 100 / 64 | 56 | 56 | 49 | 27 | 17 | 34 |
 
 - Player box scores came back for the earliest sample season with rows: **1946-47** (10 of 10 sample seasons returned rows).
-- First sample season with non-zero values: minutes 1955-56, steals 1973-74, blocks 1973-74, 3PM 1979-80. (The NBA started recording steals and blocks in 1973-74 and the 3-point line in 1979-80, so empty values before then are expected from any source.)
-- This is a 10-call sample (first 100 rows of each season), not a full audit: a full historical pull would be roughly 1.6 million rows (the size of the current history file), about 16,000 calls: over 2 days at the trial's 5/minute or about 4.5 hours at ALL-STAR's 60/minute.
+- First sample season with non-zero values: points 1946-47, rebounds 1955-56, assists 1955-56, minutes 1955-56, steals 1973-74, blocks 1973-74, 3PM 1979-80. (The NBA started recording steals and blocks in 1973-74 and the 3-point line in 1979-80, so empty values before then are expected from any source.)
+- Each sample page covered only a few days of its season, so this shows box scores exist for every sampled season, not that every game is there. Old seasons in BDL list a 0 where a stat was not recorded, so a 0 cannot be told apart from a real zero without the year rules above.
+- A full historical pull is big: the current history file has about 1.6 million player lines, and BDL returns 1.43x as many rows as the live file this season (it adds zero-minute bench rows), so roughly 23,000 calls: about 3.2 days at the trial's 5/minute, about 6.4 hours at ALL-STAR's 60/minute. Not doable inside this trial.
 
 What would still have to come from elsewhere even if BDL covers the box scores:
 
