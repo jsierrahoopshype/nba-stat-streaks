@@ -47,7 +47,7 @@ CACHE = os.path.join(BASE, "data", "bdl-cache")
 WORK = os.environ.get("RUNNER_TEMP") or os.path.join(BASE, "data", "bdl-cache", "work")
 OUT_MD = os.path.join(CACHE, "switch-compare.md")
 # Values where BDL differs from the official record and Jorge chose to switch anyway
-# (2026-12-16; sent to Ball Don't Lie). Any other non-correction still blocks.
+# (2026-12-16; to be reported to Ball Don't Lie). Any other non-correction still blocks.
 ACCEPTED = os.path.join(BASE, "data", "bdl", "accepted-differences.json")
 SEASON = "2026-27"
 VALS = ["MIN", "PTS", "REB", "AST", "STL", "BLK", "FG3M", "FGA", "FTA"]
