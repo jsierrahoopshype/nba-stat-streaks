@@ -1,0 +1,148 @@
+name: Nightly streak update (Ball Don't Lie)
+
+# Daily at 09:00 UTC (every US game is final by then), a whole-season re-pull on Mondays
+# at 10:30 UTC, and by hand from the Actions tab.
+# The 2026-27 season's box scores come from Ball Don't Lie (bdl_season.py); history/
+# stays the source for every earlier season. Each run re-pulls the last 3 nights so
+# stat corrections are picked up (the whole season when there is no cache), maps BDL
+# ids to NBA.com ids, then rebuilds the whole section with the same builders as before
+# (nightly_build.py): pages, Active Streaks, sitemap with per-page lastmod that moves
+# only when a page's content changes, canonical URLs on hoopsmatic.com.
+#
+# Raw BDL data lives only in data/bdl-cache/ (gitignored, kept between runs with
+# actions/cache) and is never committed. The key-leak guard runs before anything is
+# built, cached, committed or posted.
+#
+# Switch back to the old source: set the repository variable STREAKS_SOURCE to
+# nba-editorial (Settings > Secrets and variables > Actions > Variables). This job then
+# skips and nightly-streaks.yml runs again. See README.md.
+on:
+  schedule:
+    - cron: "0 9 * * *"      # nightly: last 3 nights
+    - cron: "30 10 * * 1"    # Mondays, after the nightly run: whole season, so later BDL corrections land
+  workflow_dispatch:
+    inputs:
+      full_pull:
+        description: "Re-pull the whole season from Ball Don't Lie (not only the last 3 nights)"
+        type: boolean
+        default: false
+
+# contents: the commit (build outputs and the id maps only). pages: request a Pages build.
+# issues: the list of players without an NBA.com id.
+permissions:
+  contents: write
+  pages: write
+  issues: write
+
+# Same group as nightly-streaks.yml: the two never build at the same time.
+concurrency:
+  group: nightly-streaks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: vars.STREAKS_SOURCE != 'nba-editorial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install deps
+        run: pip install pandas==3.0.5 numpy==2.5.3   # pinned: same output on every run
+
+      - name: Restore the Ball Don't Lie cache (never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/bdl-cache
+          key: bdl-season-v1-${{ github.run_id }}
+          restore-keys: bdl-season-v1-
+
+      - name: Pull from Ball Don't Lie
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python bdl_season.py ${{ (inputs.full_pull || github.event.schedule == '30 10 * * 1') && '--full' || '' }}
+
+      - name: Key guard on the pulled data
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+
+      - name: Rebuild the section
+        env:
+          NBA_STREAKS_SEASON_CSV_DIR: data/bdl-cache
+        run: python nightly_build.py --no-ready-check
+
+      - name: Commit ONLY build outputs and the id maps (key-guarded)
+        id: commit
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          git config user.name  "nba-streaks-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Stage ONLY the build outputs and the id files in data/bdl/: never scripts, history/,
+          # data/bdl-cache/ (raw BDL data) or anything else under data/.
+          git add -A -- active-state.json active-streaks.html lastgame.html index.html feats.html \
+            droughts.html teams.html players teams streaks-data.js feats-data.js search-index.js \
+            droughts-data.js droughts-leaderboard-data.js sitemap.xml sitemap-lastmod.json \
+            on-a-run.html data/on-a-run.json data/player-meta-cache.json \
+            data/bdl/player-map.json data/bdl/game-map.json data/bdl/sub-minute-appearances.json
+
+          staged="$(git diff --cached --name-only)"
+          echo "Staged $(echo "$staged" | grep -c . || true) file(s)"
+
+          # Hard guard: abort if anything outside the allowed set got staged.
+          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|data/bdl/(player-map|game-map|sub-minute-appearances)\.json)$'; then
+            echo "::error::Out-of-scope file staged; refusing to commit."
+            git reset -q; exit 1
+          fi
+
+          # Key guard: every staged file and everything under data/ (prints paths only).
+          if ! python scripts/bdl_shadow_keyguard.py; then
+            echo "::error::Key guard failed; nothing committed."
+            git reset -q; exit 1
+          fi
+
+          if [ -z "$staged" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          through=$(python -c "import json;print(json.load(open('active-state.json'))['data_through'])")
+          git commit -q -m "Nightly streak update from Ball Don't Lie (games through $through)"
+          # Rebase our one commit and retry if main moved meanwhile.
+          for i in 1 2 3 4; do
+            if git push; then echo "pushed=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((i * 10))
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Push failed 4 times."; exit 1
+
+      - name: Request a GitHub Pages build
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "::warning::Pages build request failed; the push may still trigger one."
+
+      # Only after the key guard passed. Saved under a new key each run; the restore
+      # step above picks the newest.
+      - name: Save the Ball Don't Lie cache (never committed)
+        uses: actions/cache/save@v4
+        with:
+          path: data/bdl-cache
+          key: bdl-season-v1-${{ github.run_id }}
+
+      - name: Run summary
+        if: always()
+        run: |
+          [ -f data/bdl-cache/run-report.md ] && cat data/bdl-cache/run-report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: List players without an NBA.com id in an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_unmatched_issue.py

@@ -1,5 +1,11 @@
 name: Nightly streak update
 
+# DISABLED since the 2026-27 season moved to Ball Don't Lie (streaks-bdl-nightly.yml).
+# Kept so the site can switch back in one step: set the repository variable
+# STREAKS_SOURCE to nba-editorial (Settings > Secrets and variables > Actions >
+# Variables). This job then runs again and the Ball Don't Lie job skips. Unset,
+# or any other value, this job skips (scheduled and manual runs alike).
+#
 # Daily at 11:37 UTC with a 15:37 UTC retry. A night is applied once the season
 # box-score file this reads (no token) was republished by nba-editorial-bots after
 # 07:00 UTC the next morning and every game has both teams' lines. Each run
@@ -31,6 +37,7 @@ concurrency:
 
 jobs:
   update:
+    if: vars.STREAKS_SOURCE == 'nba-editorial'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

@@ -4,28 +4,20 @@ name: BDL shadow test
 # player box scores from BDL and compares them with the box lines the live Stat
 # Streaks pipeline uses. Side experiment only: it reads nothing the site builds
 # from, and commits ONLY data/bdl-shadow/COMPARE.md and name-map.json (never raw
-# BDL data, ESPN data, pages, data the site reads, or the sitemap). Daily at
-# 11:00 UTC, by hand from the Actions tab, and once when its own files change on main.
+# BDL data, ESPN data, pages, data the site reads, or the sitemap). Manual only
+# (Actions tab): the daily schedule and the run-on-push were turned off when the
+# site moved to Ball Don't Lie (streaks-bdl-nightly.yml).
 #
 # By hand only: the ESPN cross-check (test only; shown in the run summary, never
 # committed) and the key-guard self-test (plants a fake key and checks the guard
 # blocks the commit; no BDL calls, nothing committed).
 on:
-  schedule:
-    - cron: "0 11 * * *"
   workflow_dispatch:
     inputs:
       guard_test:
         description: "Key-guard self-test only (fake key, no BDL calls, commits nothing)"
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/bdl-shadow.yml
-      - scripts/bdl_shadow_fetch.py
-      - scripts/bdl_shadow_compare.py
-      - scripts/bdl_shadow_keyguard.py
 
 permissions:
   contents: write
