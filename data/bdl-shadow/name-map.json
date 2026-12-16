@@ -1,0 +1,66 @@
+[
+ {
+  "nba_id": 1642846,
+  "nba_name": "Ace Bailey",
+  "bdl_id": 1057260888,
+  "bdl_name": "Airious Bailey",
+  "team": "UTA",
+  "games": 27
+ },
+ {
+  "nba_id": 1642259,
+  "nba_name": "Alex Sarr",
+  "bdl_id": 1028028405,
+  "bdl_name": "Alexandre Sarr",
+  "team": "WAS",
+  "games": 25
+ },
+ {
+  "nba_id": 1630538,
+  "nba_name": "Bones Hyland",
+  "bdl_id": 17896031,
+  "bdl_name": "Nah'Shon Hyland",
+  "team": "MIN",
+  "games": 27
+ },
+ {
+  "nba_id": 1642267,
+  "nba_name": "Bub Carrington",
+  "bdl_id": 1028025235,
+  "bdl_name": "Carlton Carrington",
+  "team": "WAS",
+  "games": 20
+ },
+ {
+  "nba_id": 1629661,
+  "nba_name": "Cam Johnson",
+  "bdl_id": 666679,
+  "bdl_name": "Cameron Johnson",
+  "team": "DEN",
+  "games": 1
+ },
+ {
+  "nba_id": 1642357,
+  "nba_name": "David Jones Garcia",
+  "bdl_id": 1028245237,
+  "bdl_name": "David Jones",
+  "team": "SAS",
+  "games": 7
+ },
+ {
+  "nba_id": 1629651,
+  "nba_name": "Nic Claxton",
+  "bdl_id": 666508,
+  "bdl_name": "Nicolas Claxton",
+  "team": "CHI",
+  "games": 15
+ },
+ {
+  "nba_id": 1642905,
+  "nba_name": "Yang Hansen",
+  "bdl_id": 1057275769,
+  "bdl_name": "Hansen Yang",
+  "team": "POR",
+  "games": 11
+ }
+]
