@@ -235,8 +235,8 @@ def official_minutes(v):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
-def reference_schedule(first_date, last_date):
-    """(games, source, notes). games = {(date, home, away): {"id", "counts", "label", "final"}}."""
+def reference_schedule(first_date, last_date, allow_espn=False):
+    """(games, source, notes); games is None when cdn.nba.com refuses and ESPN is not allowed. games = {(date, home, away): {"id", "counts", "label", "final"}}."""
     js, err = get_json(SCHEDULE_URL)
     if js:
         out = {}
@@ -250,6 +250,8 @@ def reference_schedule(first_date, last_date):
                           "label": " / ".join(x for x in (g.get("gameLabel"), g.get("gameSubLabel")) if x)}
         return out, OFFICIAL, []
     notes = [f"cdn.nba.com schedule refused ({err})"]
+    if not allow_espn:
+        return None, None, notes
     out, d = {}, datetime.date.fromisoformat(first_date)
     end = datetime.date.fromisoformat(last_date)
     while d <= end:
@@ -419,6 +421,8 @@ def official_sections(checks, sched, source, ref_notes, lg, bdl_only_games, live
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--season-csv", default="", help="local copy of the live season file (else the URL)")
+    ap.add_argument("--espn", action="store_true",
+                    help="if cdn.nba.com refuses, cross-check against ESPN (manual runs only; never committed)")
     a = ap.parse_args()
 
     with open(os.path.join(OUT_DIR, "season-2026-27.json"), encoding="utf-8") as f:
@@ -507,8 +511,8 @@ def main():
 
     pair_by_key = {(k, l["PLAYER_NAME"]): (l, b) for k, l, b in pairs}
     live_first = min(k[0] for k in lg) if lg else ""
-    sched, ref_source, ref_notes = reference_schedule(live_first, live_last)
-    checks = reference_check(pick_checks(mismatches), pair_by_key, sched, ref_source)
+    sched, ref_source, ref_notes = reference_schedule(live_first, live_last, allow_espn=a.espn)
+    checks = reference_check(pick_checks(mismatches), pair_by_key, sched, ref_source) if sched is not None else []
 
     live_pg_in_range = sum(len(lg[k]["lines"]) for k in lg if in_range(k))
     pct = lambda n, d: f"{100.0 * n / d:.2f}%" if d else "n/a"
@@ -582,7 +586,7 @@ def main():
     L.append(f"In BDL but not the live file ({len(bdl_only_games)}): " +
              (", ".join(gname(k) for k in bdl_only_games) or "none") + "\n")
     if bdl_only_games:
-        L.append("See \"Missing games, checked against the schedule\" below for what the BDL-only game is.\n")
+        L.append("See \"Reference checks\" below for whether a BDL-only game counts.\n")
 
     L.append(f"## Players missing on one side (in matched games)\n")
     L.append(f"Live line with no BDL line ({len(live_only_p)}):\n")
@@ -601,7 +605,25 @@ def main():
         L.append("None.")
     L.append("")
 
-    L += official_sections(checks, sched, ref_source, ref_notes, lg, bdl_only_games, live_first, live_last, gname)
+    # ESPN results are a test cross-check only: they go to espn-crosscheck.md, which the
+    # workflow shows in the Actions run summary and never commits (data/bdl-shadow/ is
+    # published by GitHub Pages). Official cdn.nba.com results go into COMPARE.md.
+    espn_path = os.path.join(OUT_DIR, "espn-crosscheck.md")
+    if os.path.exists(espn_path):
+        os.remove(espn_path)
+    L.append("## Reference checks (missing games, 10 mismatches)\n")
+    if sched is None:
+        L.append(f"Not run here: the official source refused ({'; '.join(ref_notes)}). A cross-check against ESPN "
+                 "runs only when the workflow is started by hand, and its results appear in that run's summary "
+                 "on GitHub Actions, never in this file.\n")
+    elif ref_source == ESPN:
+        L.append("This run used the ESPN cross-check (manual run). Its results are in the run summary on GitHub "
+                 "Actions, not in this file.\n")
+        sec = official_sections(checks, sched, ref_source, ref_notes, lg, bdl_only_games, live_first, live_last, gname)
+        with open(espn_path, "w", encoding="utf-8") as f:
+            f.write("# ESPN cross-check (test only, not official, not committed)\n\n" + "\n".join(sec) + "\n")
+    else:
+        L += official_sections(checks, sched, ref_source, ref_notes, lg, bdl_only_games, live_first, live_last, gname)
 
     L.append("## Could the historical streaks and droughts come from Ball Don't Lie?\n")
     if hist:
