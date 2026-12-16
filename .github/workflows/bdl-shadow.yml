@@ -4,18 +4,28 @@ name: BDL shadow test
 # player box scores from BDL and compares them with the box lines the live Stat
 # Streaks pipeline uses. Side experiment only: it reads nothing the site builds
 # from, and commits ONLY data/bdl-shadow/COMPARE.md and name-map.json (never raw
-# BDL data, pages, data the site reads, or the sitemap). Daily at 11:00 UTC, by
-# hand from the Actions tab, and once when its own files change on main.
+# BDL data, ESPN data, pages, data the site reads, or the sitemap). Daily at
+# 11:00 UTC, by hand from the Actions tab, and once when its own files change on main.
+#
+# By hand only: the ESPN cross-check (test only; shown in the run summary, never
+# committed) and the key-guard self-test (plants a fake key and checks the guard
+# blocks the commit; no BDL calls, nothing committed).
 on:
   schedule:
     - cron: "0 11 * * *"
   workflow_dispatch:
+    inputs:
+      guard_test:
+        description: "Key-guard self-test only (fake key, no BDL calls, commits nothing)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
       - .github/workflows/bdl-shadow.yml
       - scripts/bdl_shadow_fetch.py
       - scripts/bdl_shadow_compare.py
+      - scripts/bdl_shadow_keyguard.py
 
 permissions:
   contents: write
@@ -23,6 +33,9 @@ permissions:
 concurrency:
   group: bdl-shadow
   cancel-in-progress: false
+
+env:
+  GUARD_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.guard_test && 'true' || 'false' }}
 
 jobs:
   shadow:
@@ -46,30 +59,67 @@ jobs:
         with:
           python-version: "3.13"
 
+      # ---- Self-test only: a random fake key, masked, planted in a file that would be
+      # committed and in a raw file under data/. The commit step must refuse.
+      - name: "Guard self-test: plant a fake key"
+        if: steps.trial.outputs.over != '1' && env.GUARD_TEST == 'true'
+        run: |
+          fake="bdltest_$(openssl rand -hex 20)"
+          echo "::add-mask::$fake"
+          printf '%s' "$fake" > "$RUNNER_TEMP/fake_key"
+          mkdir -p data/bdl-shadow
+          printf 'planted for the key-guard self-test: %s\n' "$fake" > data/bdl-shadow/COMPARE.md
+          printf '{"planted":"%s"}\n' "$fake" > data/bdl-shadow/season-2026-27.json
+          echo "Planted a fake key in COMPARE.md and season-2026-27.json."
+
       # Standard library only: no packages installed.
       - name: Fetch from Ball Don't Lie
-        if: steps.trial.outputs.over != '1'
+        if: steps.trial.outputs.over != '1' && env.GUARD_TEST != 'true'
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: python scripts/bdl_shadow_fetch.py
 
+      # --espn only on a manual run: the ESPN cross-check is a test, never a daily input.
       - name: Compare with the live pipeline's data
-        if: steps.trial.outputs.over != '1'
-        run: python scripts/bdl_shadow_compare.py
+        if: steps.trial.outputs.over != '1' && env.GUARD_TEST != 'true'
+        run: python scripts/bdl_shadow_compare.py ${{ github.event_name == 'workflow_dispatch' && '--espn' || '' }}
+
+      # ESPN results go to this run's summary page only, then the file is deleted so it
+      # can never be staged (data/bdl-shadow/ is published by GitHub Pages).
+      - name: ESPN cross-check to the run summary (manual runs)
+        if: steps.trial.outputs.over != '1' && env.GUARD_TEST != 'true'
+        run: |
+          f=data/bdl-shadow/espn-crosscheck.md
+          if [ -f "$f" ]; then cat "$f" >> "$GITHUB_STEP_SUMMARY"; rm -f "$f"; fi
 
       # Raw BDL data (season-2026-27.json, history-probe.json) stays inside this run:
-      # only the report and the small name map are committed.
-      - name: Commit ONLY COMPARE.md and name-map.json
+      # only the report and the small name map are committed, and only after the key guard.
+      - name: Commit ONLY COMPARE.md and name-map.json (key-guarded)
+        id: commit
         if: steps.trial.outputs.over != '1'
+        continue-on-error: ${{ env.GUARD_TEST == 'true' }}
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: |
+          if [ "$GUARD_TEST" = "true" ]; then export BALLDONTLIE_API_KEY="$(cat "$RUNNER_TEMP/fake_key")"; fi
           git config user.name  "nba-streaks-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # data/* is gitignored, so -f is needed for these two files.
-          git add -f -- data/bdl-shadow/COMPARE.md data/bdl-shadow/name-map.json
+          git add -f -- data/bdl-shadow/COMPARE.md
+          [ -f data/bdl-shadow/name-map.json ] && git add -f -- data/bdl-shadow/name-map.json
           staged="$(git diff --cached --name-only)"
           if echo "$staged" | grep -v '^$' | grep -qvE '^data/bdl-shadow/(COMPARE\.md|name-map\.json)$'; then
             echo "::error::Out-of-scope file staged; refusing to commit."
-            exit 1
+            git reset -q; exit 1
+          fi
+          # Key guard: every staged file and everything under data/ (prints paths only).
+          if ! python scripts/bdl_shadow_keyguard.py; then
+            echo "::error::Key guard failed; nothing committed."
+            git reset -q; exit 1
+          fi
+          if [ "$GUARD_TEST" = "true" ]; then
+            echo "::error::Self-test: the guard did NOT catch the planted key."
+            git reset -q; exit 1
           fi
           if [ -z "$staged" ]; then echo "No changes."; exit 0; fi
           git commit -q -m "BDL shadow test: fetch + compare ($(date -u +%Y-%m-%d))"
@@ -80,3 +130,17 @@ jobs:
             git pull --rebase -q origin "${GITHUB_REF_NAME}"
           done
           echo "::error::Push failed 4 times."; exit 1
+
+      - name: "Guard self-test: check the guard blocked the commit"
+        if: steps.trial.outputs.over != '1' && env.GUARD_TEST == 'true'
+        env:
+          OUTCOME: ${{ steps.commit.outcome }}
+          STAGED_HITS: ${{ steps.commit.outputs.staged_hits }}
+          DATA_HITS: ${{ steps.commit.outputs.data_hits }}
+        run: |
+          echo "commit step: $OUTCOME; key found in staged=$STAGED_HITS data/=$DATA_HITS"
+          [ "$OUTCOME" = "failure" ] || { echo "::error::Commit step did not fail."; exit 1; }
+          [ "${STAGED_HITS:-0}" -ge 1 ] && [ "${DATA_HITS:-0}" -ge 2 ] || { echo "::error::Guard missed a planted file."; exit 1; }
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] || { echo "::error::A commit was made."; exit 1; }
+          [ -z "$(git diff --cached --name-only)" ] || { echo "::error::Files left staged."; exit 1; }
+          echo "Self-test passed: planted key caught in staged and data/ files; nothing committed or pushed."
