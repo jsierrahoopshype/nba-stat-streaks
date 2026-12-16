@@ -136,11 +136,21 @@ def match_players(live_lines, bdl_lines):
             used.add(hit[0][0]); pairs.append((l, hit[0][1]))
         else:
             still.append(l)
+    left, still = still, []
+    for l in left:   # last resort: one shared name word (3+ letters), unique on the team.
+        # Catches nicknames and order swaps: "Bones Hyland" / "Nah'Shon Hyland", "Yang Hansen" / "Hansen Yang".
+        words = {w for w in norm(l["PLAYER_NAME"]).split() if len(w) >= 3}
+        cands = by_team.get(l["TEAM_ABBREVIATION"], [])
+        hit = [(i, b) for i, b in cands if i not in used and words & set(norm(f"{b['first']} {b['last']}").split())]
+        if len(hit) == 1:
+            used.add(hit[0][0]); pairs.append((l, hit[0][1]))
+        else:
+            still.append(l)
     bdl_only = [b for i, b in enumerate(bdl_lines) if i not in used]
     return pairs, still, bdl_only
 
 
-def history_verdict(seasons):
+def history_verdict(seasons, row_ratio):
     """Plain-English verdict from the probe, plus what BDL cannot supply."""
     have = [h for h in seasons if h["rows"]]
     first = lambda f: next((h["season"] for h in have if h["nonzero"][f]), None)
@@ -151,12 +161,18 @@ def history_verdict(seasons):
                    f"({len(have)} of {len(seasons)} sample seasons returned rows).")
     else:
         out.append("- No sample season returned player box scores.")
-    out.append(f"- First sample season with non-zero values: minutes {lab(first('min'))}, steals {lab(first('stl'))}, "
+    out.append(f"- First sample season with non-zero values: points {lab(first('pts'))}, rebounds {lab(first('reb'))}, "
+               f"assists {lab(first('ast'))}, minutes {lab(first('min'))}, steals {lab(first('stl'))}, "
                f"blocks {lab(first('blk'))}, 3PM {lab(first('fg3m'))}. (The NBA started recording steals and blocks "
                "in 1973-74 and the 3-point line in 1979-80, so empty values before then are expected from any source.)")
-    out.append("- This is a 10-call sample (first 100 rows of each season), not a full audit: a full historical pull "
-               "would be roughly 1.6 million rows (the size of the current history file), about 16,000 calls: over 2 days at the trial's 5/minute "
-               "or about 4.5 hours at ALL-STAR's 60/minute.")
+    calls = round(1_600_000 * row_ratio / 100 / 1000) * 1000
+    out.append("- Each sample page covered only a few days of its season, so this shows box scores exist for every "
+               "sampled season, not that every game is there. Old seasons in BDL list a 0 where a stat was not "
+               "recorded, so a 0 cannot be told apart from a real zero without the year rules above.")
+    out.append(f"- A full historical pull is big: the current history file has about 1.6 million player lines, and BDL "
+               f"returns {row_ratio:.2f}x as many rows as the live file this season (it adds zero-minute bench rows), "
+               f"so roughly {calls:,} calls: about {calls / 5 / 60 / 24:.1f} days at the trial's 5/minute, "
+               f"about {calls / 60 / 60:.1f} hours at ALL-STAR's 60/minute. Not doable inside this trial.")
     out.append("")
     out.append("What would still have to come from elsewhere even if BDL covers the box scores:\n")
     out.append("- **NBA.com player and game ids.** BDL uses its own ids. Player pages, headshots and the existing "
@@ -243,6 +259,17 @@ def main():
         else:
             exact += 1
 
+    name_diffs = Counter((l["PLAYER_NAME"], f"{b['first']} {b['last']}", l["TEAM_ABBREVIATION"])
+                         for _, l, b in pairs if norm(l["PLAYER_NAME"]) != norm(f"{b['first']} {b['last']}"))
+    # A "credit swap": within one game and team, the stat's differences cancel out
+    # (one player +1, a teammate -1), the usual sign of an official stat correction.
+    net = defaultdict(int)
+    for k, name, team, s, lv, bv in mismatches:
+        if s != "min":
+            net[(k, team, s)] += as_int(bv) - lv
+    swaps = sum(1 for k, name, team, s, lv, bv in mismatches if s != "min" and net[(k, team, s)] == 0)
+    live_dates = {k[0] for k in lg}
+
     live_pg_in_range = sum(len(lg[k]["lines"]) for k in lg if in_range(k))
     pct = lambda n, d: f"{100.0 * n / d:.2f}%" if d else "n/a"
     gname = lambda k: f"{k[0]} {k[2]} @ {k[1]}"
@@ -288,6 +315,18 @@ def main():
              f"Truncating BDL seconds matches {trunc_ok}, rounding matches {round_ok}; "
              f"this report uses **{'rounding' if use_round else 'truncation'}**.\n")
 
+    nstat = sum(1 for m in mismatches if m[3] != "min")
+    L.append(f"Of the {nstat} differences in counting stats, **{swaps}** are teammate credit swaps: in the same game "
+             "the same stat moves by the same amount from one teammate to another (for example a steal credited to a "
+             "different player). That pattern usually means one source has an official stat correction the other "
+             "does not. This test cannot tell which source is the corrected one.\n")
+    if name_diffs:
+        L.append(f"Players matched under different names ({len(name_diffs)}), which an id map would need:\n")
+        L.append("| Live name | BDL name | Team | Games |\n|---|---|---|---|")
+        for (ln, bn, t), n in sorted(name_diffs.items()):
+            L.append(f"| {ln} | {bn} | {t} | {n} |")
+        L.append("")
+
     L.append(f"## Every mismatch ({len(mismatches)})\n")
     if mismatches:
         L.append("| Game | Player | Team | Stat | Live | BDL |\n|---|---|---|---|---|---|")
@@ -302,6 +341,12 @@ def main():
              (", ".join(gname(k) for k in live_only_games) or "none") + "\n")
     L.append(f"In BDL but not the live file ({len(bdl_only_games)}): " +
              (", ".join(gname(k) for k in bdl_only_games) or "none") + "\n")
+    lone = [k for k in bdl_only_games if k[0] not in live_dates]
+    if lone:
+        L.append("Note: the live file has no games at all on " + ", ".join(sorted({k[0] for k in lone})) +
+                 ". A lone December game is most likely an NBA Cup knockout game. Cup knockout games before the "
+                 "final count in regular-season stats, so if that is what it is, the live season file is missing "
+                 "it and that is worth checking upstream (nba-editorial-bots).\n")
 
     L.append(f"## Players missing on one side (in matched games)\n")
     L.append(f"Live line with no BDL line ({len(live_only_p)}):\n")
@@ -333,7 +378,7 @@ def main():
             L.append(f"| {h['season']}-{(h['season'] + 1) % 100:02d} | {h['rows']} | {d} | {f_['min']} / {nz['min']} | "
                      f"{nz['pts']} | {nz['reb']} | {nz['ast']} | {nz['stl']} | {nz['blk']} | {nz['fg3m']} |")
         L.append("")
-        L += history_verdict(hist["seasons"])
+        L += history_verdict(hist["seasons"], bdl["rows_returned"] / max(1, len(live_rows)))
     else:
         L.append("History probe not run.\n")
     with open(os.path.join(OUT_DIR, "COMPARE.md"), "w", encoding="utf-8") as f:
