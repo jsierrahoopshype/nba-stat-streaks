@@ -16,3 +16,13 @@ The previous pipeline (nba-editorial-bots season file, `.github/workflows/nightl
 **Switch back in one step:** in GitHub, Settings > Secrets and variables > Actions > Variables, add the repository variable `STREAKS_SOURCE` with the value `nba-editorial` (delete it to return to Ball Don't Lie).
 
 The local `streaks-update-and-publish.bat` still uses the previous source.
+
+## Box-score export for BoxScoreLab
+
+Each nightly run, right after the Ball Don't Lie pull and its key guard, `scripts/export_nba_boxscores.py` writes the 2026-27 regular season in the row format of [aderoa/nba-boxscores](https://github.com/aderoa/nba-boxscores) for Alberto's BoxScoreLab games (73-9, Beat the 1992 Dream Team, Daily Dream Team). Same layout as that repo (`data/<season end year>/`), NBA.com game and person ids from the same maps Stat Streaks uses, names spelled as nba-boxscores already spells them (`data/bdl/nba-boxscores-names.json`), NBA Cup Championship, play-in and playoffs left out:
+
+- https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/2027/boxscores.ndjson
+- https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/2027/games.ndjson
+- https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/manifest.json (counts, date covered, what was left out)
+
+It changes nothing the Stat Streaks pages show: it only reads the cache and the id maps, and a failure there is a warning that never blocks the update. The file is rebuilt in full every night and committed behind the same allowlist and key-leak guard as the pages.

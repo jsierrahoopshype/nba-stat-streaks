@@ -92,6 +92,12 @@ TEAM_ID = {
 }
 
 STAT_KEYS = ("pts", "reb", "ast", "stl", "blk", "fg3m", "fga", "fta", "oreb", "dreb", "pf", "turnover")
+# Kept in the cache for the BoxScoreLab export only (scripts/export_nba_boxscores.py).
+# Not in STAT_KEYS on purpose: played() and the Stat Streaks CSV never read them.
+EXTRA_KEYS = ("fgm", "fg3a", "ftm", "plus_minus")
+# Cache layout version. 2 = rows carry EXTRA_KEYS and games carry final scores. An
+# older cache is re-pulled in full once, so every game has them.
+CACHE_FIELDS = 2
 OUT_COLS = ["PLAYER_ID", "PLAYER_NAME", "TEAM_ID", "TEAM_ABBREVIATION", "GAME_ID", "GAME_DATE",
             "MATCHUP", "MIN", "FGA", "FTA", "FG3M", "REB", "AST", "STL", "BLK", "PTS", "SEASON_TYPE"]
 
@@ -186,6 +192,7 @@ def slim_game(g):
         "id": g.get("id"), "date": (g.get("date") or "")[:10], "status": g.get("status"),
         "post": bool(g.get("postseason")), "home": h.get("abbreviation"), "vis": v.get("abbreviation"),
         "home_id": h.get("id"), "vis_id": v.get("id"),
+        "home_score": g.get("home_team_score"), "vis_score": g.get("visitor_team_score"),
     }
 
 
@@ -193,7 +200,7 @@ def slim_stat(r):
     p, t = r.get("player") or {}, r.get("team") or {}
     row = {"pid": p.get("id"), "first": p.get("first_name") or "", "last": p.get("last_name") or "",
            "team": t.get("abbreviation"), "min": r.get("min")}
-    for k in STAT_KEYS:
+    for k in STAT_KEYS + EXTRA_KEYS:
         row[k] = r.get(k)
     return row
 
@@ -203,7 +210,8 @@ def stats_game(r):
     g = r.get("game") or {}
     return {"id": g.get("id"), "date": (g.get("date") or "")[:10], "status": g.get("status"),
             "post": bool(g.get("postseason")), "home_id": g.get("home_team_id"),
-            "vis_id": g.get("visitor_team_id")}
+            "vis_id": g.get("visitor_team_id"), "home_score": g.get("home_team_score"),
+            "vis_score": g.get("visitor_team_score")}
 
 
 # --------------------------------------------------------------------------- #
@@ -271,6 +279,9 @@ def update_cache(api, season, full, last_night, notes):
     cache = None if full else load_cache(season)
     if cache is not None and cache.get("season") != season:
         cache = None
+    if cache is not None and cache.get("fields", 1) < CACHE_FIELDS:
+        notes.append("cache predates the BoxScoreLab export fields: full season pull (once)")
+        cache = None
     if cache is not None:
         covered = datetime.date.fromisoformat(cache.get("pulled_through", "1900-01-01"))
         # last 3 nights; after missed runs, from 2 nights before the first night not pulled yet
@@ -282,7 +293,7 @@ def update_cache(api, season, full, last_night, notes):
         print(f"Full season pull {season_label(season)} ...", flush=True)
         games, stats = pull(api, season)
         cache = {"season": season, "games": games, "stats": stats, "playin": [],
-                 "full_pull_at": utcnow()}
+                 "full_pull_at": utcnow(), "fields": CACHE_FIELDS}
         notes.append(f"full season pull: {len(games)} games, {sum(len(v) for v in stats.values())} rows")
     else:
         dates = [start + timedelta(days=i) for i in range((last_night - start).days + 1)]
