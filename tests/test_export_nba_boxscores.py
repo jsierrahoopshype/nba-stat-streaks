@@ -103,6 +103,36 @@ class T(unittest.TestCase):
         self.assertFalse(set(S.EXTRA_KEYS) & set(S.STAT_KEYS))
         self.assertFalse({"FGM", "FG3A", "FTM", "PLUS_MINUS"} & set(S.OUT_COLS))
 
+    def test_streaks_csv_identical_with_or_without_new_fields(self):
+        import copy
+        import tempfile
+
+        class Ref:
+            note = ""
+            games = {}
+            def rows(self): return {}
+            def game_id(self, *a): return None
+            def history_names(self): return {}
+        with_extra = copy.deepcopy(self.cache)
+        without = copy.deepcopy(self.cache)
+        for lines in without["stats"].values():
+            for r in lines:
+                for k in S.EXTRA_KEYS:
+                    r.pop(k, None)
+        for g in without["games"].values():
+            g.pop("home_score", None)
+            g.pop("vis_score", None)
+        out = []
+        for c in (with_extra, without):
+            rows, _ = S.build_csv(c, 2026, Ref(), copy.deepcopy(self.pmap), copy.deepcopy(self.gmap), [],
+                                  copy.deepcopy(self.submin))
+            with tempfile.TemporaryDirectory() as d:
+                S.write_csv(rows, os.path.join(d, "x.csv"))
+                with open(os.path.join(d, "x.csv"), encoding="utf-8") as f:
+                    out.append(f.read())
+        self.assertEqual(out[0], out[1])
+        self.assertGreater(out[0].count("\n"), 3)
+
     def test_old_cache_is_pulled_in_full_once(self):
         import datetime
         calls = []
