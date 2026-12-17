@@ -1,7 +1,9 @@
 name: Nightly streak update (Ball Don't Lie)
 
-# Daily at 09:00 UTC (every US game is final by then), a whole-season re-pull on Mondays
-# at 10:30 UTC, and by hand from the Actions tab.
+# Daily at 09:17 UTC (every US game is final by then), a backup at 14:47 UTC that exits
+# in seconds when that day's update already succeeded, a whole-season re-pull on Mondays
+# at 10:43 UTC, and by hand from the Actions tab. Off the top of the hour on purpose:
+# GitHub delays scheduled runs at :00 the most.
 # The 2026-27 season's box scores come from Ball Don't Lie (bdl_season.py); history/
 # stays the source for every earlier season. Each run re-pulls the last 3 nights so
 # stat corrections are picked up (the whole season when there is no cache), maps BDL
@@ -18,8 +20,9 @@ name: Nightly streak update (Ball Don't Lie)
 # skips and nightly-streaks.yml runs again. See README.md.
 on:
   schedule:
-    - cron: "0 9 * * *"      # nightly: last 3 nights
-    - cron: "30 10 * * 1"    # Mondays, after the nightly run: whole season, so later BDL corrections land
+    - cron: "17 9 * * *"     # nightly: last 3 nights
+    - cron: "47 14 * * *"    # backup: only runs the update if none succeeded today (UTC)
+    - cron: "43 10 * * 1"    # Mondays, after the nightly run: whole season, so later BDL corrections land
   workflow_dispatch:
     inputs:
       full_pull:
@@ -28,8 +31,9 @@ on:
         default: false
 
 # contents: the commit (build outputs and the id maps only). pages: request a Pages build.
-# issues: the list of players without an NBA.com id.
+# issues: the list of players without an NBA.com id. actions: the backup's check below.
 permissions:
+  actions: read
   contents: write
   pages: write
   issues: write
@@ -40,8 +44,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update:
+  # The 14:47 backup: skip everything (no Ball Don't Lie call) when a run of this
+  # workflow already succeeded today (UTC). Every other trigger always goes ahead.
+  gate:
     if: vars.STREAKS_SOURCE != 'nba-editorial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event.schedule }}" != "47 14 * * *" ]; then
+            echo "skip=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          today=$(date -u +%F)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/streaks-bdl-nightly.yml/runs?status=success&created=>=${today}&per_page=20" \
+                --jq '[.workflow_runs[] | select(.id != ${{ github.run_id }})] | length')
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "Today's update already ran ($n successful run(s) since ${today} 00:00 UTC). Backup not needed."
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "No successful update yet today: the backup runs it now."
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
+  update:
+    needs: gate
+    if: vars.STREAKS_SOURCE != 'nba-editorial' && needs.gate.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -64,7 +96,7 @@ jobs:
       - name: Pull from Ball Don't Lie
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-        run: python bdl_season.py ${{ (inputs.full_pull || github.event.schedule == '30 10 * * 1') && '--full' || '' }}
+        run: python bdl_season.py ${{ (inputs.full_pull || github.event.schedule == '43 10 * * 1') && '--full' || '' }}
 
       - name: Key guard on the pulled data
         env:
