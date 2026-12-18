@@ -275,11 +275,21 @@ def playin_ids(api, season):
     return sorted({str((r.get("game") or {}).get("id")) for r in rows})
 
 
+def has_export_fields(cache):
+    """Every row carries EXTRA_KEYS and every game its scores. Checked on the rows, not
+    only on the "fields" marker: a run of older code (another branch, a rollback) can
+    re-pull a few nights into a marked cache without them."""
+    if cache.get("fields", 1) < CACHE_FIELDS:
+        return False
+    return (all("home_score" in g for g in cache["games"].values())
+            and all(k in r for rows in cache["stats"].values() for r in rows for k in EXTRA_KEYS))
+
+
 def update_cache(api, season, full, last_night, notes):
     cache = None if full else load_cache(season)
     if cache is not None and cache.get("season") != season:
         cache = None
-    if cache is not None and cache.get("fields", 1) < CACHE_FIELDS:
+    if cache is not None and not has_export_fields(cache):
         notes.append("cache predates the BoxScoreLab export fields: full season pull (once)")
         cache = None
     if cache is not None:

@@ -154,6 +154,14 @@ class T(unittest.TestCase):
             S.load_cache = lambda season: json.loads(json.dumps(c))
             S.update_cache(Api(), 2026, False, datetime.date(2026, 12, 17), [])
             self.assertTrue(all(by_date for _, by_date in calls))             # then back to the nightly window
+            # marked cache, but older code re-pulled a night into it: rows lack the fields
+            calls.clear()
+            mixed = json.loads(json.dumps(c))
+            mixed["games"]["9"] = {"id": 9, "date": "2026-12-14", "home_score": 100, "vis_score": 90}
+            mixed["stats"]["9"] = [{"pid": 1, "min": "10:00", "pts": 2}]
+            S.load_cache = lambda season: json.loads(json.dumps(mixed))
+            S.update_cache(Api(), 2026, False, datetime.date(2026, 12, 17), [])
+            self.assertFalse(any(by_date for _, by_date in calls))            # whole season again
         finally:
             S.load_cache = real
 
