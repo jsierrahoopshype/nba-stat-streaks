@@ -1,0 +1,23 @@
+{
+ "about": "2026-27 on: NBA regular-season box scores in the row format of aderoa/nba-boxscores (data/<season end year>/boxscores.ndjson + games.ndjson). Source: Ball Don't Lie, mapped to NBA.com game and person ids. Regular season only; NBA Cup Championship, play-in and playoffs left out. Rebuilt in full every night by jsierrahoopshype/nba-stat-streaks (streaks-bdl-nightly.yml).",
+ "base_url": "https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/",
+ "seasons": {
+  "2027": {
+   "boxscores": "https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/2027/boxscores.ndjson",
+   "games": 395,
+   "games_file": "https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/2027/games.ndjson",
+   "left_out": {
+    "dnp_lines_left_out": 3708,
+    "no_nba_game_id": 0,
+    "player_lines_left_out": 0,
+    "players_without_nba_id": 0,
+    "postseason_games_left_out": 0
+   },
+   "player_lines": 8738,
+   "players": 499,
+   "plus_minus": "from Ball Don't Lie",
+   "season": "2026-27",
+   "through": "2026-12-16"
+  }
+ }
+}

@@ -24,7 +24,7 @@
   "p20r10": 3,
   "p30r5a5": 3
  },
- "count": 203,
+ "count": 205,
  "streaks": [
   {
    "personId": 201142,
@@ -1035,6 +1035,18 @@
    "team": "Charlotte"
   },
   {
+   "personId": 1641708,
+   "player": "Amen Thompson",
+   "slug": "amen-thompson-1641708",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 15,
+   "last_date": "2026-12-16",
+   "started": "2026-11-11",
+   "team": "Houston"
+  },
+  {
    "personId": 1631094,
    "player": "Paolo Banchero",
    "slug": "paolo-banchero-1631094",
@@ -1069,6 +1081,18 @@
    "last_date": "2026-12-16",
    "started": "2026-11-09",
    "team": "Charlotte"
+  },
+  {
+   "personId": 1641708,
+   "player": "Amen Thompson",
+   "slug": "amen-thompson-1641708",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 15,
+   "last_date": "2026-12-16",
+   "started": "2026-11-11",
+   "team": "Houston"
   },
   {
    "personId": 1628415,
