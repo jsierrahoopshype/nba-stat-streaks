@@ -393,3 +393,6 @@
 {"gameId":"0022600378","date":"2026-12-16","sy":2027,"home":"OKC","away":"SAC","homeScore":113,"awayScore":102}
 {"gameId":"0022600379","date":"2026-12-16","sy":2027,"home":"HOU","away":"MIL","homeScore":122,"awayScore":111}
 {"gameId":"0022600380","date":"2026-12-16","sy":2027,"home":"MIN","away":"LAL","homeScore":118,"awayScore":121}
+{"gameId":"0022600381","date":"2026-12-17","sy":2027,"home":"IND","away":"POR","homeScore":100,"awayScore":108}
+{"gameId":"0022600382","date":"2026-12-17","sy":2027,"home":"PHI","away":"DAL","homeScore":111,"awayScore":108}
+{"gameId":"0022600383","date":"2026-12-17","sy":2027,"home":"DEN","away":"ATL","homeScore":115,"awayScore":122}
