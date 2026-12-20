@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "season": "2026-27",
  "page": "https://hoopsmatic.com/streaks-droughts/on-a-run.html",
- "count": 17,
+ "count": 22,
  "rules": {
   "window": 10,
   "min_hits": 8,
@@ -58,6 +58,134 @@
   ]
  },
  "cards": [
+  {
+   "player_id": 1642843,
+   "name": "Cooper Flagg",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/cooper-flagg-1642843.html",
+   "team": "Dallas Mavericks",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/dallas-mavericks.html",
+   "position": "F",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1642843-cooper-flagg.webp",
+   "stat": "AST",
+   "stat_label": "assists",
+   "number": 8,
+   "label": "8+ assists",
+   "last10": [
+    {
+     "date": "2026-11-24",
+     "game_id": "22600054",
+     "opponent": "Denver Nuggets",
+     "value": 12,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-27",
+     "game_id": "22600070",
+     "opponent": "Phoenix Suns",
+     "value": 8,
+     "minutes": 41,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-30",
+     "game_id": "22600316",
+     "opponent": "Boston Celtics",
+     "value": 5,
+     "minutes": 31,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-02",
+     "game_id": "22600330",
+     "opponent": "Orlando Magic",
+     "value": 10,
+     "minutes": 39,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-04",
+     "game_id": "22601203",
+     "opponent": "San Antonio Spurs",
+     "value": 8,
+     "minutes": 41,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601228",
+     "opponent": "Portland Trail Blazers",
+     "value": 10,
+     "minutes": 37,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-14",
+     "game_id": "22600360",
+     "opponent": "Milwaukee Bucks",
+     "value": 11,
+     "minutes": 38,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-16",
+     "game_id": "22600373",
+     "opponent": "Brooklyn Nets",
+     "value": 13,
+     "minutes": 41,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-17",
+     "game_id": "22600382",
+     "opponent": "Philadelphia 76ers",
+     "value": 13,
+     "minutes": 39,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600398",
+     "opponent": "Chicago Bulls",
+     "value": 8,
+     "minutes": 33,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 5,
+     "games": 5,
+     "pct": 100
+    },
+    "l10": {
+     "hits": 9,
+     "games": 10,
+     "pct": 90
+    },
+    "l15": {
+     "hits": 11,
+     "games": 15,
+     "pct": 73
+    },
+    "season": {
+     "hits": 14,
+     "games": 26,
+     "pct": 54
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 16,
+    "hits": 5,
+    "pct": 31
+   },
+   "gap_points": 59,
+   "streak": 7,
+   "season_average": 7.7,
+   "pre_stretch_average": 6.4,
+   "note": "Flagg has reached 8 assists in 9 of his last 10 games. Earlier this season, that happened in 31% of his games."
+  },
   {
    "player_id": 1628401,
    "name": "Derrick White",
@@ -184,7 +312,7 @@
    "streak": 11,
    "season_average": 2.0,
    "pre_stretch_average": 1.8,
-   "note": "White has reached 2 3-pointers in 10 of his last 10 games. Earlier this season, that happened in 44% of his games."
+   "note": "10 of the last 10 at 2 or more 3-pointers, up from a 44% clip earlier this season."
   },
   {
    "player_id": 2544,
@@ -312,7 +440,263 @@
    "streak": 3,
    "season_average": 1.7,
    "pre_stretch_average": 0.8,
-   "note": "8 of the last 10 at 2 or more 3-pointers, up from a 25% clip earlier this season."
+   "note": "Before this stretch he got to 2 3-pointers in 25% of games earlier this season. Now it is 8 out of 10."
+  },
+  {
+   "player_id": 1629048,
+   "name": "Goga Bitadze",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/goga-bitadze-1629048.html",
+   "team": "Orlando Magic",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/orlando-magic.html",
+   "position": "C-F",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1629048-goga-bitadze.webp",
+   "stat": "REB",
+   "stat_label": "rebounds",
+   "number": 8,
+   "label": "8+ rebounds",
+   "last10": [
+    {
+     "date": "2026-11-28",
+     "game_id": "22600297",
+     "opponent": "Washington Wizards",
+     "value": 11,
+     "minutes": 33,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600306",
+     "opponent": "Detroit Pistons",
+     "value": 9,
+     "minutes": 25,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-02",
+     "game_id": "22600330",
+     "opponent": "Dallas Mavericks",
+     "value": 1,
+     "minutes": 18,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-06",
+     "game_id": "22601207",
+     "opponent": "Cleveland Cavaliers",
+     "value": 9,
+     "minutes": 28,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601217",
+     "opponent": "Chicago Bulls",
+     "value": 9,
+     "minutes": 25,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600343",
+     "opponent": "Philadelphia 76ers",
+     "value": 11,
+     "minutes": 27,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-14",
+     "game_id": "22600357",
+     "opponent": "Philadelphia 76ers",
+     "value": 7,
+     "minutes": 27,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-16",
+     "game_id": "22600372",
+     "opponent": "Cleveland Cavaliers",
+     "value": 9,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-18",
+     "game_id": "22600388",
+     "opponent": "Brooklyn Nets",
+     "value": 12,
+     "minutes": 34,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600397",
+     "opponent": "Atlanta Hawks",
+     "value": 12,
+     "minutes": 23,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 4,
+     "games": 5,
+     "pct": 80
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 9,
+     "games": 15,
+     "pct": 60
+    },
+    "season": {
+     "hits": 9,
+     "games": 25,
+     "pct": 36
+    }
+   },
+   "baseline": {
+    "source": "last_season",
+    "games": 37,
+    "hits": 10,
+    "pct": 27
+   },
+   "gap_points": 53,
+   "streak": 3,
+   "season_average": 6.1,
+   "pre_stretch_average": 6.4,
+   "note": "He is averaging 9.0 rebounds across the last 10, compared with 6.4 last season."
+  },
+  {
+   "player_id": 1630703,
+   "name": "Scoot Henderson",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/scoot-henderson-1630703.html",
+   "team": "Portland Trail Blazers",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/portland-trail-blazers.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1630703-scoot-henderson.webp",
+   "stat": "3PM",
+   "stat_label": "3-pointers",
+   "number": 2,
+   "label": "2+ 3-pointers",
+   "last10": [
+    {
+     "date": "2026-11-27",
+     "game_id": "22600074",
+     "opponent": "Golden State Warriors",
+     "value": 2,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600309",
+     "opponent": "New Orleans Pelicans",
+     "value": 2,
+     "minutes": 33,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-01",
+     "game_id": "22600325",
+     "opponent": "Minnesota Timberwolves",
+     "value": 0,
+     "minutes": 28,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-03",
+     "game_id": "22600340",
+     "opponent": "Utah Jazz",
+     "value": 4,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-05",
+     "game_id": "22601204",
+     "opponent": "Memphis Grizzlies",
+     "value": 3,
+     "minutes": 34,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601228",
+     "opponent": "Dallas Mavericks",
+     "value": 1,
+     "minutes": 21,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600348",
+     "opponent": "Atlanta Hawks",
+     "value": 5,
+     "minutes": 25,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-15",
+     "game_id": "22600367",
+     "opponent": "Denver Nuggets",
+     "value": 2,
+     "minutes": 29,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-17",
+     "game_id": "22600381",
+     "opponent": "Indiana Pacers",
+     "value": 2,
+     "minutes": 21,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600396",
+     "opponent": "Charlotte Hornets",
+     "value": 2,
+     "minutes": 28,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 4,
+     "games": 5,
+     "pct": 80
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 10,
+     "games": 15,
+     "pct": 67
+    },
+    "season": {
+     "hits": 13,
+     "games": 28,
+     "pct": 46
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 18,
+    "hits": 5,
+    "pct": 28
+   },
+   "gap_points": 52,
+   "streak": 4,
+   "season_average": 1.6,
+   "pre_stretch_average": 1.2,
+   "note": "This is his longest run of the season at 2+ 3-pointers: 4 games and counting."
   },
   {
    "player_id": 1630538,
@@ -440,99 +824,99 @@
    "streak": 0,
    "season_average": 12.8,
    "pre_stretch_average": 13.0,
-   "note": "Before this stretch he got to 15 points in 30% of games earlier this season. Now it is 8 out of 10."
+   "note": "The high point so far: 32 points against the Clippers on Dec 2."
   },
   {
-   "player_id": 1642843,
-   "name": "Cooper Flagg",
-   "player_url": "https://hoopsmatic.com/streaks-droughts/players/cooper-flagg-1642843.html",
-   "team": "Dallas Mavericks",
-   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/dallas-mavericks.html",
-   "position": "F",
-   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1642843-cooper-flagg.webp",
-   "stat": "AST",
-   "stat_label": "assists",
-   "number": 8,
-   "label": "8+ assists",
+   "player_id": 1629656,
+   "name": "Quentin Grimes",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/quentin-grimes-1629656.html",
+   "team": "Los Angeles Lakers",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/los-angeles-lakers.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1629656-quentin-grimes.webp",
+   "stat": "3PM",
+   "stat_label": "3-pointers",
+   "number": 2,
+   "label": "2+ 3-pointers",
    "last10": [
     {
-     "date": "2026-11-22",
-     "game_id": "22600284",
-     "opponent": "Utah Jazz",
-     "value": 4,
-     "minutes": 30,
+     "date": "2026-11-27",
+     "game_id": "22600071",
+     "opponent": "San Antonio Spurs",
+     "value": 2,
+     "minutes": 25,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600302",
+     "opponent": "Memphis Grizzlies",
+     "value": 1,
+     "minutes": 24,
      "cleared": false
     },
     {
-     "date": "2026-11-24",
-     "game_id": "22600054",
-     "opponent": "Denver Nuggets",
-     "value": 12,
-     "minutes": 31,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-27",
-     "game_id": "22600070",
-     "opponent": "Phoenix Suns",
-     "value": 8,
-     "minutes": 41,
-     "cleared": true
-    },
-    {
      "date": "2026-11-30",
-     "game_id": "22600316",
-     "opponent": "Boston Celtics",
-     "value": 5,
-     "minutes": 31,
+     "game_id": "22600315",
+     "opponent": "Houston Rockets",
+     "value": 1,
+     "minutes": 21,
      "cleared": false
     },
     {
      "date": "2026-12-02",
-     "game_id": "22600330",
-     "opponent": "Orlando Magic",
-     "value": 10,
-     "minutes": 39,
+     "game_id": "22600332",
+     "opponent": "New Orleans Pelicans",
+     "value": 2,
+     "minutes": 31,
      "cleared": true
     },
     {
-     "date": "2026-12-04",
-     "game_id": "22601203",
-     "opponent": "San Antonio Spurs",
-     "value": 8,
-     "minutes": 41,
+     "date": "2026-12-06",
+     "game_id": "22601210",
+     "opponent": "Oklahoma City Thunder",
+     "value": 2,
+     "minutes": 20,
      "cleared": true
     },
     {
      "date": "2026-12-10",
-     "game_id": "22601228",
-     "opponent": "Portland Trail Blazers",
-     "value": 10,
-     "minutes": 37,
+     "game_id": "22601224",
+     "opponent": "Utah Jazz",
+     "value": 2,
+     "minutes": 39,
      "cleared": true
     },
     {
      "date": "2026-12-14",
-     "game_id": "22600360",
-     "opponent": "Milwaukee Bucks",
-     "value": 11,
-     "minutes": 38,
+     "game_id": "22600365",
+     "opponent": "New Orleans Pelicans",
+     "value": 5,
+     "minutes": 40,
      "cleared": true
     },
     {
      "date": "2026-12-16",
-     "game_id": "22600373",
-     "opponent": "Brooklyn Nets",
-     "value": 13,
-     "minutes": 41,
+     "game_id": "22600380",
+     "opponent": "Minnesota Timberwolves",
+     "value": 3,
+     "minutes": 31,
      "cleared": true
     },
     {
-     "date": "2026-12-17",
-     "game_id": "22600382",
-     "opponent": "Philadelphia 76ers",
-     "value": 13,
-     "minutes": 39,
+     "date": "2026-12-18",
+     "game_id": "22600393",
+     "opponent": "Minnesota Timberwolves",
+     "value": 3,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600399",
+     "opponent": "Denver Nuggets",
+     "value": 2,
+     "minutes": 37,
      "cleared": true
     }
    ],
@@ -548,27 +932,155 @@
      "pct": 80
     },
     "l15": {
-     "hits": 10,
+     "hits": 11,
      "games": 15,
-     "pct": 67
+     "pct": 73
     },
     "season": {
      "hits": 13,
-     "games": 25,
-     "pct": 52
+     "games": 26,
+     "pct": 50
     }
    },
    "baseline": {
     "source": "earlier_this_season",
-    "games": 15,
+    "games": 16,
     "hits": 5,
-    "pct": 33
+    "pct": 31
    },
-   "gap_points": 47,
-   "streak": 6,
-   "season_average": 7.7,
-   "pre_stretch_average": 6.5,
-   "note": "He is averaging 9.4 assists across the last 10, compared with 6.5 earlier this season."
+   "gap_points": 49,
+   "streak": 7,
+   "season_average": 2.0,
+   "pre_stretch_average": 1.8,
+   "note": "That is a jump of 49 points in hit rate at 2+ 3-pointers compared with earlier this season."
+  },
+  {
+   "player_id": 1630591,
+   "name": "Jalen Suggs",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/jalen-suggs-1630591.html",
+   "team": "Orlando Magic",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/orlando-magic.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1630591-jalen-suggs.webp",
+   "stat": "REB",
+   "stat_label": "rebounds",
+   "number": 5,
+   "label": "5+ rebounds",
+   "last10": [
+    {
+     "date": "2026-11-28",
+     "game_id": "22600297",
+     "opponent": "Washington Wizards",
+     "value": 8,
+     "minutes": 28,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600306",
+     "opponent": "Detroit Pistons",
+     "value": 8,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-02",
+     "game_id": "22600330",
+     "opponent": "Dallas Mavericks",
+     "value": 3,
+     "minutes": 22,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-06",
+     "game_id": "22601207",
+     "opponent": "Cleveland Cavaliers",
+     "value": 5,
+     "minutes": 27,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601217",
+     "opponent": "Chicago Bulls",
+     "value": 6,
+     "minutes": 21,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600343",
+     "opponent": "Philadelphia 76ers",
+     "value": 5,
+     "minutes": 27,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-14",
+     "game_id": "22600357",
+     "opponent": "Philadelphia 76ers",
+     "value": 10,
+     "minutes": 30,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-16",
+     "game_id": "22600372",
+     "opponent": "Cleveland Cavaliers",
+     "value": 3,
+     "minutes": 25,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-18",
+     "game_id": "22600388",
+     "opponent": "Brooklyn Nets",
+     "value": 7,
+     "minutes": 35,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600397",
+     "opponent": "Atlanta Hawks",
+     "value": 9,
+     "minutes": 31,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 4,
+     "games": 5,
+     "pct": 80
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 11,
+     "games": 15,
+     "pct": 73
+    },
+    "season": {
+     "hits": 13,
+     "games": 19,
+     "pct": 68
+    }
+   },
+   "baseline": {
+    "source": "last_season",
+    "games": 63,
+    "hits": 20,
+    "pct": 32
+   },
+   "gap_points": 48,
+   "streak": 2,
+   "season_average": 5.7,
+   "pre_stretch_average": 3.9,
+   "note": "Since Nov 28 he has 8 games with 5 or more rebounds in 10 tries."
   },
   {
    "player_id": 1628969,
@@ -696,7 +1208,7 @@
    "streak": 1,
    "season_average": 11.1,
    "pre_stretch_average": 8.8,
-   "note": "The high point so far: 30 points against the Rockets on Dec 14."
+   "note": "Bridges is putting up 7.2 more points a game than earlier this season over this 10-game stretch."
   },
   {
    "player_id": 1629001,
@@ -824,7 +1336,135 @@
    "streak": 0,
    "season_average": 1.5,
    "pre_stretch_average": 1.2,
-   "note": "That is a jump of 44 points in hit rate at 2+ steals compared with earlier this season."
+   "note": "Only 2 games under 2 in the last 10; the latest was 1 steals on Dec 14."
+  },
+  {
+   "player_id": 201950,
+   "name": "Jrue Holiday",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/jrue-holiday-201950.html",
+   "team": "Portland Trail Blazers",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/portland-trail-blazers.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/201950-jrue-holiday.webp",
+   "stat": "AST",
+   "stat_label": "assists",
+   "number": 5,
+   "label": "5+ assists",
+   "last10": [
+    {
+     "date": "2026-11-17",
+     "game_id": "22600254",
+     "opponent": "Minnesota Timberwolves",
+     "value": 6,
+     "minutes": 30,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-19",
+     "game_id": "22600271",
+     "opponent": "Milwaukee Bucks",
+     "value": 7,
+     "minutes": 30,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-21",
+     "game_id": "22600275",
+     "opponent": "New York Knicks",
+     "value": 7,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-23",
+     "game_id": "22600288",
+     "opponent": "Philadelphia 76ers",
+     "value": 5,
+     "minutes": 27,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-25",
+     "game_id": "22600063",
+     "opponent": "San Antonio Spurs",
+     "value": 7,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-27",
+     "game_id": "22600074",
+     "opponent": "Golden State Warriors",
+     "value": 6,
+     "minutes": 34,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600309",
+     "opponent": "New Orleans Pelicans",
+     "value": 0,
+     "minutes": 33,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-01",
+     "game_id": "22600325",
+     "opponent": "Minnesota Timberwolves",
+     "value": 8,
+     "minutes": 29,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-03",
+     "game_id": "22600340",
+     "opponent": "Utah Jazz",
+     "value": 3,
+     "minutes": 26,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600396",
+     "opponent": "Charlotte Hornets",
+     "value": 6,
+     "minutes": 34,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 3,
+     "games": 5,
+     "pct": 60
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 10,
+     "games": 15,
+     "pct": 67
+    },
+    "season": {
+     "hits": 13,
+     "games": 23,
+     "pct": 57
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 13,
+    "hits": 5,
+    "pct": 38
+   },
+   "gap_points": 42,
+   "streak": 1,
+   "season_average": 4.6,
+   "pre_stretch_average": 3.9,
+   "note": "8 of the last 10 at 5 or more assists, up from a 38% clip earlier this season."
   },
   {
    "player_id": 1642276,
@@ -952,7 +1592,7 @@
    "streak": 9,
    "season_average": 7.8,
    "pre_stretch_average": 7.6,
-   "note": "All five of his most recent games got there, and 9 of the last 10 did."
+   "note": "Before this stretch he got to 8 rebounds in 50% of games earlier this season. Now it is 9 out of 10."
   },
   {
    "player_id": 1629008,
@@ -1080,7 +1720,7 @@
    "streak": 10,
    "season_average": 3.3,
    "pre_stretch_average": 2.9,
-   "note": "Since Nov 27 he has 10 games with 3 or more 3-pointers in 10 tries."
+   "note": "He is averaging 4.0 3-pointers across the last 10, compared with 2.9 earlier this season."
   },
   {
    "player_id": 1627751,
@@ -1208,7 +1848,7 @@
    "streak": 0,
    "season_average": 10.6,
    "pre_stretch_average": 9.1,
-   "note": "Poeltl is putting up 4.3 more points a game than earlier this season over this 10-game stretch."
+   "note": "The high point so far: 24 points against the Spurs on Dec 16."
   },
   {
    "player_id": 1631157,
@@ -1336,7 +1976,135 @@
    "streak": 3,
    "season_average": 11.9,
    "pre_stretch_average": 9.9,
-   "note": "Only 2 games under 10 in the last 10; the latest was 5 points on Dec 12."
+   "note": "That is a jump of 36 points in hit rate at 10+ points compared with earlier this season."
+  },
+  {
+   "player_id": 1641739,
+   "name": "Toumani Camara",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/toumani-camara-1641739.html",
+   "team": "Portland Trail Blazers",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/portland-trail-blazers.html",
+   "position": "F",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1641739-toumani-camara.webp",
+   "stat": "3PM",
+   "stat_label": "3-pointers",
+   "number": 3,
+   "label": "3+ 3-pointers",
+   "last10": [
+    {
+     "date": "2026-11-27",
+     "game_id": "22600074",
+     "opponent": "Golden State Warriors",
+     "value": 4,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600309",
+     "opponent": "New Orleans Pelicans",
+     "value": 0,
+     "minutes": 32,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-01",
+     "game_id": "22600325",
+     "opponent": "Minnesota Timberwolves",
+     "value": 6,
+     "minutes": 37,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-03",
+     "game_id": "22600340",
+     "opponent": "Utah Jazz",
+     "value": 4,
+     "minutes": 33,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-05",
+     "game_id": "22601204",
+     "opponent": "Memphis Grizzlies",
+     "value": 1,
+     "minutes": 37,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601228",
+     "opponent": "Dallas Mavericks",
+     "value": 4,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600348",
+     "opponent": "Atlanta Hawks",
+     "value": 4,
+     "minutes": 37,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-15",
+     "game_id": "22600367",
+     "opponent": "Denver Nuggets",
+     "value": 3,
+     "minutes": 35,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-17",
+     "game_id": "22600381",
+     "opponent": "Indiana Pacers",
+     "value": 6,
+     "minutes": 36,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600396",
+     "opponent": "Charlotte Hornets",
+     "value": 7,
+     "minutes": 39,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 5,
+     "games": 5,
+     "pct": 100
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 9,
+     "games": 15,
+     "pct": 60
+    },
+    "season": {
+     "hits": 16,
+     "games": 28,
+     "pct": 57
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 18,
+    "hits": 8,
+    "pct": 44
+   },
+   "gap_points": 36,
+   "streak": 5,
+   "season_average": 2.9,
+   "pre_stretch_average": 2.4,
+   "note": "All five of his most recent games got there, and 8 of the last 10 did."
   },
   {
    "player_id": 1629632,
@@ -1351,14 +2119,6 @@
    "number": 20,
    "label": "20+ points",
    "last10": [
-    {
-     "date": "2026-11-23",
-     "game_id": "22600287",
-     "opponent": "Memphis Grizzlies",
-     "value": 21,
-     "minutes": 27,
-     "cleared": true
-    },
     {
      "date": "2026-11-25",
      "game_id": "22600056",
@@ -1430,6 +2190,14 @@
      "value": 21,
      "minutes": 27,
      "cleared": true
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600396",
+     "opponent": "Portland Trail Blazers",
+     "value": 30,
+     "minutes": 35,
+     "cleared": true
     }
    ],
    "hit_rates": {
@@ -1444,14 +2212,14 @@
      "pct": 80
     },
     "l15": {
-     "hits": 10,
+     "hits": 11,
      "games": 15,
-     "pct": 67
+     "pct": 73
     },
     "season": {
-     "hits": 10,
-     "games": 18,
-     "pct": 56
+     "hits": 11,
+     "games": 19,
+     "pct": 58
     }
    },
    "baseline": {
@@ -1461,10 +2229,10 @@
     "pct": 46
    },
    "gap_points": 34,
-   "streak": 2,
-   "season_average": 18.1,
+   "streak": 3,
+   "season_average": 18.7,
    "pre_stretch_average": 17.9,
-   "note": "White has reached 20 points in 8 of his last 10 games. Last season, that happened in 46% of his games."
+   "note": "Since Nov 25 he has 8 games with 20 or more points in 10 tries."
   },
   {
    "player_id": 1642849,
@@ -1592,135 +2360,7 @@
    "streak": 0,
    "season_average": 12.9,
    "pre_stretch_average": 9.9,
-   "note": "8 of the last 10 at 10 or more points, up from a 46% clip last season."
-  },
-  {
-   "player_id": 1631217,
-   "name": "Moussa Diabate",
-   "player_url": "https://hoopsmatic.com/streaks-droughts/players/moussa-diabate-1631217.html",
-   "team": "Charlotte Hornets",
-   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/charlotte-hornets.html",
-   "position": "F",
-   "headshot": null,
-   "stat": "PTS",
-   "stat_label": "points",
-   "number": 10,
-   "label": "10+ points",
-   "last10": [
-    {
-     "date": "2026-11-23",
-     "game_id": "22600287",
-     "opponent": "Memphis Grizzlies",
-     "value": 10,
-     "minutes": 35,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-25",
-     "game_id": "22600056",
-     "opponent": "Chicago Bulls",
-     "value": 14,
-     "minutes": 38,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-30",
-     "game_id": "22600312",
-     "opponent": "Washington Wizards",
-     "value": 7,
-     "minutes": 29,
-     "cleared": false
-    },
-    {
-     "date": "2026-12-02",
-     "game_id": "22600329",
-     "opponent": "Boston Celtics",
-     "value": 10,
-     "minutes": 30,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-07",
-     "game_id": "22601213",
-     "opponent": "Toronto Raptors",
-     "value": 19,
-     "minutes": 31,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-10",
-     "game_id": "22601216",
-     "opponent": "New York Knicks",
-     "value": 15,
-     "minutes": 35,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-12",
-     "game_id": "22600342",
-     "opponent": "Washington Wizards",
-     "value": 11,
-     "minutes": 29,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-14",
-     "game_id": "22600355",
-     "opponent": "Toronto Raptors",
-     "value": 10,
-     "minutes": 26,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-16",
-     "game_id": "22600369",
-     "opponent": "LA Clippers",
-     "value": 10,
-     "minutes": 25,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-18",
-     "game_id": "22600384",
-     "opponent": "Oklahoma City Thunder",
-     "value": 7,
-     "minutes": 16,
-     "cleared": false
-    }
-   ],
-   "hit_rates": {
-    "l5": {
-     "hits": 4,
-     "games": 5,
-     "pct": 80
-    },
-    "l10": {
-     "hits": 8,
-     "games": 10,
-     "pct": 80
-    },
-    "l15": {
-     "hits": 10,
-     "games": 15,
-     "pct": 67
-    },
-    "season": {
-     "hits": 14,
-     "games": 23,
-     "pct": 61
-    }
-   },
-   "baseline": {
-    "source": "earlier_this_season",
-    "games": 13,
-    "hits": 6,
-    "pct": 46
-   },
-   "gap_points": 34,
-   "streak": 0,
-   "season_average": 10.3,
-   "pre_stretch_average": 9.6,
-   "note": "Before this stretch he got to 10 points in 46% of games earlier this season. Now it is 8 out of 10."
+   "note": "Traore is putting up 4.3 more points a game than last season over this 10-game stretch."
   },
   {
    "player_id": 203994,
@@ -1848,135 +2488,7 @@
    "streak": 1,
    "season_average": 7.0,
    "pre_stretch_average": 4.8,
-   "note": "The high point so far: 13 assists against the Suns on Nov 29."
-  },
-  {
-   "player_id": 1630703,
-   "name": "Scoot Henderson",
-   "player_url": "https://hoopsmatic.com/streaks-droughts/players/scoot-henderson-1630703.html",
-   "team": "Portland Trail Blazers",
-   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/portland-trail-blazers.html",
-   "position": "G",
-   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1630703-scoot-henderson.webp",
-   "stat": "PTS",
-   "stat_label": "points",
-   "number": 10,
-   "label": "10+ points",
-   "last10": [
-    {
-     "date": "2026-11-25",
-     "game_id": "22600063",
-     "opponent": "San Antonio Spurs",
-     "value": 10,
-     "minutes": 23,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-27",
-     "game_id": "22600074",
-     "opponent": "Golden State Warriors",
-     "value": 18,
-     "minutes": 31,
-     "cleared": true
-    },
-    {
-     "date": "2026-11-29",
-     "game_id": "22600309",
-     "opponent": "New Orleans Pelicans",
-     "value": 20,
-     "minutes": 33,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-01",
-     "game_id": "22600325",
-     "opponent": "Minnesota Timberwolves",
-     "value": 11,
-     "minutes": 28,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-03",
-     "game_id": "22600340",
-     "opponent": "Utah Jazz",
-     "value": 26,
-     "minutes": 32,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-05",
-     "game_id": "22601204",
-     "opponent": "Memphis Grizzlies",
-     "value": 15,
-     "minutes": 34,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-10",
-     "game_id": "22601228",
-     "opponent": "Dallas Mavericks",
-     "value": 9,
-     "minutes": 21,
-     "cleared": false
-    },
-    {
-     "date": "2026-12-12",
-     "game_id": "22600348",
-     "opponent": "Atlanta Hawks",
-     "value": 19,
-     "minutes": 25,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-15",
-     "game_id": "22600367",
-     "opponent": "Denver Nuggets",
-     "value": 11,
-     "minutes": 29,
-     "cleared": true
-    },
-    {
-     "date": "2026-12-17",
-     "game_id": "22600381",
-     "opponent": "Indiana Pacers",
-     "value": 6,
-     "minutes": 21,
-     "cleared": false
-    }
-   ],
-   "hit_rates": {
-    "l5": {
-     "hits": 3,
-     "games": 5,
-     "pct": 60
-    },
-    "l10": {
-     "hits": 8,
-     "games": 10,
-     "pct": 80
-    },
-    "l15": {
-     "hits": 11,
-     "games": 15,
-     "pct": 73
-    },
-    "season": {
-     "hits": 16,
-     "games": 27,
-     "pct": 59
-    }
-   },
-   "baseline": {
-    "source": "earlier_this_season",
-    "games": 17,
-    "hits": 8,
-    "pct": 47
-   },
-   "gap_points": 33,
-   "streak": 0,
-   "season_average": 11.6,
-   "pre_stretch_average": 9.9,
-   "note": "That is a jump of 33 points in hit rate at 10+ points compared with earlier this season."
+   "note": "Only 2 games under 5 in the last 10; the latest was 2 assists on Dec 16."
   },
   {
    "player_id": 1643553,
@@ -2104,7 +2616,135 @@
    "streak": 7,
    "season_average": 2.0,
    "pre_stretch_average": 1.9,
-   "note": "All five of his most recent games got there, and 9 of the last 10 did."
+   "note": "Conwell has reached 2 3-pointers in 9 of his last 10 games. Earlier this season, that happened in 60% of his games."
+  },
+  {
+   "player_id": 1630703,
+   "name": "Scoot Henderson",
+   "player_url": "https://hoopsmatic.com/streaks-droughts/players/scoot-henderson-1630703.html",
+   "team": "Portland Trail Blazers",
+   "team_url": "https://hoopsmatic.com/streaks-droughts/teams/portland-trail-blazers.html",
+   "position": "G",
+   "headshot": "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/1630703-scoot-henderson.webp",
+   "stat": "PTS",
+   "stat_label": "points",
+   "number": 10,
+   "label": "10+ points",
+   "last10": [
+    {
+     "date": "2026-11-27",
+     "game_id": "22600074",
+     "opponent": "Golden State Warriors",
+     "value": 18,
+     "minutes": 31,
+     "cleared": true
+    },
+    {
+     "date": "2026-11-29",
+     "game_id": "22600309",
+     "opponent": "New Orleans Pelicans",
+     "value": 20,
+     "minutes": 33,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-01",
+     "game_id": "22600325",
+     "opponent": "Minnesota Timberwolves",
+     "value": 11,
+     "minutes": 28,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-03",
+     "game_id": "22600340",
+     "opponent": "Utah Jazz",
+     "value": 26,
+     "minutes": 32,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-05",
+     "game_id": "22601204",
+     "opponent": "Memphis Grizzlies",
+     "value": 15,
+     "minutes": 34,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-10",
+     "game_id": "22601228",
+     "opponent": "Dallas Mavericks",
+     "value": 9,
+     "minutes": 21,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-12",
+     "game_id": "22600348",
+     "opponent": "Atlanta Hawks",
+     "value": 19,
+     "minutes": 25,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-15",
+     "game_id": "22600367",
+     "opponent": "Denver Nuggets",
+     "value": 11,
+     "minutes": 29,
+     "cleared": true
+    },
+    {
+     "date": "2026-12-17",
+     "game_id": "22600381",
+     "opponent": "Indiana Pacers",
+     "value": 6,
+     "minutes": 21,
+     "cleared": false
+    },
+    {
+     "date": "2026-12-19",
+     "game_id": "22600396",
+     "opponent": "Charlotte Hornets",
+     "value": 18,
+     "minutes": 28,
+     "cleared": true
+    }
+   ],
+   "hit_rates": {
+    "l5": {
+     "hits": 3,
+     "games": 5,
+     "pct": 60
+    },
+    "l10": {
+     "hits": 8,
+     "games": 10,
+     "pct": 80
+    },
+    "l15": {
+     "hits": 11,
+     "games": 15,
+     "pct": 73
+    },
+    "season": {
+     "hits": 17,
+     "games": 28,
+     "pct": 61
+    }
+   },
+   "baseline": {
+    "source": "earlier_this_season",
+    "games": 18,
+    "hits": 9,
+    "pct": 50
+   },
+   "gap_points": 30,
+   "streak": 1,
+   "season_average": 11.9,
+   "pre_stretch_average": 9.9,
+   "note": "8 of the last 10 at 10 or more points, up from a 50% clip earlier this season."
   },
   {
    "player_id": 1630567,
@@ -2232,7 +2872,7 @@
    "streak": 0,
    "season_average": 28.1,
    "pre_stretch_average": 23.8,
-   "note": "Since Nov 20 he has 8 games with 25 or more points in 10 tries."
+   "note": "Before this stretch he got to 25 points in 50% of games earlier this season. Now it is 8 out of 10."
   }
  ]
 }
