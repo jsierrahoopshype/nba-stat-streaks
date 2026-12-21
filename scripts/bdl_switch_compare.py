@@ -2,21 +2,27 @@
 bdl_switch_compare.py - before switching Stat Streaks to Ball Don't Lie: build the
 section from BDL data and compare it with what is live.
 
-  live   = the committed build on main (what hoopsmatic.com serves), through its
+  live   = the committed checkout of main: the base every build starts from, and its
            data_through date D
-  A      = the nba-editorial-bots season file (the live source), cut at D
+  A      = the nba-editorial-bots season file (the NBA.com source), cut at D
   B      = the BDL season file from bdl_season.py (NBA.com ids), cut at D
   B0     = B with every value that differs from A put back to A's value
+  REF    = A built in a copy of live: the NBA.com build at D. This, not the committed
+           pages, is what B0 and B are compared with. Since the switch (2026-12-16)
+           main itself is built from BDL, so its pages already carry BDL's values and
+           B0 (A's values) can no longer match them; comparing with REF keeps the
+           control meaningful whichever source main is built from.
 
 Steps:
   1. Data: every player-game in A and B, keyed on NBA player id + game id. Lists games
      or lines on one side only (NOT a stat correction -> do not switch) and every
      value that differs (stat corrections), grouped into teammate credit swaps.
-  2. Build B and B0 with the unchanged builders (nightly_build.py) in copies of the
-     live checkout.
-  3. B0 must reproduce live byte for byte: that proves the conversion (ids, names,
-     minutes, row order) adds nothing, so every B-vs-live page difference comes from
-     the listed value differences alone.
+  2. Build REF, B0 and B with the unchanged builders (nightly_build.py) in copies of
+     the live checkout.
+  3. B0 must reproduce REF byte for byte: that proves the conversion (ids, names,
+     minutes, row order) adds nothing, so every B-vs-REF page difference comes from
+     the listed value differences alone. B vs the committed pages is reported too
+     (information only: BDL changes since main's last build).
   4. Optional ESPN cross-check of each differing value (--espn): which side ESPN
      agrees with. Only agreement is reported, never ESPN's numbers.
 
@@ -55,6 +61,9 @@ SHOWN = {"MIN": "minutes", "PTS": "points", "REB": "rebounds", "AST": "assists",
          "BLK": "blocks", "FG3M": "3PM", "FGA": "FGA", "FTA": "FTA"}
 SKIP = {".git", "data", "__pycache__", "history"}     # history/ is linked, not copied
 OUTPUTS_EXTRA = ["data/on-a-run.json", "data/player-meta-cache.json"]
+# First line of the report: the workflow finds the PR comment by it and edits that one
+# comment on every run instead of posting a new one.
+COMMENT_MARK = "<!-- bdl-switch-compare -->"
 
 
 def load_a(through):
@@ -381,21 +390,25 @@ def main():
     if not a.skip_builds:
         os.makedirs(WORK, exist_ok=True)
         b0 = make_b0(A, B, dd["diffs"])
+        d_ref = build(live, "ref", A)        # the NBA.com build at D
         d_b0 = build(live, "b0", b0)
         d_b = build(live, "b", B)
-        b0_only_live, b0_only_new, b0_changed = tree_diff(live, d_b0)
-        only_live, only_new, changed = tree_diff(live, d_b)
+        b0_only_live, b0_only_new, b0_changed = tree_diff(d_ref, d_b0)
+        only_live, only_new, changed = tree_diff(d_ref, d_b)
+        main_vs_b = tree_diff(live, d_b)
         if b0_only_live or b0_only_new or b0_changed:
-            blockers.append(f"B0 (BDL with live values put back) does not reproduce live: "
+            blockers.append(f"B0 (BDL with NBA.com values put back) does not reproduce the NBA.com build: "
                             f"{len(b0_changed)} changed, {len(b0_only_live)} missing, {len(b0_only_new)} extra file(s)")
         if only_live or only_new:
             blockers.append(f"BDL build adds {len(only_new)} / removes {len(only_live)} file(s)")
-        builds = dict(b0=(b0_only_live, b0_only_new, b0_changed), b=(only_live, only_new, changed), d_b=d_b)
+        builds = dict(b0=(b0_only_live, b0_only_new, b0_changed), b=(only_live, only_new, changed), d_b=d_b,
+                      d_ref=d_ref, main=main_vs_b)
 
     # ---------------- report ---------------- #
-    L = [f"# Stat Streaks: Ball Don't Lie vs live, before the switch", "",
+    L = [COMMENT_MARK, f"# Stat Streaks: Ball Don't Lie vs NBA.com", "",
          f"Generated {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC. "
-         f"Live build on main covers games through **{through}**; both sources are cut at that date.", ""]
+         f"Main covers games through **{through}**; both sources are cut at that date and each is built "
+         f"in a copy of main. *Live* below means the NBA.com (nba-editorial-bots) values and their build.", ""]
     L += ["## Verdict", ""]
     n_acc = sum(1 for d in dd["diffs"] if d["official"].startswith("accepted"))
     L += (["**Switch: OK.** Every difference is an official stat correction, the NBA Cup final (left out)"
@@ -458,14 +471,17 @@ def main():
     if builds:
         b0l, b0n, b0c = builds["b0"]
         ol, on, ch = builds["b"]
+        mo, mn, mc = builds["main"]
         L += ["## Pages", "",
               f"- **Control build** (BDL data with the differing values put back to live's): "
-              + ("reproduces the live build **byte for byte** (" + str(len(files(live))) + " files). So ids, "
+              + ("reproduces the NBA.com build **byte for byte** (" + str(len(files(builds["d_ref"]))) + " files). So ids, "
                  "names, minutes and row order from BDL add nothing; every page difference below comes "
                  "from the values listed above." if not (b0l or b0n or b0c) else
                  f"does NOT reproduce live: {len(b0c)} changed, {len(b0l)} missing, {len(b0n)} extra: "
                  + ", ".join((b0c + b0l + b0n)[:30])),
-              f"- **BDL build** vs live: {len(ch)} file(s) changed, {len(on)} added, {len(ol)} removed.", ""]
+              f"- **BDL build** vs the NBA.com build: {len(ch)} file(s) changed, {len(on)} added, {len(ol)} removed.",
+              f"- Information only: BDL build vs the pages committed on main: {len(mc)} changed, {len(mn)} added, "
+              f"{len(mo)} removed (BDL changes since main's last build).", ""]
         pids = {d["pid"] for d in dd["diffs"]}
         players = [p for p in ch if p.startswith("players" + os.sep)]
         own = [p for p in players if re.search(r"-(\d+)\.html$", p) and re.search(r"-(\d+)\.html$", p).group(1) in pids]
@@ -475,7 +491,7 @@ def main():
         L += ["Other changed files: " + (", ".join(top) if top else "none"), ""]
         L += ["What changed on the main pages (text excerpt, `-` live, `+` BDL):", ""]
         for p in [x for x in top if x.endswith(".html")][:12]:
-            ex = excerpt(os.path.join(live, p), os.path.join(builds["d_b"], p))
+            ex = excerpt(os.path.join(builds["d_ref"], p), os.path.join(builds["d_b"], p))
             if ex:
                 L += [f"`{p}`", "", "```diff"] + ex + ["```", ""]
     md = "\n".join(L) + "\n"
