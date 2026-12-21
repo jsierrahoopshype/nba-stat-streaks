@@ -1,9 +1,9 @@
 name: BDL switch compare
 
 # Before (and whenever the Ball Don't Lie code changes): pull 2026-27 from Ball Don't
-# Lie, build the section from it, and compare with the live build on main
+# Lie, build the section from it and from the NBA.com season file, and compare
 # (scripts/bdl_switch_compare.py). The report goes to the run summary and, on a pull
-# request, to a PR comment. Commits nothing. Raw BDL data stays in data/bdl-cache/
+# request, to one PR comment that each run edits. Commits nothing. Raw BDL data stays in data/bdl-cache/
 # (actions/cache), never committed or uploaded; the artifact holds the report and the
 # id maps (ids and names only), after the key guard.
 on:
@@ -81,6 +81,7 @@ jobs:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
         run: |
           python scripts/bdl_shadow_keyguard.py
           f=data/bdl-cache/switch-compare.md
@@ -88,8 +89,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"
           cp "$f" data/bdl-cache/run-report.md data/bdl-cache/unmatched.json data/bdl/*.json "$RUNNER_TEMP/out/"
           if [ -n "$PR" ]; then
-            python -c "import json,sys;print(json.dumps({'body':open(sys.argv[1]).read()[:65000]}))" "$f" \
-              | gh api -X POST "repos/${{ github.repository }}/issues/$PR/comments" --input - > /dev/null
+            # One comment per PR: edit the bot's comment that starts with the report's
+            # marker line if there is one, else post it (first run only).
+            mark='<!-- bdl-switch-compare -->'
+            python -c "import json,sys;print(json.dumps({'body':open(sys.argv[1]).read()[:65000]}))" "$f" > "$RUNNER_TEMP/comment.json"
+            id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --paginate \
+                   --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$mark\"))) | .id" | head -n 1)
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$id" --input "$RUNNER_TEMP/comment.json" > /dev/null
+              echo "Updated comment $id"
+            else
+              gh api -X POST "repos/$REPO/issues/$PR/comments" --input "$RUNNER_TEMP/comment.json" > /dev/null
+              echo "Posted the comment"
+            fi
           fi
 
       - uses: actions/upload-artifact@v4
@@ -101,5 +113,5 @@ jobs:
       - name: Verdict
         run: |
           if [ "${{ steps.cmp.outputs.rc }}" = "3" ]; then
-            echo "::error::Something other than a stat correction or the Cup final differs. Do not switch."; exit 1
+            echo "::error::Something other than a stat correction, an accepted value or the Cup final differs. See the report."; exit 1
           fi
