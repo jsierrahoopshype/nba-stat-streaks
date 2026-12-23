@@ -1,6 +1,6 @@
 # Ball Don't Lie history vs data.bin
 
-Generated 2026-12-23 19:30 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
+Generated 2026-12-23 19:44 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
 
 BDL = Ball Don't Lie. data.bin = the file 73-9 and the Dream Team read (BoxScoreLab commit `3786da4`). History = this repo's `history/` files.
 
@@ -22,7 +22,7 @@ Rule used: games, player rows, points, rebounds and assists must each reach 99.5
 | 1949-50 | 593/593 | 100.00 | 100.00 | 99.96 | - | 5.17 | Keep data.bin | AST 5.17% (89% blank) |
 | 1950-51 | 380/380 | 100.00 | 99.97 | 99.95 | 4.69 | 11.71 | Keep data.bin | REB 4.69% (94% blank); AST 11.71% (86% blank) |
 | 1951-52 | 355/355 | 100.00 | 100.00 | 99.98 | 6.34 | 13.61 | Keep data.bin | REB 6.34% (92% blank); AST 13.61% (84% blank) |
-| 1952-53 | 374/377 | 99.20 | 99.26 | 99.98 | 2.40 | 7.84 | Keep data.bin | games 99.20%; player rows 99.26%; REB 2.40% (97% blank); AST 7.84% (91% blank) |
+| 1952-53 | 374/376 | 99.46 | 99.46 | 99.98 | 2.40 | 7.84 | Keep data.bin | games 99.46%; player rows 99.46%; REB 2.40% (97% blank); AST 7.84% (91% blank) |
 | 1953-54 | 346/347 | 99.71 | 99.63 | 99.98 | 23.02 | 27.80 | Keep data.bin | REB 23.02% (74% blank); AST 27.80% (69% blank) |
 | 1954-55 | 309/309 | 100.00 | 100.00 | 100.00 | 25.53 | 28.64 | Keep data.bin | REB 25.53% (74% blank); AST 28.64% (71% blank) |
 | 1955-56 | 311/311 | 100.00 | 99.93 | 99.96 | 44.30 | 49.18 | Keep data.bin | REB 44.30% (56% blank); AST 49.18% (51% blank) |
@@ -99,15 +99,15 @@ Rule used: games, player rows, points, rebounds and assists must each reach 99.5
 
 ## a) Games
 
-data.bin holds at least 73,155 games; BDL has a box score for 73,150 of them. 5 are missing (1 of those are listed by BDL with a score but no player lines). BDL has 1 regular-season or playoff games that data.bin lacks.
+data.bin holds at least 73,154 games; BDL has a box score for 73,150 of them. 4 are missing (1 of those are listed by BDL with a score but no player lines). BDL has 1 regular-season or playoff games that data.bin lacks.
 
-Not counted: 7 games (127 rows) that only data.bin has and where every player has 0 points: 1946-47 BAL-GSW; 1949-50 LAL-PHI x6. They are empty copies, not games BDL is missing.
+Not counted: 8 games (141 rows) that only data.bin has and where every player has 0 points: 1946-47 BAL-GSW; 1949-50 LAL-PHI x6; 1952-53 ATL-GSW. They are empty copies, not games BDL is missing.
 
 data.bin has no dates or game ids, so its games are counted from how often a team's players met each opponent. Dates come from history or from BDL's own schedule. The full list is at the end.
 
 ## b) Player rows
 
-1,480,077 of data.bin's 1,480,470 rows were found in BDL (99.97%). Only in data.bin: 393, of which 20 are appearances of a minute or less with no shot. Only in BDL: 2,566, of which 17 are in games data.bin does not have.
+1,480,077 of data.bin's 1,480,456 rows were found in BDL (99.97%). Only in data.bin: 379, of which 20 are appearances of a minute or less with no shot. Only in BDL: 2,566, of which 17 are in games data.bin does not have.
 
 | Season | data.bin rows | Found in BDL | On both sides, of all rows | Only in data.bin | ...of a minute or less | Only in BDL | BDL team-games where player points add up to the score | Team-games with no score in BDL |
 |---|---|---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ data.bin has no dates or game ids, so its games are counted from how often a tea
 | 1949-50 | 11,523 | 11,523 | 99.07% | 0 | 0 | 107 | 87.1% | 1046 |
 | 1950-51 | 7,033 | 7,031 | 98.33% | 2 | 0 | 117 | 93.0% | 56 |
 | 1951-52 | 6,528 | 6,528 | 99.95% | 0 | 0 | 3 | 97.2% | 8 |
-| 1952-53 | 6,794 | 6,744 | 98.33% | 50 | 0 | 64 | 96.9% | 2 |
+| 1952-53 | 6,780 | 6,744 | 98.53% | 36 | 0 | 64 | 96.9% | 2 |
 | 1953-54 | 6,367 | 6,344 | 99.15% | 23 | 0 | 31 | 99.5% | 1 |
 | 1954-55 | 5,644 | 5,644 | 98.48% | 0 | 0 | 87 | 98.5% | 0 |
 | 1955-56 | 5,983 | 5,979 | 99.20% | 4 | 0 | 44 | 97.8% | 10 |
@@ -556,7 +556,7 @@ Checked in this order: (1) our history file for the same player and date, and fo
 
 ## e) Players
 
-- BDL players with at least one regular-season or playoff appearance: 5,108. Matched to an NBA.com id: **5,104 (99.92%)**, covering 99.99% of appearances.
+- BDL players with at least one regular-season or playoff appearance: 5,108. Matched to an NBA.com id: **5,107 (99.98%)**, covering 99.99% of appearances.
 - data.bin players: 5,102. Paired with a BDL player: **5,101 (99.98%)**; paired in every team-season: 5,087.
 
 | How the NBA.com id was matched | Players |
@@ -564,21 +564,22 @@ Checked in this order: (1) our history file for the same player and date, and fo
 | same games in history (name) | 4,872 |
 | only NBA id with this name, not seen elsewhere | 203 |
 | same games in history (similar name + his games) | 29 |
-| not matched | 4 |
+| by hand | 3 |
+| not matched | 1 |
 
-No NBA.com id (4): left blank, not guessed.
+No NBA.com id (1): left blank, not guessed.
 
-Moses Malone (SAS 1982-83); George A. (PRO 1946-47); Bob Duffy (BOS/CHS 1946-47); Elmer R. (BAL/WAT 1947-48 to 1949-50)
+Moses Malone (SAS 1982-83)
 
-### One data.bin name that is really two or more people
+### One data.bin name, more than one BDL player
 
-| data.bin name | Who is in it |
-|---|---|
-| Brandon Williams (1975) | BDL 1145, NBA id 1585: 1997-98 to 2002-03 (18 games); BDL 24489167, NBA id 1630314: 2024-25 to 2025-26 (101 games) |
-| Ed O'Bannon | BDL 962, NBA id 77741: 1995-96 (64 games); BDL 1023, NBA id 709: 1996-97 (64 games) |
-| John Coker | BDL 1003, NBA id 78655: 1995-96 (5 games); BDL 1183, NBA id 715: 1998-99 to 2000-01 (20 games) |
-| Loy Vaught | BDL 1032, NBA id 919: 1996-97 to 2000-01 (231 games); BDL 2911, NBA id 78412: 1990-91 to 1995-96 (474 games) |
-| Robert Werdann | BDL 766, NBA id 78493: 1992-93 to 1995-96 (41 games); BDL 1068, NBA id 438: 1996-97 (6 games) |
+| data.bin name | Who is in it | Checked by hand |
+|---|---|---|
+| Brandon Williams (1975) | BDL 1145, NBA id 1585: 1997-98 to 2002-03 (18 games); BDL 24489167, NBA id 1630314: 2024-25 to 2025-26 (101 games) | **Two people.** data.bin puts the current guard's 2024-25 and 2025-26 games under the 1997-2003 player |
+| Ed O'Bannon | BDL 962, NBA id 77741: 1995-96 (64 games); BDL 1023, NBA id 709: 1996-97 (64 games) | One person. NBA.com (and BDL) gave him two ids |
+| John Coker | BDL 1003, NBA id 78655: 1995-96 (5 games); BDL 1183, NBA id 715: 1998-99 to 2000-01 (20 games) | One person. NBA.com (and BDL) gave him two ids |
+| Loy Vaught | BDL 1032, NBA id 919: 1996-97 to 2000-01 (231 games); BDL 2911, NBA id 78412: 1990-91 to 1995-96 (474 games) | One person. NBA.com (and BDL) gave him two ids |
+| Robert Werdann | BDL 766, NBA id 78493: 1992-93 to 1995-96 (41 games); BDL 1068, NBA id 438: 1996-97 (6 games) | One person. NBA.com (and BDL) gave him two ids |
 
 ### One player split over two data.bin names
 
@@ -586,68 +587,70 @@ Moses Malone (SAS 1982-83); George A. (PRO 1946-47); Bob Duffy (BOS/CHS 1946-47)
 |---|---|
 | Brandon Williams | Brandon Williams (1975), Brandon Williams |
 
+Also mixed up in data.bin: four of Matt Guokas Sr.'s 1947 Finals games are under his son, Matt Guokas (rookie season 1966-67). BDL has them under the father.
+
 ### Fathers, sons and namesakes (56 shared names)
 
 Every group was read by hand: career spans, teams and NBA.com ids. "Checked" is that reading, not a computed result.
 
 | Name | People | Checked |
 |---|---|---|
-| Bill Smith | BDL 46399699: 1961-62 to 1961-62, NYK, 10 g, NBA id 78209, data.bin "Bill Smith"; BDL 46406458: 1971-72 to 1972-73, POR, 31 g, NBA id 78207, data.bin "William Smith" | NOT CHECKED |
-| Bob Duffy | BDL 46389690: 1946-47 to 1946-47, BOS/CHS, 16 g, NBA id ?, data.bin "Bob Duffy (1922)"; BDL 46400211: 1962-63 to 1964-65, ATL/DET/NYK, 98 g, NBA id 76610, data.bin "Bob Duffy (1940)" | NOT CHECKED |
-| Bobby Jones | BDL 2277: 1976-77 to 1985-86, DEN/PHI, 898 g, NBA id 77193, data.bin "Bobby Jones"; BDL 1711: 2006-07 to 2007-08, DEN/HOU/MEM/MIA/PHI/SAS, 88 g, NBA id 200784, data.bin "Bobby Jones (1984)" | NOT CHECKED |
-| Brandon Williams | BDL 1145: 1997-98 to 2002-03, ATL/GSW/SAS, 17 g, NBA id 1585, data.bin "Brandon Williams (1975)"; BDL 24489167: 2021-22 to 2025-26, DAL/POR, 142 g, NBA id 1630314, data.bin "Brandon Williams (1975), Brandon Williams" | NOT CHECKED |
-| Cedric Henderson | BDL 2761: 1986-87 to 1986-87, ATL/MIL, 10 g, NBA id 76990, data.bin "Cedric Henderson (1965)"; BDL 1110: 1997-98 to 2001-02, CLE/GSW, 264 g, NBA id 1538, data.bin "Cedric Henderson (1975)" | NOT CHECKED |
-| Charles Jones | BDL 592: 1983-84 to 1997-98, CHI/DET/HOU/PHI/WAS, 774 g, NBA id 279, data.bin "Charles Jones (1957)"; BDL 2698: 1984-85 to 1988-89, PHX/POR/WAS, 203 g, NBA id 77178, data.bin "Charles Jones (1962)" | NOT CHECKED |
-| Charles Smith | BDL 2906: 1988-89 to 1996-97, LAC/NYK/SAS, 630 g, NBA id 293, data.bin "Charles Smith (1965)"; BDL 3080: 1989-90 to 1995-96, BOS/MIN, 76 g, NBA id 78179, data.bin "Charles Smith (1967)"; BDL 1128: 1997-98 to 2005-06, DEN/LAC/MIA/POR/SAS, 145 g, NBA id 1520, data.bin "Charles Smith (1975)" | NOT CHECKED |
-| Charlie Davis | BDL 46405956: 1971-72 to 1973-74, CLE/POR, 144 g, NBA id 76519, data.bin "Charlie Davis"; BDL 2576: 1981-82 to 1989-90, CHI/MIL/SAS/WAS, 463 g, NBA id 76518, data.bin "Charles Davis" | NOT CHECKED |
-| Chris Johnson | BDL 1916: 2010-11 to 2012-13, BOS/MIN/NOP/POR, 74 g, NBA id 202419, data.bin "Chris Johnson"; BDL 2024: 2012-13 to 2015-16, BOS/MEM/MIL/PHI/UTA, 147 g, NBA id 203187, data.bin "Christapher Johnson" | NOT CHECKED |
-| Chris Smith | BDL 739: 1992-93 to 1994-95, MIN, 224 g, NBA id 1814, data.bin "Chris Smith (1970)"; BDL 2063: 2013-14 to 2013-14, NYK, 2 g, NBA id 203147, data.bin "Chris Smith (1987)" | NOT CHECKED |
-| Chris Wright | BDL 1950: 2011-12 to 2013-14, GSW/MIL, 32 g, NBA id 202874, data.bin "Chris Wright (1988)"; BDL 2028: 2012-13 to 2012-13, DAL, 3 g, NBA id 203203, data.bin "Chris Wright (1989)" | NOT CHECKED |
-| David Johnson | BDL 46391350: 1949-50 to 1952-53, AND/DET, 214 g, NBA id 77139, data.bin "Ralph Johnson"; BDL 17896020: 2021-22 to 2021-22, TOR, 1 g, NBA id 1630525, data.bin "David Johnson" | NOT CHECKED |
-| Dee Brown | BDL 2850: 1990-91 to 2001-02, BOS/ORL/TOR, 639 g, NBA id 244, data.bin "Dee Brown (1968)"; BDL 1709: 2006-07 to 2008-09, PHX/UTA/WAS, 74 g, NBA id 200793, data.bin "Dee Brown (1984)" | NOT CHECKED |
-| Duane Washington | BDL 790: 1987-88 to 1992-93, BKN/LAC, 19 g, NBA id 78464, data.bin "Duane Washington"; BDL 17896089: 2021-22 to 2022-23, IND/PHX, 79 g, NBA id 1630613, data.bin "Duane Washington Jr" | NOT CHECKED |
-| Ed Obannon | BDL 962: 1995-96 to 1995-96, BKN, 64 g, NBA id 77741, data.bin "Ed O'Bannon"; BDL 1023: 1996-97 to 1996-97, BKN/DAL, 64 g, NBA id 709, data.bin "Ed O'Bannon" | NOT CHECKED |
-| Eddie Johnson | BDL 2288: 1977-78 to 1986-87, ATL/CLE/OKC, 711 g, NBA id 77144, data.bin "Fast Eddie Johnson"; BDL 2872: 1981-82 to 1998-99, CHA/HOU/IND/OKC/PHX/SAC, 1286 g, NBA id 698, data.bin "Eddie Johnson" | NOT CHECKED |
-| Gary Payton | BDL 2968: 1990-91 to 2006-07, BOS/LAL/MIA/MIL/OKC, 1489 g, NBA id 56, data.bin "Gary Payton"; BDL 2189: 2016-17 to 2025-26, GSW/LAL/MIL/POR/WAS, 377 g, NBA id 1627780, data.bin "Gary Payton II" | NOT CHECKED |
-| Gary Trent | BDL 950: 1995-96 to 2003-04, DAL/MIN/POR/TOR, 533 g, NBA id 718, data.bin "Gary Trent"; BDL 3089: 2018-19 to 2025-26, MIL/POR/TOR, 498 g, NBA id 1629018, data.bin "Gary Trent Jr" | NOT CHECKED |
-| George Johnson | BDL 46405399: 1970-71 to 1973-74, HOU/WAS, 80 g, NBA id 77147, data.bin "George E. Johnson"; BDL 2342: 1972-73 to 1985-86, ATL/BKN/GSW/LAC/OKC/SAS, 946 g, NBA id 77149, data.bin "George Johnson (1948)"; BDL 2455: 1978-79 to 1985-86, DEN/IND/MIL/PHI/WAS, 472 g, NBA id 77148, data.bin "George Johnson (1956)" | NOT CHECKED |
-| George King | BDL 46393473: 1951-52 to 1957-58, PHI/SAC, 451 g, NBA id 77268, data.bin "George King (1928)"; BDL 256: 2018-19 to 2021-22, DAL/PHX, 5 g, NBA id 1628994, data.bin "George King" | NOT CHECKED |
-| Gerald Henderson | BDL 3078: 1979-80 to 1991-92, BOS/DET/HOU/MIL/NYK/OKC/PHI, 959 g, NBA id 76993, data.bin "Gerald Henderson Sr"; BDL 1845: 2009-10 to 2016-17, CHA/PHI/POR, 550 g, NBA id 201945, data.bin "Gerald Henderson" | NOT CHECKED |
-| Glen Rice | BDL 508: 1989-90 to 2003-04, CHA/HOU/LAC/LAL/MIA/NYK, 1055 g, NBA id 779, data.bin "Glen Rice"; BDL 2038: 2013-14 to 2014-15, WAS, 15 g, NBA id 203318, data.bin "Glen Rice Jr" | NOT CHECKED |
-| Glenn Robinson | BDL 907: 1994-95 to 2004-05, ATL/MIL/PHI/SAS, 727 g, NBA id 299, data.bin "Glenn Robinson"; BDL 395: 2014-15 to 2020-21, DET/GSW/IND/MIN/PHI/SAC, 316 g, NBA id 203922, data.bin "Glenn Robinson III" | NOT CHECKED |
-| Greg Smith | BDL 46404355: 1968-69 to 1975-76, HOU/MIL/POR, 621 g, NBA id 78190, data.bin "Greg Smith (1947)"; BDL 1964: 2011-12 to 2015-16, DAL/HOU/MIN, 155 g, NBA id 202962, data.bin "Greg Smith (1991)" | NOT CHECKED |
-| Jabari Smith | BDL 1329: 2000-01 to 2004-05, BKN/PHI/SAC, 114 g, NBA id 2074, data.bin "Jabari Smith Sr"; BDL 38017684: 2022-23 to 2025-26, HOU, 302 g, NBA id 1631095, data.bin "Jabari Smith" | NOT CHECKED |
-| Jack Turner | BDL 46395062: 1954-55 to 1954-55, NYK, 67 g, NBA id 78380, data.bin "Jack Turner (1930)"; BDL 46399203: 1961-62 to 1961-62, WAS, 40 g, NBA id 78382, data.bin "Jack Turner (1939)" | NOT CHECKED |
-| Jaren Jackson | BDL 716: 1989-90 to 2001-02, BKN/GSW/HOU/LAC/ORL/PHI/POR/SAS/WAS, 469 g, NBA id 1114, data.bin "Jaren Jackson"; BDL 231: 2018-19 to 2025-26, MEM/UTA, 486 g, NBA id 1628991, data.bin "Jaren Jackson Jr" | NOT CHECKED |
-| Jim Paxson | BDL 46396102: 1956-57 to 1957-58, LAL/SAC, 146 g, NBA id 77818, data.bin "Jim Paxson Sr"; BDL 2307: 1979-80 to 1989-90, BOS/POR, 837 g, NBA id 77819, data.bin "Jim Paxson" | NOT CHECKED |
-| John Coker | BDL 1003: 1995-96 to 1995-96, PHX, 5 g, NBA id 78655, data.bin "John Coker"; BDL 1183: 1998-99 to 2000-01, GSW/WAS, 20 g, NBA id 715, data.bin "John Coker" | NOT CHECKED |
-| John Lucas | BDL 2369: 1976-77 to 1989-90, GSW/HOU/MIL/OKC/SAS/WAS, 973 g, NBA id 77419, data.bin "John Lucas"; BDL 1656: 2005-06 to 2016-17, CHI/DET/HOU/MIN/TOR/UTA, 244 g, NBA id 101249, data.bin "John Lucas III" | NOT CHECKED |
-| Johnny Davis | BDL 2336: 1976-77 to 1985-86, ATL/CLE/IND/LAL/POR/UTA, 810 g, NBA id 76526, data.bin "Johnny Davis (1955)"; BDL 38017687: 2022-23 to 2024-25, WAS, 112 g, NBA id 1631098, data.bin "Johnny Davis" | NOT CHECKED |
-| Ken Johnson | BDL 2730: 1985-86 to 1985-86, POR, 66 g, NBA id 77154, data.bin "Ken Johnson (1962)"; BDL 1454: 2002-03 to 2002-03, MIA, 16 g, NBA id 2256, data.bin "Ken Johnson (1978)" | NOT CHECKED |
-| Kenyon Martin | BDL 1281: 2000-01 to 2014-15, BKN/DEN/LAC/MIL/NYK, 869 g, NBA id 2030, data.bin "Kenyon Martin"; BDL 3547294: 2020-21 to 2024-25, HOU/LAC/PHI/UTA, 309 g, NBA id 1630231, data.bin "KJ Martin" | NOT CHECKED |
-| Kevin Porter | BDL 2273: 1972-73 to 1982-83, BKN/DET/WAS, 703 g, NBA id 77876, data.bin "Kevin Porter (1950)"; BDL 666849: 2019-20 to 2025-26, CLE/HOU/LAC/MIL, 314 g, NBA id 1629645, data.bin "Kevin Porter" | NOT CHECKED |
-| Kurt Rambis | BDL 631: 1981-82 to 1994-95, CHA/LAL/PHX/SAC, 1018 g, NBA id 77905, data.bin "Kurt Rambis"; BDL 3028: 1990-91 to 1990-91, PHX, 1 g, NBA id 1272, data.bin "-" | NOT CHECKED |
-| Larry Drew | BDL 2993: 1980-81 to 1990-91, DET/LAC/LAL/SAC, 744 g, NBA id 76599, data.bin "Larry Drew"; BDL 2115: 2014-15 to 2017-18, NOP/PHI, 22 g, NBA id 203580, data.bin "Larry Drew II" | NOT CHECKED |
-| Larry Johnson | BDL 46411085: 1977-78 to 1977-78, LAC, 4 g, NBA id 77156, data.bin "Larry Johnson (1954)"; BDL 671: 1991-92 to 2000-01, CHA/NYK, 773 g, NBA id 913, data.bin "Larry Johnson (1969)" | NOT CHECKED |
-| Larry Nance | BDL 510: 1981-82 to 1993-94, CLE/PHX, 988 g, NBA id 77685, data.bin "Larry Nance"; BDL 340: 2015-16 to 2025-26, ATL/CLE/LAL/NOP/POR, 617 g, NBA id 1626204, data.bin "Larry Nance Jr" | NOT CHECKED |
-| Loy Vaught | BDL 2911: 1990-91 to 1995-96, LAC, 474 g, NBA id 78412, data.bin "Loy Vaught"; BDL 1032: 1996-97 to 2000-01, DAL/DET/LAC/WAS, 229 g, NBA id 919, data.bin "Loy Vaught" | NOT CHECKED |
-| Marcus Williams | BDL 1701: 2006-07 to 2009-10, BKN/GSW/MEM, 214 g, NBA id 200766, data.bin "Marcus D. Williams"; BDL 1785: 2007-08 to 2008-09, LAC/SAS, 12 g, NBA id 201173, data.bin "Marcus E. Williams" | NOT CHECKED |
-| Mark Davis | BDL 2807: 1988-89 to 1988-89, MIL/PHX, 33 g, NBA id 76528, data.bin "Mark Davis (1963)"; BDL 972: 1995-96 to 1999-00, GSW/MIA/MIN/PHI, 230 g, NBA id 707, data.bin "Mark Davis (1973)" | NOT CHECKED |
-| Mark Jones | BDL 2676: 1983-84 to 1983-84, BKN, 6 g, NBA id 90000, data.bin "Mark Jones (1961)"; BDL 1591: 2004-05 to 2004-05, ORL, 10 g, NBA id 2891, data.bin "Mark Jones (1975)" | NOT CHECKED |
-| Matt Guokas | BDL 46389608: 1946-47 to 1946-47, GSW, 53 g, NBA id 76909, data.bin "Matt Guokas, Sr."; BDL 46403270: 1966-67 to 1975-76, CHI/HOU/LAC/PHI/SAC, 794 g, NBA id 76908, data.bin "Matt Guokas" | NOT CHECKED |
-| Michael Smith | BDL 494: 1989-90 to 1994-95, BOS/LAC, 147 g, NBA id 78197, data.bin "Michael Smith (1965)"; BDL 894: 1994-95 to 2000-01, MEM/SAC/WAS, 453 g, NBA id 63, data.bin "Michael Smith (1972)" | NOT CHECKED |
-| Mike Dunleavy | BDL 2264: 1976-77 to 1989-90, HOU/MIL/PHI/SAS, 505 g, NBA id 76616, data.bin "Mike Dunleavy Sr"; BDL 1429: 2002-03 to 2016-17, ATL/CHI/CLE/GSW/IND/MIL, 1017 g, NBA id 2399, data.bin "Mike Dunleavy" | NOT CHECKED |
-| Mike James | BDL 1394: 2001-02 to 2013-14, BOS/CHI/DAL/DET/HOU/MIA/MIL/MIN/NOP/TOR/WAS, 626 g, NBA id 2229, data.bin "Mike James (1975)"; BDL 2196: 2017-18 to 2020-21, BKN/NOP/PHX, 58 g, NBA id 1628455, data.bin "Mike James (1990)" | NOT CHECKED |
-| Moses Malone | BDL 593: 1976-77 to 1994-95, ATL/HOU/LAC/MIL/PHI/SAS/WAS, 1423 g, NBA id 77449, data.bin "Moses Malone"; BDL 2655: 1982-83 to 1982-83, SAS, 1 g, NBA id ?, data.bin "-" | NOT CHECKED |
-| Patrick Ewing | BDL 2964: 1985-86 to 2001-02, NYK/OKC/ORL, 1321 g, NBA id 121, data.bin "Patrick Ewing"; BDL 1920: 2010-11 to 2010-11, NOP, 9 g, NBA id 201607, data.bin "Pat Ewing" | NOT CHECKED |
-| Reggie Williams | BDL 2983: 1987-88 to 1996-97, BKN/CLE/DEN/IND/LAC/SAS, 623 g, NBA id 199, data.bin "Reggie Williams (1964)"; BDL 1870: 2009-10 to 2016-17, CHA/GSW/NOP/OKC/SAS, 204 g, NBA id 202130, data.bin "Reggie Williams (1986)" | NOT CHECKED |
-| Robert Werdann | BDL 766: 1992-93 to 1995-96, BKN/DEN, 41 g, NBA id 78493, data.bin "Robert Werdann"; BDL 1068: 1996-97 to 1996-97, BKN, 6 g, NBA id 438, data.bin "Robert Werdann" | NOT CHECKED |
-| Ron Harper | BDL 3070: 1986-87 to 2000-01, CHI/CLE/LAC/LAL, 1121 g, NBA id 166, data.bin "Ron Harper"; BDL 38017717: 2022-23 to 2025-26, BOS/DET/TOR, 46 g, NBA id 1631199, data.bin "Ron Harper Jr" | NOT CHECKED |
-| Steven Smith | BDL 675: 1991-92 to 2004-05, ATL/CHA/MIA/NOP/POR/SAS, 1030 g, NBA id 120, data.bin "Steve Smith"; BDL 1720: 2006-07 to 2006-07, PHI, 8 g, NBA id 200848, data.bin "Steven Smith" | NOT CHECKED |
-| Tim Hardaway | BDL 576: 1989-90 to 2002-03, DAL/DEN/GSW/IND/MIA, 923 g, NBA id 896, data.bin "Tim Hardaway"; BDL 191: 2013-14 to 2025-26, ATL/DAL/DEN/DET/NYK, 947 g, NBA id 203501, data.bin "Tim Hardaway Jr" | NOT CHECKED |
-| Tony Mitchell | BDL 2040: 2013-14 to 2013-14, DET, 19 g, NBA id 203502, data.bin "Tony Mitchell (1992)"; BDL 2068: 2013-14 to 2013-14, MIL, 3 g, NBA id 203183, data.bin "Tony Mitchell (1989)" | NOT CHECKED |
-| Walker Russell | BDL 2638: 1982-83 to 1987-88, ATL/DET/IND, 162 g, NBA id 78048, data.bin "Walker Russell Sr"; BDL 1967: 2011-12 to 2011-12, DET, 28 g, NBA id 201041, data.bin "Walker Russell" | NOT CHECKED |
-| Willie Jones | BDL 46398677: 1960-61 to 1964-65, DET, 288 g, NBA id 77202, data.bin "Willie Jones"; BDL 2647: 1982-83 to 1983-84, LAC, 13 g, NBA id 77203, data.bin "Hutch Jones" | NOT CHECKED |
+| Bill Smith | BDL 46399699: 1961-62 to 1961-62, NYK, 10 g, NBA id 78209, data.bin "Bill Smith"; BDL 46406458: 1971-72 to 1972-73, POR, 31 g, NBA id 78207, data.bin "William Smith" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Bob Duffy | BDL 46389690: 1946-47 to 1946-47, BOS/CHS, 16 g, NBA id 76609, data.bin "Bob Duffy (1922)"; BDL 46400211: 1962-63 to 1964-65, ATL/DET/NYK, 98 g, NBA id 76610, data.bin "Bob Duffy (1940)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Bobby Jones | BDL 2277: 1976-77 to 1985-86, DEN/PHI, 898 g, NBA id 77193, data.bin "Bobby Jones"; BDL 1711: 2006-07 to 2007-08, DEN/HOU/MEM/MIA/PHI/SAS, 88 g, NBA id 200784, data.bin "Bobby Jones (1984)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Brandon Williams | BDL 1145: 1997-98 to 2002-03, ATL/GSW/SAS, 17 g, NBA id 1585, data.bin "Brandon Williams (1975)"; BDL 24489167: 2021-22 to 2025-26, DAL/POR, 142 g, NBA id 1630314, data.bin "Brandon Williams (1975), Brandon Williams" | Two people, kept apart in BDL. data.bin mixes them up |
+| Cedric Henderson | BDL 2761: 1986-87 to 1986-87, ATL/MIL, 10 g, NBA id 76990, data.bin "Cedric Henderson (1965)"; BDL 1110: 1997-98 to 2001-02, CLE/GSW, 264 g, NBA id 1538, data.bin "Cedric Henderson (1975)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Charles Jones | BDL 592: 1983-84 to 1997-98, CHI/DET/HOU/PHI/WAS, 774 g, NBA id 279, data.bin "Charles Jones (1957)"; BDL 2698: 1984-85 to 1988-89, PHX/POR/WAS, 203 g, NBA id 77178, data.bin "Charles Jones (1962)" | Two people active at the same time: different teams or games, kept apart (a third, Charles R. Jones of 1998-2000, has his own id) |
+| Charles Smith | BDL 2906: 1988-89 to 1996-97, LAC/NYK/SAS, 630 g, NBA id 293, data.bin "Charles Smith (1965)"; BDL 3080: 1989-90 to 1995-96, BOS/MIN, 76 g, NBA id 78179, data.bin "Charles Smith (1967)"; BDL 1128: 1997-98 to 2005-06, DEN/LAC/MIA/POR/SAS, 145 g, NBA id 1520, data.bin "Charles Smith (1975)" | Three people, kept apart |
+| Charlie Davis | BDL 46405956: 1971-72 to 1973-74, CLE/POR, 144 g, NBA id 76519, data.bin "Charlie Davis"; BDL 2576: 1981-82 to 1989-90, CHI/MIL/SAS/WAS, 463 g, NBA id 76518, data.bin "Charles Davis" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Chris Johnson | BDL 1916: 2010-11 to 2012-13, BOS/MIN/NOP/POR, 74 g, NBA id 202419, data.bin "Chris Johnson"; BDL 2024: 2012-13 to 2015-16, BOS/MEM/MIL/PHI/UTA, 147 g, NBA id 203187, data.bin "Christapher Johnson" | Two people active at the same time: different teams or games, kept apart |
+| Chris Smith | BDL 739: 1992-93 to 1994-95, MIN, 224 g, NBA id 1814, data.bin "Chris Smith (1970)"; BDL 2063: 2013-14 to 2013-14, NYK, 2 g, NBA id 203147, data.bin "Chris Smith (1987)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Chris Wright | BDL 1950: 2011-12 to 2013-14, GSW/MIL, 32 g, NBA id 202874, data.bin "Chris Wright (1988)"; BDL 2028: 2012-13 to 2012-13, DAL, 3 g, NBA id 203203, data.bin "Chris Wright (1989)" | Two people active at the same time: different teams or games, kept apart |
+| David Johnson | BDL 46391350: 1949-50 to 1952-53, AND/DET, 214 g, NBA id 77139, data.bin "Ralph Johnson"; BDL 17896020: 2021-22 to 2021-22, TOR, 1 g, NBA id 1630525, data.bin "David Johnson" | Two people: the older one is Ralph Johnson, whom BDL calls David Johnson |
+| Dee Brown | BDL 2850: 1990-91 to 2001-02, BOS/ORL/TOR, 639 g, NBA id 244, data.bin "Dee Brown (1968)"; BDL 1709: 2006-07 to 2008-09, PHX/UTA/WAS, 74 g, NBA id 200793, data.bin "Dee Brown (1984)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Duane Washington | BDL 790: 1987-88 to 1992-93, BKN/LAC, 19 g, NBA id 78464, data.bin "Duane Washington"; BDL 17896089: 2021-22 to 2022-23, IND/PHX, 79 g, NBA id 1630613, data.bin "Duane Washington Jr" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Ed Obannon | BDL 962: 1995-96 to 1995-96, BKN, 64 g, NBA id 77741, data.bin "Ed O'Bannon"; BDL 1023: 1996-97 to 1996-97, BKN/DAL, 64 g, NBA id 709, data.bin "Ed O'Bannon" | ONE person with two ids at NBA.com and BDL: join them when counting careers |
+| Eddie Johnson | BDL 2288: 1977-78 to 1986-87, ATL/CLE/OKC, 711 g, NBA id 77144, data.bin "Fast Eddie Johnson"; BDL 2872: 1981-82 to 1998-99, CHA/HOU/IND/OKC/PHX/SAC, 1286 g, NBA id 698, data.bin "Eddie Johnson" | Two people active at the same time: different teams or games, kept apart |
+| Gary Payton | BDL 2968: 1990-91 to 2006-07, BOS/LAL/MIA/MIL/OKC, 1489 g, NBA id 56, data.bin "Gary Payton"; BDL 2189: 2016-17 to 2025-26, GSW/LAL/MIL/POR/WAS, 377 g, NBA id 1627780, data.bin "Gary Payton II" | Father and son: two people, kept apart |
+| Gary Trent | BDL 950: 1995-96 to 2003-04, DAL/MIN/POR/TOR, 533 g, NBA id 718, data.bin "Gary Trent"; BDL 3089: 2018-19 to 2025-26, MIL/POR/TOR, 498 g, NBA id 1629018, data.bin "Gary Trent Jr" | Father and son: two people, kept apart |
+| George Johnson | BDL 46405399: 1970-71 to 1973-74, HOU/WAS, 80 g, NBA id 77147, data.bin "George E. Johnson"; BDL 2342: 1972-73 to 1985-86, ATL/BKN/GSW/LAC/OKC/SAS, 946 g, NBA id 77149, data.bin "George Johnson (1948)"; BDL 2455: 1978-79 to 1985-86, DEN/IND/MIL/PHI/WAS, 472 g, NBA id 77148, data.bin "George Johnson (1956)" | Three people, kept apart |
+| George King | BDL 46393473: 1951-52 to 1957-58, PHI/SAC, 451 g, NBA id 77268, data.bin "George King (1928)"; BDL 256: 2018-19 to 2021-22, DAL/PHX, 5 g, NBA id 1628994, data.bin "George King" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Gerald Henderson | BDL 3078: 1979-80 to 1991-92, BOS/DET/HOU/MIL/NYK/OKC/PHI, 959 g, NBA id 76993, data.bin "Gerald Henderson Sr"; BDL 1845: 2009-10 to 2016-17, CHA/PHI/POR, 550 g, NBA id 201945, data.bin "Gerald Henderson" | Father and son: two people, kept apart |
+| Glen Rice | BDL 508: 1989-90 to 2003-04, CHA/HOU/LAC/LAL/MIA/NYK, 1055 g, NBA id 779, data.bin "Glen Rice"; BDL 2038: 2013-14 to 2014-15, WAS, 15 g, NBA id 203318, data.bin "Glen Rice Jr" | Father and son: two people, kept apart |
+| Glenn Robinson | BDL 907: 1994-95 to 2004-05, ATL/MIL/PHI/SAS, 727 g, NBA id 299, data.bin "Glenn Robinson"; BDL 395: 2014-15 to 2020-21, DET/GSW/IND/MIN/PHI/SAC, 316 g, NBA id 203922, data.bin "Glenn Robinson III" | Father and son: two people, kept apart |
+| Greg Smith | BDL 46404355: 1968-69 to 1975-76, HOU/MIL/POR, 621 g, NBA id 78190, data.bin "Greg Smith (1947)"; BDL 1964: 2011-12 to 2015-16, DAL/HOU/MIN, 155 g, NBA id 202962, data.bin "Greg Smith (1991)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Jabari Smith | BDL 1329: 2000-01 to 2004-05, BKN/PHI/SAC, 114 g, NBA id 2074, data.bin "Jabari Smith Sr"; BDL 38017684: 2022-23 to 2025-26, HOU, 302 g, NBA id 1631095, data.bin "Jabari Smith" | Father and son: two people, kept apart |
+| Jack Turner | BDL 46395062: 1954-55 to 1954-55, NYK, 67 g, NBA id 78380, data.bin "Jack Turner (1930)"; BDL 46399203: 1961-62 to 1961-62, WAS, 40 g, NBA id 78382, data.bin "Jack Turner (1939)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Jaren Jackson | BDL 716: 1989-90 to 2001-02, BKN/GSW/HOU/LAC/ORL/PHI/POR/SAS/WAS, 469 g, NBA id 1114, data.bin "Jaren Jackson"; BDL 231: 2018-19 to 2025-26, MEM/UTA, 486 g, NBA id 1628991, data.bin "Jaren Jackson Jr" | Father and son: two people, kept apart |
+| Jim Paxson | BDL 46396102: 1956-57 to 1957-58, LAL/SAC, 146 g, NBA id 77818, data.bin "Jim Paxson Sr"; BDL 2307: 1979-80 to 1989-90, BOS/POR, 837 g, NBA id 77819, data.bin "Jim Paxson" | Father and son: two people, kept apart |
+| John Coker | BDL 1003: 1995-96 to 1995-96, PHX, 5 g, NBA id 78655, data.bin "John Coker"; BDL 1183: 1998-99 to 2000-01, GSW/WAS, 20 g, NBA id 715, data.bin "John Coker" | ONE person with two ids at NBA.com and BDL: join them when counting careers |
+| John Lucas | BDL 2369: 1976-77 to 1989-90, GSW/HOU/MIL/OKC/SAS/WAS, 973 g, NBA id 77419, data.bin "John Lucas"; BDL 1656: 2005-06 to 2016-17, CHI/DET/HOU/MIN/TOR/UTA, 244 g, NBA id 101249, data.bin "John Lucas III" | Father and son: two people, kept apart |
+| Johnny Davis | BDL 2336: 1976-77 to 1985-86, ATL/CLE/IND/LAL/POR/UTA, 810 g, NBA id 76526, data.bin "Johnny Davis (1955)"; BDL 38017687: 2022-23 to 2024-25, WAS, 112 g, NBA id 1631098, data.bin "Johnny Davis" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Ken Johnson | BDL 2730: 1985-86 to 1985-86, POR, 66 g, NBA id 77154, data.bin "Ken Johnson (1962)"; BDL 1454: 2002-03 to 2002-03, MIA, 16 g, NBA id 2256, data.bin "Ken Johnson (1978)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Kenyon Martin | BDL 1281: 2000-01 to 2014-15, BKN/DEN/LAC/MIL/NYK, 869 g, NBA id 2030, data.bin "Kenyon Martin"; BDL 3547294: 2020-21 to 2024-25, HOU/LAC/PHI/UTA, 309 g, NBA id 1630231, data.bin "KJ Martin" | Father and son: two people, kept apart (the son is KJ Martin) |
+| Kevin Porter | BDL 2273: 1972-73 to 1982-83, BKN/DET/WAS, 703 g, NBA id 77876, data.bin "Kevin Porter (1950)"; BDL 666849: 2019-20 to 2025-26, CLE/HOU/LAC/MIL, 314 g, NBA id 1629645, data.bin "Kevin Porter" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Kurt Rambis | BDL 631: 1981-82 to 1994-95, CHA/LAL/PHX/SAC, 1018 g, NBA id 77905, data.bin "Kurt Rambis"; BDL 3028: 1990-91 to 1990-91, PHX, 1 g, NBA id 1272, data.bin "-" | ONE person with two ids at NBA.com and BDL: join them when counting careers (one Suns game, 13 November 1990, sits under the second id) |
+| Larry Drew | BDL 2993: 1980-81 to 1990-91, DET/LAC/LAL/SAC, 744 g, NBA id 76599, data.bin "Larry Drew"; BDL 2115: 2014-15 to 2017-18, NOP/PHI, 22 g, NBA id 203580, data.bin "Larry Drew II" | Father and son: two people, kept apart |
+| Larry Johnson | BDL 46411085: 1977-78 to 1977-78, LAC, 4 g, NBA id 77156, data.bin "Larry Johnson (1954)"; BDL 671: 1991-92 to 2000-01, CHA/NYK, 773 g, NBA id 913, data.bin "Larry Johnson (1969)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Larry Nance | BDL 510: 1981-82 to 1993-94, CLE/PHX, 988 g, NBA id 77685, data.bin "Larry Nance"; BDL 340: 2015-16 to 2025-26, ATL/CLE/LAL/NOP/POR, 617 g, NBA id 1626204, data.bin "Larry Nance Jr" | Father and son: two people, kept apart |
+| Loy Vaught | BDL 2911: 1990-91 to 1995-96, LAC, 474 g, NBA id 78412, data.bin "Loy Vaught"; BDL 1032: 1996-97 to 2000-01, DAL/DET/LAC/WAS, 229 g, NBA id 919, data.bin "Loy Vaught" | ONE person with two ids at NBA.com and BDL: join them when counting careers |
+| Marcus Williams | BDL 1701: 2006-07 to 2009-10, BKN/GSW/MEM, 214 g, NBA id 200766, data.bin "Marcus D. Williams"; BDL 1785: 2007-08 to 2008-09, LAC/SAS, 12 g, NBA id 201173, data.bin "Marcus E. Williams" | Two people active at the same time: different teams or games, kept apart |
+| Mark Davis | BDL 2807: 1988-89 to 1988-89, MIL/PHX, 33 g, NBA id 76528, data.bin "Mark Davis (1963)"; BDL 972: 1995-96 to 1999-00, GSW/MIA/MIN/PHI, 230 g, NBA id 707, data.bin "Mark Davis (1973)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Mark Jones | BDL 2676: 1983-84 to 1983-84, BKN, 6 g, NBA id 90000, data.bin "Mark Jones (1961)"; BDL 1591: 2004-05 to 2004-05, ORL, 10 g, NBA id 2891, data.bin "Mark Jones (1975)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Matt Guokas | BDL 46389608: 1946-47 to 1946-47, GSW, 53 g, NBA id 76909, data.bin "Matt Guokas, Sr."; BDL 46403270: 1966-67 to 1975-76, CHI/HOU/LAC/PHI/SAC, 794 g, NBA id 76908, data.bin "Matt Guokas" | Father and son: two people, kept apart. data.bin mixes up four games |
+| Michael Smith | BDL 494: 1989-90 to 1994-95, BOS/LAC, 147 g, NBA id 78197, data.bin "Michael Smith (1965)"; BDL 894: 1994-95 to 2000-01, MEM/SAC/WAS, 453 g, NBA id 63, data.bin "Michael Smith (1972)" | Two people active at the same time: different teams or games, kept apart |
+| Mike Dunleavy | BDL 2264: 1976-77 to 1989-90, HOU/MIL/PHI/SAS, 505 g, NBA id 76616, data.bin "Mike Dunleavy Sr"; BDL 1429: 2002-03 to 2016-17, ATL/CHI/CLE/GSW/IND/MIL, 1017 g, NBA id 2399, data.bin "Mike Dunleavy" | Father and son: two people, kept apart |
+| Mike James | BDL 1394: 2001-02 to 2013-14, BOS/CHI/DAL/DET/HOU/MIA/MIL/MIN/NOP/TOR/WAS, 626 g, NBA id 2229, data.bin "Mike James (1975)"; BDL 2196: 2017-18 to 2020-21, BKN/NOP/PHX, 58 g, NBA id 1628455, data.bin "Mike James (1990)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Moses Malone | BDL 593: 1976-77 to 1994-95, ATL/HOU/LAC/MIL/PHI/SAS/WAS, 1423 g, NBA id 77449, data.bin "Moses Malone"; BDL 2655: 1982-83 to 1982-83, SAS, 1 g, NBA id ?, data.bin "-" | BDL error: the second entry is one line in a Spurs box score (15 May 1983) while Malone played for the 76ers that day. Left without an NBA id |
+| Patrick Ewing | BDL 2964: 1985-86 to 2001-02, NYK/OKC/ORL, 1321 g, NBA id 121, data.bin "Patrick Ewing"; BDL 1920: 2010-11 to 2010-11, NOP, 9 g, NBA id 201607, data.bin "Pat Ewing" | Father and son: two people, kept apart |
+| Reggie Williams | BDL 2983: 1987-88 to 1996-97, BKN/CLE/DEN/IND/LAC/SAS, 623 g, NBA id 199, data.bin "Reggie Williams (1964)"; BDL 1870: 2009-10 to 2016-17, CHA/GSW/NOP/OKC/SAS, 204 g, NBA id 202130, data.bin "Reggie Williams (1986)" | Two people, no family link assumed: careers do not overlap, kept apart |
+| Robert Werdann | BDL 766: 1992-93 to 1995-96, BKN/DEN, 41 g, NBA id 78493, data.bin "Robert Werdann"; BDL 1068: 1996-97 to 1996-97, BKN, 6 g, NBA id 438, data.bin "Robert Werdann" | ONE person with two ids at NBA.com and BDL: join them when counting careers |
+| Ron Harper | BDL 3070: 1986-87 to 2000-01, CHI/CLE/LAC/LAL, 1121 g, NBA id 166, data.bin "Ron Harper"; BDL 38017717: 2022-23 to 2025-26, BOS/DET/TOR, 46 g, NBA id 1631199, data.bin "Ron Harper Jr" | Father and son: two people, kept apart |
+| Steven Smith | BDL 675: 1991-92 to 2004-05, ATL/CHA/MIA/NOP/POR/SAS, 1030 g, NBA id 120, data.bin "Steve Smith"; BDL 1720: 2006-07 to 2006-07, PHI, 8 g, NBA id 200848, data.bin "Steven Smith" | Two people: Steve Smith and Steven Smith, kept apart |
+| Tim Hardaway | BDL 576: 1989-90 to 2002-03, DAL/DEN/GSW/IND/MIA, 923 g, NBA id 896, data.bin "Tim Hardaway"; BDL 191: 2013-14 to 2025-26, ATL/DAL/DEN/DET/NYK, 947 g, NBA id 203501, data.bin "Tim Hardaway Jr" | Father and son: two people, kept apart |
+| Tony Mitchell | BDL 2040: 2013-14 to 2013-14, DET, 19 g, NBA id 203502, data.bin "Tony Mitchell (1992)"; BDL 2068: 2013-14 to 2013-14, MIL, 3 g, NBA id 203183, data.bin "Tony Mitchell (1989)" | Two people active at the same time: different teams or games, kept apart |
+| Walker Russell | BDL 2638: 1982-83 to 1987-88, ATL/DET/IND, 162 g, NBA id 78048, data.bin "Walker Russell Sr"; BDL 1967: 2011-12 to 2011-12, DET, 28 g, NBA id 201041, data.bin "Walker Russell" | Father and son: two people, kept apart |
+| Willie Jones | BDL 46398677: 1960-61 to 1964-65, DET, 288 g, NBA id 77202, data.bin "Willie Jones"; BDL 2647: 1982-83 to 1983-84, LAC, 13 g, NBA id 77203, data.bin "Hutch Jones" | Two people: the second is Hutch Jones, kept apart |
 
 <details><summary>Spelled differently in BDL and data.bin (273)</summary>
 
@@ -1053,7 +1056,7 @@ BDL regular-season box scores added up, against the lines in `nba-player-data/da
 | 1953-54 | 123 | 100.0% | 72.3% | 48.7% | 6.5% | 7.3% | - | - | - | 85.3% |
 | 1954-55 | 108 | 88.8% | 88.5% | 45.8% | 4.1% | 6.2% | - | - | - | 85.7% |
 | 1955-56 | 99 | 98.9% | 54.0% | 25.5% | 0.0% | 2.0% | - | - | - | 63.5% |
-| 1956-57 | 103 | 100.0% | 56.3% | 39.8% | 2.9% | 10.6% | - | - | - | 70.1% |
+| 1956-57 | 103 | 100.0% | 56.3% | 41.7% | 2.9% | 10.6% | - | - | - | 71.2% |
 | 1957-58 | 105 | 100.0% | 89.5% | 78.0% | 4.7% | 6.6% | - | - | - | 97.6% |
 | 1958-59 | 101 | 100.0% | 85.1% | 63.3% | 5.9% | 7.9% | - | - | - | 88.7% |
 | 1959-60 | 111 | 100.0% | 85.5% | 63.0% | 5.4% | 7.2% | - | - | - | 88.8% |
@@ -1093,7 +1096,7 @@ BDL regular-season box scores added up, against the lines in `nba-player-data/da
 | 1993-94 | 444 | 99.7% | 99.3% | 100.0% | 99.7% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | 1994-95 | 430 | 100.0% | 98.8% | 100.0% | 99.3% | 99.5% | 100.0% | 100.0% | 100.0% | 100.0% |
 | 1995-96 | 489 | 100.0% | 99.7% | 100.0% | 99.3% | 99.5% | 100.0% | 99.1% | 100.0% | 100.0% |
-| 1996-97 | 512 | 99.8% | 99.4% | 99.4% | 99.8% | 98.4% | 98.6% | 95.1% | 99.8% | 99.7% |
+| 1996-97 | 512 | 99.8% | 99.6% | 99.6% | 100.0% | 98.6% | 98.6% | 95.1% | 100.0% | 100.0% |
 | 1997-98 | 494 | 100.0% | 99.1% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | 1998-99 | 474 | 99.7% | 99.3% | 99.7% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 | 1999-00 | 468 | 100.0% | 100.0% | 100.0% | 100.0% | 99.3% | 100.0% | 100.0% | 100.0% | 100.0% |
@@ -1115,14 +1118,14 @@ BDL regular-season box scores added up, against the lines in `nba-player-data/da
 | 2015-16 | 528 | 100.0% | 100.0% | 100.0% | 98.6% | 97.1% | 98.8% | 99.8% | 100.0% | 100.0% |
 | 2016-17 | 542 | 100.0% | 99.8% | 100.0% | 99.2% | 99.6% | 99.2% | 99.6% | 100.0% | 100.0% |
 | 2017-18 | 605 | 100.0% | 99.8% | 100.0% | 98.0% | 99.6% | 98.5% | 99.6% | 100.0% | 100.0% |
-| 2018-19 | 622 | 100.0% | 49.0% | 99.8% | 98.0% | 99.0% | 99.0% | 97.7% | 100.0% | 100.0% |
-| 2019-20 | 591 | 100.0% | 21.6% | 100.0% | 98.8% | 100.0% | 99.1% | 99.4% | 100.0% | 100.0% |
-| 2020-21 | 626 | 100.0% | 15.8% | 100.0% | 99.3% | 100.0% | 99.6% | 99.2% | 100.0% | 100.0% |
-| 2021-22 | 715 | 100.0% | 18.1% | 100.0% | 99.7% | 100.0% | 99.4% | 99.5% | 100.0% | 100.0% |
-| 2022-23 | 609 | 100.0% | 4.5% | 100.0% | 99.6% | 99.6% | 100.0% | 100.0% | 100.0% | 100.0% |
-| 2023-24 | 657 | 100.0% | 4.7% | 99.3% | 91.0% | 94.9% | 87.2% | 90.7% | 100.0% | 100.0% |
-| 2024-25 | 654 | 100.0% | 3.8% | 100.0% | 100.0% | 99.6% | 99.8% | 99.6% | 100.0% | 100.0% |
-| 2025-26 | 582 | 99.8% | 5.5% | 87.2% | 86.9% | 87.4% | 87.7% | 88.6% | 88.8% | 86.5% |
+| 2018-19 | 622 | 100.0% | 98.8% | 99.8% | 98.0% | 99.0% | 99.0% | 97.7% | 100.0% | 100.0% |
+| 2019-20 | 591 | 100.0% | 91.5% | 100.0% | 98.8% | 100.0% | 99.1% | 99.4% | 100.0% | 100.0% |
+| 2020-21 | 626 | 100.0% | 92.0% | 100.0% | 99.3% | 100.0% | 99.6% | 99.2% | 100.0% | 100.0% |
+| 2021-22 | 715 | 100.0% | 93.4% | 100.0% | 99.7% | 100.0% | 99.4% | 99.5% | 100.0% | 100.0% |
+| 2022-23 | 609 | 100.0% | 92.1% | 100.0% | 99.6% | 99.6% | 100.0% | 100.0% | 100.0% | 100.0% |
+| 2023-24 | 657 | 100.0% | 92.9% | 99.3% | 91.0% | 94.9% | 87.2% | 90.7% | 100.0% | 100.0% |
+| 2024-25 | 654 | 100.0% | 90.6% | 100.0% | 100.0% | 99.6% | 99.8% | 99.6% | 100.0% | 100.0% |
+| 2025-26 | 582 | 99.3% | 93.7% | 100.0% | 99.8% | 100.0% | 100.0% | 99.8% | 100.0% | 100.0% |
 
 ## 20 mismatches for an outside check
 
@@ -1157,9 +1160,9 @@ A fixed random draw, spread over eras, stats and rulings. A reviewer who had not
 
 Team codes are franchises (SAC in 1955 = Rochester Royals); see `team-map.json`. "no lines" = BDL lists the game but has no player lines for it.
 
-<details><summary>1952-53: 3 games missing from BDL</summary>
+<details><summary>1952-53: 2 games missing from BDL</summary>
 
-date unknown ATL-INO; date unknown BOS-PHI; date unknown ATL-GSW
+date unknown ATL-INO; date unknown BOS-PHI
 
 </details>
 <details><summary>1953-54: 1 games missing from BDL</summary>
