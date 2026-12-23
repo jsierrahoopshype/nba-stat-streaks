@@ -115,4 +115,9 @@ A cheaper idea for the early years: both games only use season averages, never s
 - Who builds the file each season and holds the BDL key. The key must never go into his public repo.
 - Nothing about 2026-27: that is his PR 18 and stays as it is.
 """
-REVIEW = ""
+REVIEW = """**Result of the outside check (two rounds, two reviewers who had not seen this work or these rulings).**
+
+- Round 1, an earlier draw of 20: the seven "BDL wrong" rulings were confirmed. But three of the 20 compared the wrong two games (same opponent, same points), because old seasons were being matched on data.bin's estimated rebounds and minutes. That was fixed: games are now matched in date order on points and free throws. False field-goal differences fell from 8,174 to 846.
+- Round 2, the 20 above: all 20 pairings are correct. All 15 rulings are confirmed (7 BDL wrong, 8 data.bin wrong). The five that could not be settled here (16 to 20) are all data.bin errors according to Basketball-Reference, so the "can't be settled" pile probably leans the same way.
+
+The table picks rare cases on purpose (7 BDL errors out of 20). It does not show how often each source is wrong. Section d) does."""
