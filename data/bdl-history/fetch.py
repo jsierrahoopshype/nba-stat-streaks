@@ -55,6 +55,16 @@ def window_open(now=None):
     return now >= START_AFTER and (8, 0) <= (now.hour, now.minute) < (23, 50)
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: Python would send the key along to the new address."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+OPEN = urllib.request.build_opener(NoRedirect).open
+
+
 class Client:
     def __init__(self, key, gap, check_window):
         self._key, self.gap, self.check_window = key, gap, check_window
@@ -80,11 +90,11 @@ class Client:
                 "Authorization": self._key, "Accept": "application/json",
                 "User-Agent": "stat-history-test/1.0"})
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with OPEN(req, timeout=60) as r:
                     return json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
                 print(f"  /{path}: HTTP {e.code} (attempt {attempt + 1})", flush=True)
-                if e.code in (400, 401, 403, 404):
+                if e.code in (301, 302, 303, 307, 308, 400, 401, 403, 404):
                     raise SystemExit(f"Ball Don't Lie refused /{path} (HTTP {e.code})")
                 if e.code == 429:
                     with self.lock:

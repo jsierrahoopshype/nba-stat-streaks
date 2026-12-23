@@ -91,6 +91,40 @@ def test_window():
     assert 60.0 / F.MAX_PER_MIN >= 0.3                  # never above 200 a minute
 
 
+def test_redirect_is_not_followed():
+    import http.server
+    import threading
+    seen = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append(self.path)
+            ok = self.path.startswith("/ok")
+            self.send_response(200 if ok else 302)
+            if not ok:
+                self.send_header("Location", "/stolen")
+            self.end_headers()
+            if ok:
+                self.wfile.write(b'{"data": []}')
+
+        def log_message(self, *a):
+            pass
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    old, F.API = F.API, f"http://127.0.0.1:{srv.server_port}"
+    try:
+        assert F.Client("k", 0, False).get("ok", {}) == {"data": []}
+        try:
+            F.Client("k", 0, False).get("x", {})
+            raise AssertionError("should have stopped")
+        except SystemExit:
+            pass
+    finally:
+        F.API = old
+        srv.shutdown()
+    assert not any("stolen" in p for p in seen)
+
+
 def test_state_resumes(tmp=None):
     import tempfile
     with tempfile.TemporaryDirectory() as d:
