@@ -1,22 +1,30 @@
 """TEMPORARY: prints small counts to the log. Removed before merging."""
-import pickle, sys, os, glob
+import pickle, sys, os
 import pandas as pd, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 c = pickle.load(open(sys.argv[1], "rb"))
 S, G, D, HP, H, V, rs, M = (c[k] for k in ("S", "G", "D", "HP", "H", "V", "rs", "M"))
 P = lambda *a: print("[diag]", *a)
-P("games without score by season", G[~(G.hs > 0)].groupby("sy").size().to_dict())
-for st in ("min", "pts", "reb", "ast", "stl"):
-    v = V[st]; b = v[v.side == 2]
-    P(st, "BDL wrong by season", b.sy.value_counts().sort_index().to_dict())
-    P(st, "BDL wrong sizes", (b.b - b.a).round().value_counts().head(8).to_dict())
-    g = S.gid.loc[b.ri]; P(st, "most games", [(int(k), S.loc[S.gid == k, "date"].iloc[0], S.loc[S.gid == k, "F"].unique().tolist(), int(n)) for k, n in g.value_counts().head(8).items()])
-q = S[(S.has_line) & ~S.played]
-P("0:00 lines with numbers", q.groupby("sy").size().to_dict())
-inS = HP.index.isin(S.hi.dropna().astype(int)); P("history played rows found in BDL %", (100 * pd.Series(inS, index=HP.sy.values).groupby(level=0).mean()).round(2).to_dict())
-x = S[(S.nn == "moses malone") & (S.pid == 2655)]; P(x[["date", "F", "op", "min", "pts", "reb", "has_line"]].to_string())
-P(S[(S.sy == 1948) & (S.date == "1948-04-10")][["name", "F", "op", "pts", "score", "fgm", "ftm"]].to_string())
-P("bdl kinds", G.groupby(["sy", "kind"]).size().loc[2020:].to_dict())
-o = c["bo"]; P("only in BDL: share with all zeros", ((o.pts.fillna(0) == 0) & (o["min"].fillna(0) == 0)).groupby(o.sy).agg(["sum", "size"]).to_dict("index"))
-do = D[~D.index.isin(M.li)]; P("only in data.bin", do.groupby("sy").pts.agg(["size", "sum"]).to_dict("index"))
-P(do[do.sy.isin([1985, 1986, 1992, 1993])].groupby(["sy", "F", "op"]).agg(n=("pts", "size"), p=("pts", "sum")).sort_values("n").tail(20).to_string())
+o = c["bo"].copy()
+gsec = S.sec.fillna(0).groupby([S.gid, S.F]).sum()
+o["gmin"] = gsec.reindex(pd.MultiIndex.from_arrays([o.gid, o.F])).values
+o["zero"] = o.sec.fillna(0) == 0
+o["nopts"] = o.pts.fillna(0) == 0
+o["junk"] = o.zero & (o.gmin > 0)
+P("only BDL: n / no minutes though the team has minutes / of those with points / team without any minutes")
+P(o.groupby("sy").apply(lambda x: (len(x), int(x.junk.sum()), int((x.junk & ~x.nopts).sum()), int((x.gmin == 0).sum()))).to_dict())
+tg = c["tg"]
+k = pd.MultiIndex.from_arrays([o.gid, o.F])
+o["B"], o["score"] = tg.B.reindex(k).values, tg.score.reindex(k).values
+q = o.groupby(["gid", "F", "sy"]).agg(x=("pts", "sum"), B=("B", "first"), score=("score", "first"), n=("pts", "size")).reset_index()
+q = q[q.score > 0]
+q["with"], q["without"] = q.B == q.score, (q.B - q.x) == q.score
+q["dec"] = (q.sy // 10) * 10
+P("team-games with only-BDL lines: adds up with them / only without them / neither / same", q.groupby("dec").apply(lambda t: (len(t), int((t["with"] & ~t["without"]).sum()), int((~t["with"] & t["without"]).sum()), int((~t["with"] & ~t["without"]).sum()), int((t["with"] & t["without"]).sum()))).to_dict())
+for sy, nm in ((1983, "larry smith"), (1985, "bernard thompson"), (1983, "michael cooper"), (1985, "edgar jones"), (1981, "art collins"), (1983, "clay johnson")):
+    x = o[(o.sy == sy) & (o.nn == nm)]
+    P(nm, sy, "only-BDL lines", x[["date", "F", "op", "min", "pts", "reb", "B", "score"]].head(6).to_string())
+    a = V["pts"]; a = a[(a.sy == sy)]; d = D.loc[a.li.values]; w = (d.nn == nm).values
+    P(nm, "paired", int(w.sum()), "sum data.bin", a.a[w].sum(), "sum BDL", a.b[w].sum())
+P("examples 1976-82", o[(o.sy.between(1976, 1982))].sample(12, random_state=1)[["date", "name", "F", "op", "min", "pts", "gmin", "B", "score"]].to_string())
+P("examples 1950-75", o[(o.sy.between(1950, 1975))].sample(12, random_state=1)[["date", "name", "F", "op", "min", "pts", "gmin", "B", "score"]].to_string())

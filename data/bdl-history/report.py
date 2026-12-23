@@ -5,6 +5,7 @@ import os
 
 import numpy as np
 import pandas as pd
+from hand_checks import HAND_IDS
 
 import teams as T
 from compare import HERE, LABEL, STATS, lab, log, norm, pct
@@ -163,15 +164,15 @@ def games_table(c):
     # Games that only exist in data.bin and where every player has 0 points never happened as shown
     # (the 1950 Finals are in there twice, once with real points and once with zeros).
     left = D[~D.index.isin(M.li)].assign(pair=lambda x: [pair(a, b) for a, b in zip(x.F, x.op)])
-    zero = left.groupby(["sy", "po", "pair"]).pts.agg(["size", "max"])
+    zero = left.groupby(["sy", "po", "pair"]).pts.agg(none=lambda x: (x == 0).sum(), some=lambda x: (x > 0).sum())
     empty, empty_rows = [], []
     for k, n in dc.items():
         have = int(bc.get(k, 0))
         dated = [d for d, m in dates.get(k, {}).items() if m >= 3 and not near(d, k[2])]
         lack = max(0, n - have, len(dated))
-        if lack and not dated and k in zero.index and zero.loc[k, "max"] == 0 and zero.loc[k, "size"] >= 8 * lack:
+        if lack and not dated and k in zero.index and zero.none[k] >= 8 * lack and zero.some[k] < 5:
             empty += [(k[0], k[2])] * lack
-            empty_rows += list(left.index[(left.sy == k[0]) & (left.po == k[1]) & (left.pair == k[2])])
+            empty_rows += list(left.index[(left.sy == k[0]) & (left.po == k[1]) & (left.pair == k[2]) & (left.pts == 0)])
             lack = 0
         total[k[0]] += have + lack
         if not lack:
@@ -229,8 +230,9 @@ def averages(c, use):
 def season_totals(c):
     """BDL regular-season totals against nba-player-data's RS lines, by season."""
     S, rs = c["S"], c["rs"]
-    # GP counts every line that has numbers, 0:00 included: a few seconds on the floor is a game played.
-    X = S[S.has_line & (S.kind == "RS")]
+    # GP counts 0:00 lines too (a few seconds on the floor is a game played), but only up to 2017-18:
+    # from 2018-19 BDL also gives 0:00 lines to players who never got in.
+    X = S[S.has_line & (S.played | (S.sy <= 2018)) & (S.kind == "RS")]
     st = ["pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov", "pf"]
     g = X.groupby(["pid", "sy", "F"])
     t = g[st].sum()
@@ -244,6 +246,16 @@ def season_totals(c):
     r = rs.reset_index()
     r = r[r.sy.isin(c["seasons"])]
     j = r.merge(t, on=["nn", "sy", "TEAM"], how="left", indicator=True)
+    # nba-player-data gives some traded players one line with the whole season under their last team
+    # (all of 2025-26): compare those with the player's season over all his teams.
+    one = ~j.duplicated(["nn", "sy"], keep=False)
+    tot = t.groupby(["nn", "sy"])[st + ["gp"]].sum().add_prefix("w_").reset_index()
+    ids = t.groupby(["nn", "sy"]).pid.nunique()
+    tot = tot[tot.set_index(["nn", "sy"]).index.map(ids) == 1]
+    j = j.merge(tot, on=["nn", "sy"], how="left")
+    use = one & (j._merge == "both") & j.w_gp.notna() & (j.t_pts != j.pts) & (j.t_pts == j.w_pts)
+    for s in st + ["gp"]:
+        j[s] = np.where(use, j["w_" + s], j[s])
     out = {}
     for sy, x in j.groupby("sy"):
         o = {"lines": len(x), "found": int((x._merge == "both").sum())}
@@ -308,6 +320,8 @@ def players_part(c):
             ids = [i for i in ids if i not in hist_span.index]
             if len(ids) == 1 and len(byname.get(norm(nm), [])) == 1:
                 e["nba_id"], e["nba_id_how"] = int(ids[0]), "only NBA id with this name, not seen elsewhere"
+            elif pid in HAND_IDS:
+                e["nba_id"], e["nba_id_how"] = HAND_IDS[pid], "by hand"
             else:
                 e["nba_id_how"] = "not matched"
         if e["databin"]:

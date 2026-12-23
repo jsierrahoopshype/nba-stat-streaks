@@ -9,7 +9,7 @@ import pandas as pd
 
 import teams as T
 from compare import HERE, LABEL, STATS, lab, log, norm, pct
-from hand_checks import REVIEW, SAME_NAME, SUMMARY
+from hand_checks import MIXED, REVIEW, SAME_NAME, SUMMARY
 from report import CORE, FOLDED, KEY3, game_score, same, table
 
 VERDICT = {"main": "BDL can be the main source", "gaps": "BDL with gaps filled from data.bin",
@@ -284,17 +284,20 @@ def write(c):
     # one data.bin name = two people
     dd = D[D.bpid.notna()].groupby(["name", "bpid"]).sy.agg(["min", "max", "size"]).reset_index()
     two = dd[dd.duplicated("name", keep=False)]
-    w("### One data.bin name that is really two or more people")
+    w("### One data.bin name, more than one BDL player")
     w("")
     rows = []
     for nm, x in two.groupby("name"):
         rows.append([nm, "; ".join(f"BDL {int(b)}, NBA id {pmap.get(int(b), {}).get('nba_id') or '?'}: {lab(a)}" + (f" to {lab(z)}" if a != z else "") + f" ({n_} games)"
-                                   for b, a, z, n_ in x[["bpid", "min", "max", "size"]].itertuples(index=False))])
-    ext(table(["data.bin name", "Who is in it"], rows) if rows else ["None.", ""])
+                                   for b, a, z, n_ in x[["bpid", "min", "max", "size"]].itertuples(index=False)),
+                     MIXED.get(norm(nm), "NOT CHECKED")])
+    ext(table(["data.bin name", "Who is in it", "Checked by hand"], rows) if rows else ["None.", ""])
     rev = [(k, e) for k, e in pmap.items() if len(e["databin"]) > 1]
     w("### One player split over two data.bin names")
     w("")
     ext(table(["BDL player", "data.bin names"], [[e["bdl_name"], ", ".join(e["databin"])] for k, e in rev]) if rev else ["None.", ""])
+    w(MIXED[""])
+    w("")
     # same names
     grp = collections.defaultdict(list)
     for k, e in pmap.items():
