@@ -71,12 +71,13 @@ SUMMARY = """## The short version
 - **2023-24.** A few dozen rebounds, assists, steals and blocks are off by one, probably because BDL missed later NBA corrections.
 - **Zeros instead of blanks.** Minutes show 0, not blank, whenever they are missing. Other stats do this now and then. Treat a whole team on 0 as "not recorded".
 - **A few seconds on the floor.** From 2018-19 BDL shows the same 0:00 line for someone who played two seconds and someone who never got in.
-- One missing playoff box score (Milwaukee against Philadelphia, 3 May 1986) and three regular-season games from the early 1950s.
+- One missing playoff box score (Milwaukee against Philadelphia, 3 May 1986) and one regular-season game (Milwaukee Hawks against Baltimore, 1953-54).
 
 ### Other data.bin mistakes found
 
 - Two Brandon Williamses in one, as you knew. Also four Matt Guokas Sr. games filed under his son.
 - The 1950 Finals are in there twice, the second time with every player on 0 points. The 1948 and 1949 Finals have the games but show 0 points for everyone. George Mikan and Joe Fulks lose points per game because of it.
+- Eight division tie-break games from 1948 to 1957 are missing.
 - In 2024-25 and 2025-26, playoff and play-in games are not marked as such, and the 2025-26 Cup final is counted as a normal game.
 
 ## If the games switched

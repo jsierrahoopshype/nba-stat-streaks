@@ -369,7 +369,15 @@ def main():
     # played lines first; 0:00 lines only for what is left
     m1 = pair_rows(L, R[R.played], base)
     m2 = pair_rows(L.drop(m1.li), R[~R.played], base)
-    M = pd.concat([m1, m2], ignore_index=True)
+    # tie-break games: one source calls them playoffs, the other regular season
+    l, r = L.drop(m1.li).drop(m2.li, errors="ignore"), R[R.played].drop(m1.ri)
+    key = ["sy", "F", "op"]
+    nl, nr = l[l.pts > 0].groupby(key).size().rename("nl"), r[r.pts > 0].groupby(key).size().rename("nr")
+    both = pd.concat([nl, nr], axis=1)
+    both = both[(both.nl >= 5) & (both.nr >= 5)].index
+    l, r = (x[pd.MultiIndex.from_frame(x[key]).isin(both)] for x in (l, r))
+    m3 = pair_rows(l, r, [k for k in base if k != "po"])
+    M = pd.concat([m1, m2, m3], ignore_index=True)
     # BDL row -> history row (same date, team, player)
     hk = HP.dropna(subset=["pid"]).drop_duplicates(["date", "F", "pid"])
     hk = pd.Series(hk.index, index=pd.MultiIndex.from_arrays([hk.date, hk.F, hk.pid.astype(int)]))
@@ -382,7 +390,7 @@ def main():
     used = set(S.loc[M.ri, "hi"].dropna().astype(int))
     HR = HP[~HP.index.isin(used) & HP.pid.notna()].assign(who=lambda x: x.pid)
     ML = pair_rows(left, HR, base)
-    log(f"rows: data.bin {len(D)}, BDL played {len(P)}, paired {len(M)}; "
+    log(f"rows: data.bin {len(D)}, BDL played {len(P)}, paired {len(M)} ({len(m3)} in games one side calls playoffs); "
         f"data.bin-only rows dated through history {len(ML)}")
 
     ctx = dict(G=G, S=S, D=D, H=H, HP=HP, P=P, M=M, ML=ML, players=players, pn=pn, tmap=tmap, state=state,

@@ -142,6 +142,9 @@ def games_table(c):
     seen = set(n_in.index[n_in >= 5])                    # one stray pairing is not a game
     G["in_d"] = G.gid.isin(seen)
     G["po"] = np.where(G.sy <= 2024, np.where(G.kind == "PO", "PO", "RS"), "all")
+    # a game counts under data.bin's label when the two disagree (tie-break games)
+    lab_d = pd.Series(D.po.loc[M.li].values, index=S.gid.loc[M.ri].values).groupby(level=0).agg(lambda x: x.value_counts().index[0])
+    G["po"] = np.where(G.in_d, G.gid.map(lab_d).fillna(G.po), G.po)
     pair = lambda x, y: x + "-" + y if x < y else y + "-" + x
     dp = [pair(x, y) for x, y in zip(D.F, D.op)]
     dc = D.assign(pair=dp).groupby(["sy", "po", "pair", "name", "F"]).size().groupby(["sy", "po", "pair"]).max()
@@ -323,7 +326,7 @@ def databin_totals(c):
     D, rs = c["D"], c["rs"]
     st = ["pts", "reb", "ast", "stl", "blk"]
     g = D[(D.po == "RS") & ~D.index.isin(c["empty_rows"])].groupby(["nn", "sy", "F"])[st].sum()
-    j = rs.join(g, how="inner").reset_index()
+    j = rs.join(g.rename_axis(rs.index.names), how="inner").reset_index()
     j["era"] = pd.cut(j.sy, [1946, 1960, 1973, 1985, 1995, 2005, 2015, 2024])
     rows = []
     for e, x in j.groupby("era", observed=True):
