@@ -1,6 +1,6 @@
 # Ball Don't Lie history vs data.bin
 
-Generated 2026-12-23 20:00 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
+Generated 2026-12-23 20:07 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
 
 BDL = Ball Don't Lie. data.bin = the file 73-9 and the Dream Team read (BoxScoreLab commit `3786da4`). History = this repo's `history/` files.
 
@@ -1274,7 +1274,12 @@ A fixed random draw, spread over eras, stats and rulings. A reviewer who had not
 | 19 | 1995-05-08 | LAL@SAS | Tony Smith | LAL | TOV | 1 | 0 | - | can't be settled | nothing to check with |
 | 20 | 1981-02-25 | CLE@BOS | Roger Phegley | CLE | 3PA | 0 | 1 | - | can't be settled | nothing to check with |
 
+**Result of the outside check (two rounds, two reviewers who had not seen this work or these rulings).**
 
+- Round 1, an earlier draw of 20: the seven "BDL wrong" rulings were confirmed. But three of the 20 compared the wrong two games (same opponent, same points), because old seasons were being matched on data.bin's estimated rebounds and minutes. That was fixed: games are now matched in date order on points and free throws. False field-goal differences fell from 8,174 to 846.
+- Round 2, the 20 above: all 20 pairings are correct. All 15 rulings are confirmed (7 BDL wrong, 8 data.bin wrong). The five that could not be settled here (16 to 20) are all data.bin errors according to Basketball-Reference, so the "can't be settled" pile probably leans the same way.
+
+The table picks rare cases on purpose (7 BDL errors out of 20). It does not show how often each source is wrong. Section d) does.
 
 ## Full lists
 
