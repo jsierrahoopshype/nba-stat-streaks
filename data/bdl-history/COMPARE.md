@@ -1,6 +1,6 @@
 # Ball Don't Lie history vs data.bin
 
-Generated 2026-12-23 19:53 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
+Generated 2026-12-23 19:57 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
 
 BDL = Ball Don't Lie. data.bin = the file 73-9 and the Dream Team read (BoxScoreLab commit `3786da4`). History = this repo's `history/` files.
 
@@ -28,12 +28,13 @@ BDL = Ball Don't Lie. data.bin = the file 73-9 and the Dream Team read (BoxScore
 - **2023-24.** A few dozen rebounds, assists, steals and blocks are off by one, probably because BDL missed later NBA corrections.
 - **Zeros instead of blanks.** Minutes show 0, not blank, whenever they are missing. Other stats do this now and then. Treat a whole team on 0 as "not recorded".
 - **A few seconds on the floor.** From 2018-19 BDL shows the same 0:00 line for someone who played two seconds and someone who never got in.
-- One missing playoff box score (Milwaukee against Philadelphia, 3 May 1986) and three regular-season games from the early 1950s.
+- One missing playoff box score (Milwaukee against Philadelphia, 3 May 1986) and one regular-season game (Milwaukee Hawks against Baltimore, 1953-54).
 
 ### Other data.bin mistakes found
 
 - Two Brandon Williamses in one, as you knew. Also four Matt Guokas Sr. games filed under his son.
 - The 1950 Finals are in there twice, the second time with every player on 0 points. The 1948 and 1949 Finals have the games but show 0 points for everyone. George Mikan and Joe Fulks lose points per game because of it.
+- Eight division tie-break games from 1948 to 1957 are missing.
 - In 2024-25 and 2025-26, playoff and play-in games are not marked as such, and the 2025-26 Cup final is counted as a normal game.
 
 ## If the games switched
@@ -86,7 +87,7 @@ Rule used: games, player rows, points, rebounds and assists must each reach 99.5
 | 1949-50 | 592/592 | 100.00 | 100.00 | 99.96 | - | 5.17 | Keep data.bin | AST 5.17% (89% blank) |
 | 1950-51 | 380/380 | 100.00 | 99.97 | 99.95 | 4.69 | 11.71 | Keep data.bin | REB 4.69% (94% blank); AST 11.71% (86% blank) |
 | 1951-52 | 355/355 | 100.00 | 100.00 | 99.98 | 6.34 | 13.61 | Keep data.bin | REB 6.34% (92% blank); AST 13.61% (84% blank) |
-| 1952-53 | 372/374 | 99.46 | 99.46 | 99.98 | 2.40 | 7.84 | Keep data.bin | games 99.46%; player rows 99.46%; REB 2.40% (97% blank); AST 7.84% (91% blank) |
+| 1952-53 | 374/374 | 100.00 | 99.95 | 99.98 | 2.40 | 7.86 | Keep data.bin | REB 2.40% (97% blank); AST 7.86% (91% blank) |
 | 1953-54 | 346/347 | 99.71 | 99.63 | 99.98 | 23.02 | 27.80 | Keep data.bin | REB 23.02% (74% blank); AST 27.80% (69% blank) |
 | 1954-55 | 309/309 | 100.00 | 100.00 | 100.00 | 25.53 | 28.64 | Keep data.bin | REB 25.53% (74% blank); AST 28.64% (71% blank) |
 | 1955-56 | 310/310 | 100.00 | 99.93 | 99.96 | 44.30 | 49.18 | Keep data.bin | REB 44.30% (56% blank); AST 49.18% (51% blank) |
@@ -163,7 +164,7 @@ Rule used: games, player rows, points, rebounds and assists must each reach 99.5
 
 ## a) Games
 
-data.bin holds at least 73,142 games; BDL has a box score for 73,138 of them. 4 are missing (1 of those are listed by BDL with a score but no player lines). BDL has 9 regular-season or playoff games that data.bin lacks.
+data.bin holds at least 73,142 games; BDL has a box score for 73,140 of them. 2 are missing (1 of those are listed by BDL with a score but no player lines). BDL has 7 regular-season or playoff games that data.bin lacks.
 
 Not counted: 8 games (141 rows) that only data.bin has and where every player has 0 points: 1946-47 BAL-GSW; 1949-50 LAL-PHI x6; 1952-53 ATL-GSW. They are empty copies, not games BDL is missing.
 
@@ -171,7 +172,7 @@ data.bin has no dates or game ids, so its games are counted from how often a tea
 
 ## b) Player rows
 
-1,480,077 of data.bin's 1,480,456 rows were found in BDL (99.97%). Only in data.bin: 379, of which 20 are appearances of a minute or less with no shot. Only in BDL: 2,566, of which 129 are in games data.bin does not have.
+1,480,110 of data.bin's 1,480,456 rows were found in BDL (99.97%). Only in data.bin: 346, of which 20 are appearances of a minute or less with no shot. Only in BDL: 2,533, of which 103 are in games data.bin does not have.
 
 | Season | data.bin rows | Found in BDL | On both sides, of all rows | Only in data.bin | ...of a minute or less | Only in BDL | BDL team-games where player points add up to the score | Team-games with no score in BDL |
 |---|---|---|---|---|---|---|---|---|
@@ -181,7 +182,7 @@ data.bin has no dates or game ids, so its games are counted from how often a tea
 | 1949-50 | 11,523 | 11,523 | 99.07% | 0 | 0 | 107 | 87.1% | 1046 |
 | 1950-51 | 7,033 | 7,031 | 98.33% | 2 | 0 | 117 | 93.0% | 56 |
 | 1951-52 | 6,528 | 6,528 | 99.95% | 0 | 0 | 3 | 97.2% | 8 |
-| 1952-53 | 6,780 | 6,744 | 98.53% | 36 | 0 | 64 | 96.9% | 2 |
+| 1952-53 | 6,780 | 6,777 | 99.50% | 3 | 0 | 31 | 96.9% | 2 |
 | 1953-54 | 6,367 | 6,344 | 99.15% | 23 | 0 | 31 | 99.5% | 1 |
 | 1954-55 | 5,644 | 5,644 | 98.48% | 0 | 0 | 87 | 98.5% | 0 |
 | 1955-56 | 5,983 | 5,979 | 99.20% | 4 | 0 | 44 | 97.8% | 10 |
@@ -308,7 +309,7 @@ Blanks in BDL count as not matching. Minutes match within one minute. "-" = not 
 | 1949-50 | - | 99.9% | - | 2.4% | - | - | - | 15.0% | 99.8% | 1.6% | 99.7% | 90.9% | - | - |
 | 1950-51 | - | 99.9% | 0.6% | 2.6% | - | - | - | 11.7% | 99.8% | 2.0% | 99.8% | 90.6% | - | - |
 | 1951-52 | 0.8% | 99.9% | 0.9% | 3.4% | - | - | - | 77.9% | 99.8% | 3.7% | 99.8% | 68.5% | - | - |
-| 1952-53 | 0.8% | 99.9% | 0.3% | 1.8% | - | - | - | 75.4% | 99.0% | 2.8% | 98.9% | 71.1% | - | - |
+| 1952-53 | 0.7% | 99.9% | 0.3% | 1.8% | - | - | - | 75.4% | 99.0% | 2.8% | 98.9% | 71.1% | - | - |
 | 1953-54 | 2.5% | 99.9% | 4.5% | 6.8% | - | - | - | 72.3% | 98.1% | 4.6% | 98.0% | 67.2% | - | - |
 | 1954-55 | 2.3% | 100.0% | 3.9% | 5.4% | - | - | - | 76.3% | 98.6% | 3.9% | 98.6% | 61.2% | - | - |
 | 1955-56 | 3.3% | 99.9% | 7.3% | 10.8% | - | - | - | 77.1% | 97.2% | 7.6% | 97.3% | 80.1% | - | - |
@@ -393,7 +394,7 @@ Blanks in BDL count as not matching. Minutes match within one minute. "-" = not 
 | 1949-50 | - | 0.0% | - | 89.2% | - | - | - | 70.5% | 0.0% | 88.5% | 0.0% | 0.0% | - | - |
 | 1950-51 | - | 0.0% | 94.4% | 86.0% | - | - | - | 60.5% | 0.0% | 83.2% | 0.0% | 0.3% | - | - |
 | 1951-52 | 86.4% | 0.0% | 92.3% | 83.7% | - | - | - | 0.3% | 0.0% | 74.7% | 0.0% | 0.2% | - | - |
-| 1952-53 | 88.5% | 0.0% | 96.6% | 90.9% | - | - | - | 2.6% | 0.0% | 80.5% | 0.0% | 0.2% | - | - |
+| 1952-53 | 88.6% | 0.0% | 96.6% | 90.9% | - | - | - | 2.5% | 0.0% | 80.5% | 0.0% | 0.2% | - | - |
 | 1953-54 | 74.3% | 0.0% | 74.2% | 69.4% | - | - | - | 2.0% | 0.0% | 63.0% | 0.0% | 0.0% | - | - |
 | 1954-55 | 73.1% | 0.0% | 74.4% | 71.3% | - | - | - | 0.0% | 0.0% | 66.0% | 0.0% | 0.3% | - | - |
 | 1955-56 | 66.0% | 0.0% | 55.6% | 50.5% | - | - | - | 0.0% | 0.0% | 42.9% | 0.0% | 0.0% | - | - |
@@ -433,16 +434,16 @@ Blanks in BDL count as not matching. Minutes match within one minute. "-" = not 
 | Stat | Case | Seasons | Zeros | Non-zero numbers | Rows in those seasons |
 |---|---|---|---|---|---|
 | MIN | not recorded by the NBA | 1946-47 to 1950-51 | 37,083 | 1 | 37,084 |
-| MIN | recorded, but missing from that box score | 1951-52 to 1982-83 | 78,904 | 0 | 361,480 |
-| REB | recorded, but missing from that box score | 1950-51 to 1954-55, 1957-58 to 1961-62, 1971-72 to 1973-74 | 247 | 0 | 105,856 |
-| AST | recorded, but missing from that box score | 1946-47 to 1954-55, 1956-57 to 1965-66, 1967-68 to 1974-75, 1979-80, 1981-82 | 615 | 0 | 271,783 |
+| MIN | recorded, but missing from that box score | 1951-52 to 1982-83 | 78,935 | 0 | 361,513 |
+| REB | recorded, but missing from that box score | 1950-51 to 1954-55, 1957-58 to 1961-62, 1971-72 to 1973-74 | 247 | 0 | 105,889 |
+| AST | recorded, but missing from that box score | 1946-47 to 1954-55, 1956-57 to 1965-66, 1967-68 to 1974-75, 1979-80, 1981-82 | 615 | 0 | 271,816 |
 | STL | not recorded by the NBA | 1970-71 | 1 | 0 | 14,090 |
 | STL | recorded, but missing from that box score | 1973-74 to 1982-83, 2003-04 | 694 | 0 | 205,885 |
 | BLK | recorded, but missing from that box score | 1973-74 to 1982-83, 2003-04 | 2,296 | 0 | 205,885 |
 | TOV | not recorded by the NBA | 1963-64, 1970-71, 1973-74 | 3 | 0 | 35,590 |
 | TOV | recorded, but missing from that box score | 1977-78 to 1982-83 | 123 | 0 | 115,886 |
-| PF | recorded, but missing from that box score | 1946-47 to 1950-51, 1952-53, 1960-61 to 1961-62, 1965-66, 1969-70 to 1970-71, 1973-74 to 1975-76 | 336 | 0 | 135,197 |
-| FGA | recorded, but missing from that box score | 1946-47 to 1949-50, 1952-53 to 1954-55, 1971-72 | 79 | 0 | 62,299 |
+| PF | recorded, but missing from that box score | 1946-47 to 1950-51, 1952-53, 1960-61 to 1961-62, 1965-66, 1969-70 to 1970-71, 1973-74 to 1975-76 | 336 | 0 | 135,230 |
+| FGA | recorded, but missing from that box score | 1946-47 to 1949-50, 1952-53 to 1954-55, 1971-72 | 79 | 0 | 62,332 |
 | FTM | recorded, but missing from that box score | 1960-61, 1995-96, 2023-24 | 39 | 0 | 59,822 |
 | FTA | recorded, but missing from that box score | 1946-47 to 1947-48, 1954-55, 1960-61, 2023-24 | 43 | 0 | 50,871 |
 | OREB | not recorded by the NBA | 1962-63 | 1 | 0 | 7,463 |
@@ -456,26 +457,26 @@ Checked in this order: (1) our history file for the same player and date, and fo
 
 | Stat | Rows compared | Different | BDL wrong | data.bin wrong | Can't be settled | Blank in BDL |
 |---|---|---|---|---|---|---|
-| MIN | 1,443,352 | 288,932 | 1,028 | 284,990 | 2,914 | 78,904 |
-| PTS | 1,480,077 | 553 | 16 | 486 | 51 | 0 |
-| REB | 1,450,383 | 276,657 | 86 | 276,006 | 565 | 62,010 |
-| AST | 1,480,077 | 432,442 | 50 | 430,210 | 2,182 | 104,925 |
+| MIN | 1,443,385 | 288,934 | 1,028 | 284,992 | 2,914 | 78,935 |
+| PTS | 1,480,110 | 553 | 16 | 486 | 51 | 0 |
+| REB | 1,450,416 | 276,658 | 86 | 276,007 | 565 | 62,042 |
+| AST | 1,480,110 | 432,443 | 50 | 430,211 | 2,182 | 104,954 |
 | STL | 1,262,213 | 370,451 | 93 | 369,984 | 374 | 65,977 |
 | BLK | 1,262,213 | 320,308 | 73 | 319,923 | 312 | 52,692 |
 | TOV | 1,197,758 | 305,362 | 3 | 227,873 | 77,486 | 40,644 |
-| PF | 1,480,077 | 397,001 | 7 | 225,983 | 171,011 | 38,431 |
-| FGM | 1,480,077 | 8,174 | 12 | 420 | 7,742 | 0 |
-| FGA | 1,480,077 | 248,490 | 39 | 245,498 | 2,953 | 85,830 |
-| FTM | 1,480,077 | 8,045 | 14 | 349 | 7,682 | 39 |
-| FTA | 1,480,077 | 42,391 | 12 | 37,399 | 4,980 | 3,018 |
+| PF | 1,480,110 | 397,008 | 7 | 225,984 | 171,017 | 38,431 |
+| FGM | 1,480,110 | 8,174 | 12 | 420 | 7,742 | 0 |
+| FGA | 1,480,110 | 248,491 | 39 | 245,499 | 2,953 | 85,861 |
+| FTM | 1,480,110 | 8,045 | 14 | 350 | 7,681 | 39 |
+| FTA | 1,480,110 | 42,398 | 12 | 37,409 | 4,977 | 3,018 |
 | 3PM | 1,160,294 | 271 | 0 | 268 | 3 | 0 |
 | 3PA | 1,160,294 | 16,493 | 40 | 5,974 | 10,479 | 9,084 |
 
 | Ruling | Evidence | Cases |
 |---|---|---|
-| data.bin wrong | history | 1,957,233 |
-| data.bin wrong | season total | 467,813 |
-| Can't be settled | nothing to check with | 288,644 |
+| data.bin wrong | history | 1,957,241 |
+| data.bin wrong | season total | 467,822 |
+| Can't be settled | nothing to check with | 288,646 |
 | BDL wrong | history | 1,388 |
 | data.bin wrong | whole team on 0 points in data.bin | 192 |
 | data.bin wrong | score | 96 |
@@ -496,7 +497,7 @@ Checked in this order: (1) our history file for the same player and date, and fo
 | 1949-50 | 0 | 6 | 4 | - | - | - | 0 | 316 | 642 |
 | 1950-51 | 1 | 0 | 2 | 0 | 285 | 58 | 0 | 636 | 156 |
 | 1951-52 | 1 | 0 | 0 | 0 | 350 | 85 | 0 | 662 | 171 |
-| 1952-53 | 0 | 3 | 1 | 0 | 138 | 65 | 0 | 407 | 83 |
+| 1952-53 | 0 | 3 | 1 | 0 | 139 | 65 | 0 | 408 | 83 |
 | 1953-54 | 0 | 2 | 1 | 0 | 1171 | 174 | 0 | 1330 | 175 |
 | 1954-55 | 0 | 0 | 0 | 0 | 1218 | 0 | 0 | 1307 | 0 |
 | 1955-56 | 0 | 2 | 2 | 0 | 2209 | 0 | 5 | 2295 | 10 |
@@ -583,7 +584,7 @@ Checked in this order: (1) our history file for the same player and date, and fo
 | 1949-50 | - | 99.7% | - | 20.3% | - | - | - | 15.1% | 91.4% | 64% | - | - |
 | 1950-51 | - | 99.9% | 21.5% | 18.4% | - | - | - | 14.1% | 89.7% | 42% | - | - |
 | 1951-52 | 6.9% | 100.0% | 15.7% | 20.0% | - | - | - | 16.4% | 69.3% | 40% | - | - |
-| 1952-53 | 7.4% | 99.9% | 13.8% | 17.1% | - | - | - | 15.7% | 72.3% | 21% | - | - |
+| 1952-53 | 7.3% | 99.9% | 14.1% | 17.8% | - | - | - | 15.7% | 72.4% | 20% | - | - |
 | 1953-54 | 10.1% | 99.9% | 16.7% | 21.8% | - | - | - | 13.2% | 69.2% | 56% | - | - |
 | 1954-55 | 8.9% | 100.0% | 14.1% | 17.7% | - | - | - | 12.1% | 61.3% | 39% | - | - |
 | 1955-56 | 9.8% | 99.5% | 14.0% | 21.6% | - | - | - | 13.4% | 79.8% | 59% | - | - |
@@ -1237,13 +1238,13 @@ How often data.bin's box scores add up exactly to a player's official season tot
 
 | Seasons | Lines | PTS exact | PTS sum | REB exact | REB sum | AST exact | AST sum | STL exact | STL sum | BLK exact | BLK sum |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1946-47 to 1959-60 | 2,456 | 38.7% | -0% | 2.2% | +9% | 7.4% | +9% | - | - | - | - |
-| 1960-61 to 1972-73 | 2,457 | 68.7% | +0% | 2.3% | +6% | 6.1% | +6% | - | - | - | - |
-| 1973-74 to 1984-85 | 4,464 | 77.8% | +0% | 2.7% | +8% | 5.1% | +8% | 9.5% | +9% | 12.7% | +19% |
-| 1985-86 to 1994-95 | 4,799 | 84.3% | +0% | 84.3% | +0% | 12.1% | +12% | 7.5% | +41% | 13.3% | +54% |
-| 1995-96 to 2004-05 | 5,938 | 82.6% | +0% | 82.8% | +0% | 11.2% | +14% | 7.6% | +44% | 14.0% | +57% |
-| 2005-06 to 2014-15 | 6,602 | 79.8% | +0% | 79.7% | +0% | 10.5% | +15% | 7.1% | +48% | 12.6% | +61% |
-| 2015-16 to 2023-24 | 6,947 | 79.2% | +0% | 79.5% | +0% | 13.3% | +14% | 8.9% | +48% | 13.4% | +64% |
+| 1946-47 to 1959-60 | 1,919 | 48.5% | -0% | 2.4% | +8% | 8.0% | +9% | - | - | - | - |
+| 1960-61 to 1972-73 | 2,094 | 80.7% | -0% | 2.5% | +5% | 6.6% | +6% | - | - | - | - |
+| 1973-74 to 1984-85 | 3,735 | 92.8% | +0% | 2.9% | +7% | 5.4% | +8% | 9.7% | +9% | 12.4% | +19% |
+| 1985-86 to 1994-95 | 4,041 | 100.0% | +0% | 100.0% | +0% | 13.4% | +12% | 7.7% | +40% | 13.0% | +54% |
+| 1995-96 to 2004-05 | 4,894 | 100.0% | +0% | 100.0% | +0% | 12.6% | +14% | 8.1% | +44% | 13.7% | +56% |
+| 2005-06 to 2014-15 | 5,256 | 100.0% | +0% | 100.0% | +0% | 12.1% | +15% | 7.4% | +47% | 12.5% | +60% |
+| 2015-16 to 2023-24 | 5,495 | 100.0% | +0% | 100.0% | +0% | 16.1% | +13% | 9.7% | +48% | 14.1% | +63% |
 
 ## 20 mismatches for an outside check
 
@@ -1251,26 +1252,26 @@ A fixed random draw, spread over eras, stats and rulings. A reviewer who had not
 
 | # | Date | Game | Player | Team | Stat | data.bin | BDL | History | Ruling | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 2006-02-12 | NYK@HOU | Juwan Howard | HOU | MIN | 30.4 | 18 | 30 | BDL wrong | history |
-| 2 | 2024-02-09 | NOP@LAL | Brandon Ingram | NOP | MIN | 34.9 | 37 | 34 | BDL wrong | history |
-| 3 | 1996-11-16 | SAC@OKC | Billy Owens | SAC | MIN | 33 | 25.7 | 32 | BDL wrong | history |
-| 4 | 2024-03-23 | CHA@ATL | Bruno Fernando | ATL | STL | 1 | 0 | 1 | BDL wrong | history |
-| 5 | 1988-01-06 | DEN@BKN | Fat Lever | DEN | FGM | 6 | 9 | - | BDL wrong | season total |
-| 6 | 2024-02-22 | WAS@DEN | Julian Strawther | DEN | 3PA | 1 | 0 | - | BDL wrong | season total |
-| 7 | 2024-01-22 | MEM@TOR | Thaddeus Young | TOR | REB | 6 | 7 | 6 | BDL wrong | history |
-| 8 | 1979-04-22 | WAS@ATL | Larry Wright | WAS | AST | 6 | 1 | 1 | data.bin wrong | history |
-| 9 | 1984-01-11 | SAS@DEN | Richard Anderson | DEN | MIN | 18 | 11 | 11 | data.bin wrong | history |
-| 10 | 1963-11-08 | GSW@LAL | Jim Krebs | LAL | FTA | 1 | 0 | 0 | data.bin wrong | history |
-| 11 | 2023-04-24 | MIL@MIA | Pat Connaughton | MIL | BLK | 1 | 0 | 0 | data.bin wrong | history |
-| 12 | 1982-02-14 | BOS@LAL | Robert Parish | BOS | FGA | 18 | 17 | 17 | data.bin wrong | history |
-| 13 | 1960-03-27 | ATL@BOS | K.C. Jones | BOS | MIN | 36 | 22 | 22 | data.bin wrong | history |
-| 14 | 2023-02-11 | IND@WAS | Jalen Smith | IND | PF | 4 | 0 | - | data.bin wrong | season total |
-| 15 | 1956-03-25 | ATL@DET | Bob Harrison | ATL | FGA | 3 | 6 | 6 | data.bin wrong | history |
-| 16 | 1971-10-30 | PHI@NYK | Al Henry | PHI | PF | 1 | 2 | - | can't be settled | nothing to check with |
-| 17 | 1969-02-17 | ATL@MIL | Joe Caldwell | ATL | FTM | 1 | 5 | - | can't be settled | nothing to check with |
-| 18 | 1980-02-13 | ATL@OKC | Dan Roundfield | ATL | TOV | 4 | 2 | - | can't be settled | nothing to check with |
-| 19 | 1997-06-04 | UTA@CHI | Chris Morris | UTA | TOV | 1 | 0 | - | can't be settled | nothing to check with |
-| 20 | 1949-04-13 | WSC@LAL | Jim Pollard | LAL | FTA | 11 | 2 | - | can't be settled | nothing to check with |
+| 1 | 2024-04-09 | DAL@CHA | Olivier-Maxence Prosper | DAL | STL | 0 | 1 | 0 | BDL wrong | history |
+| 2 | 2024-01-27 | HOU@BKN | Dillon Brooks | HOU | FGA | 18 | 17 | 18 | BDL wrong | history |
+| 3 | 2006-02-12 | NYK@HOU | Juwan Howard | HOU | MIN | 30.4 | 18 | 30 | BDL wrong | history |
+| 4 | 2024-02-09 | NOP@LAL | Brandon Ingram | NOP | MIN | 34.9 | 37 | 34 | BDL wrong | history |
+| 5 | 1996-11-16 | SAC@OKC | Billy Owens | SAC | MIN | 33 | 25.7 | 32 | BDL wrong | history |
+| 6 | 2024-03-10 | BKN@CLE | Jalen Wilson | BKN | BLK | 0 | 1 | 0 | BDL wrong | history |
+| 7 | 2024-02-05 | TOR@NOP | Chris Boucher | TOR | AST | 1 | 0 | 1 | BDL wrong | history |
+| 8 | 1996-12-30 | IND@CHI | Antonio Davis | IND | STL | 1 | 0 | 0 | data.bin wrong | history |
+| 9 | 2024-02-13 | MIA@MIL | Jaime Jaquez | MIA | STL | 1 | 0 | 0 | data.bin wrong | history |
+| 10 | 1964-03-15 | PHI@LAL | Gene Wiley | LAL | AST | 1 | 0 | 0 | data.bin wrong | history |
+| 11 | 2015-01-05 | WAS@NOP | Austin Rivers | NOP | BLK | 1 | 0 | 0 | data.bin wrong | history |
+| 12 | 1984-01-15 | BKN@IND | Leroy Combs | IND | TOV | 1 | 2 | - | data.bin wrong | season total |
+| 13 | 1981-12-09 | OKC@SAS | George Johnson (1948) | SAS | AST | 0 | 3 | 3 | data.bin wrong | history |
+| 14 | 1989-11-08 | DAL@LAC | Bill Wennington | DAL | TOV | 1 | 0 | - | data.bin wrong | season total |
+| 15 | 2023-02-08 | SAC@HOU | Bruno Fernando | HOU | TOV | 1 | 0 | - | data.bin wrong | season total |
+| 16 | 1977-03-22 | MIL@NYK | Earl Monroe | NYK | PF | 3 | 1 | - | can't be settled | nothing to check with |
+| 17 | 1964-12-28 | LAL@BOS | Dick Barnett | LAL | PF | 5 | 4 | - | can't be settled | nothing to check with |
+| 18 | 2022-05-10 | DAL@PHX | Jae Crowder | PHX | TOV | 1 | 0 | - | can't be settled | nothing to check with |
+| 19 | 1992-05-11 | POR@PHX | Mark West | PHX | TOV | 1 | 0 | - | can't be settled | nothing to check with |
+| 20 | 2021-07-17 | MIL@PHX | Cameron Johnson | PHX | PF | 2 | 0 | - | can't be settled | nothing to check with |
 
 
 
@@ -1278,11 +1279,6 @@ A fixed random draw, spread over eras, stats and rulings. A reviewer who had not
 
 Team codes are franchises (SAC in 1955 = Rochester Royals); see `team-map.json`. "no lines" = BDL lists the game but has no player lines for it.
 
-<details><summary>1952-53: 2 games missing from BDL</summary>
-
-date unknown ATL-INO; date unknown BOS-PHI
-
-</details>
 <details><summary>1953-54: 1 games missing from BDL</summary>
 
 date unknown ATL-BAL
@@ -1294,8 +1290,8 @@ date unknown ATL-BAL
 
 </details>
 
-<details><summary>9 games in BDL that data.bin does not have</summary>
+<details><summary>7 games in BDL that data.bin does not have</summary>
 
-1947-12-03 BAL@GSW; 1948-03-23 WSC@CHS; 1948-03-25 BAL@CHS; 1950-03-21 LAL@SAC; 1953-03-17 BOS@PHI; 1953-03-18 INO@ATL; 1956-03-15 NYK@PHI; 1957-03-14 DET@ATL; 1957-03-16 LAL@ATL
+1947-12-03 BAL@GSW; 1948-03-23 WSC@CHS; 1948-03-25 BAL@CHS; 1950-03-21 LAL@SAC; 1956-03-15 NYK@PHI; 1957-03-14 DET@ATL; 1957-03-16 LAL@ATL
 
 </details>
