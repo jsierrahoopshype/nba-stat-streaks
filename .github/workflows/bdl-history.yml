@@ -105,6 +105,7 @@ jobs:
         if: env.MODE == 'compare'
         run: |
           pip install -q pandas==3.0.5 numpy==2.5.3
+          python data/bdl-history/test_history.py
           ext="$RUNNER_TEMP/ext"; mkdir -p "$ext"
           curl -sSfL -o "$ext/data.bin" "https://raw.githubusercontent.com/aderoa/BoxScoreLab/$BOXSCORELAB_SHA/data.bin"
           curl -sSfL -o "$ext/salaries.json" "https://raw.githubusercontent.com/aderoa/BoxScoreLab/$BOXSCORELAB_SHA/salaries.json"
