@@ -54,8 +54,10 @@ def settle(c):
     tg["D"] = tg.D + np.nan_to_num(ex.astype(float))
     c["tg"] = tg
     look = tg.reindex(pd.MultiIndex.from_tuples(key))
-    b_adds = (look.B == look.score).values
-    d_adds = (look.D == look.score).values
+    # A final score of 0 means BDL has no score for that game: no evidence either way.
+    b_adds = ((look.B == look.score) & (look.score > 0)).values
+    d_adds = ((look.D == look.score) & (look.score > 0)).values
+    d_zero = ((look.D == 0) & (look.B > 0)).values      # data.bin: the whole team on 0 points
     # season totals from nba-player-data (regular season, one line per player and team)
     rs = pd.read_csv(os.path.join(c["ext"], "rs-stats.csv"), low_memory=False)
     rs = rs[rs.YEAR.notna()].copy()
@@ -110,6 +112,9 @@ def settle(c):
             e_t = np.where(reg & full_b & (nb == 0) & (bt == tt) & (dt != tt), 1,
                            np.where(reg & full_b & (nb == 0) & (dt == tt) & (bt != tt) & (nm == 1) & (dall == tgp), 2, 0))
         # history or the score first; season totals only when neither settles it
+        if st == "pts":
+            e_z = d_zero & (e_h == 0) & (e_s == 0)
+            e_s = np.where(e_z, 1, e_s)
         first = np.where((e_h > 0) & (e_s > 0) & (e_h != e_s), 0, np.maximum(e_h, e_s))
         clash = (e_h > 0) & (e_s > 0) & (e_h != e_s)
         third = np.full(n, False) if st not in HSTAT else (~np.isnan(h) & ~hb_ & ~hd_)
@@ -117,6 +122,8 @@ def settle(c):
         how = np.where(first > 0, np.where((e_h > 0) & (e_s > 0), "history + score", np.where(e_h > 0, "history", "score")),
                        np.where(clash, "history and score disagree", np.where(e_t > 0, "season total",
                                 np.where(third, "history has a third number", "nothing to check with"))))
+        if st == "pts":
+            how = np.where(e_z, "whole team on 0 points in data.bin", how)
         out[st] = pd.DataFrame(dict(base, a=a, b=b, h=h, rec=rec, ok=ok & rec, blank=blank & rec, mism=mism,
                                     zero_blank=zero_blank & rec, side=np.where(mism, res, 0), how=how,
                                     h_zero=(h == 0) & ~hb_ * 0 == 0))
@@ -153,10 +160,19 @@ def games_table(c):
     for r in nobox.itertuples():
         nb[(r.sy, r.po, r.p2)].append((r.date, f"{r.vis}@{r.home}"))
     total = collections.Counter()
+    # Games that only exist in data.bin and where every player has 0 points never happened as shown
+    # (the 1950 Finals are in there twice, once with real points and once with zeros).
+    left = D[~D.index.isin(M.li)].assign(pair=lambda x: [pair(a, b) for a, b in zip(x.F, x.op)])
+    zero = left.groupby(["sy", "po", "pair"]).pts.agg(["size", "max"])
+    empty, empty_rows = [], []
     for k, n in dc.items():
         have = int(bc.get(k, 0))
         dated = [d for d, m in dates.get(k, {}).items() if m >= 3 and not near(d, k[2])]
         lack = max(0, n - have, len(dated))
+        if lack and not dated and k in zero.index and zero.loc[k, "max"] == 0 and zero.loc[k, "size"] >= 8 * lack:
+            empty += [(k[0], k[2])] * lack
+            empty_rows += list(left.index[(left.sy == k[0]) & (left.po == k[1]) & (left.pair == k[2])])
+            lack = 0
         total[k[0]] += have + lack
         if not lack:
             continue
@@ -170,7 +186,7 @@ def games_table(c):
         known = known[:lack] + [("date unknown", k[2], "not in BDL")] * max(0, lack - len(known))
         miss += [(k[0], k[1], *x) for x in known]
     only = G[G.box & ~G.in_d & G.kind.isin(["RS", "PO"])]
-    c["G2"] = G
+    c["G2"], c["empty"], c["empty_rows"] = G, empty, empty_rows
     return total, pd.DataFrame(miss, columns=["sy", "po", "date", "game", "why"]), only
 
 
@@ -213,7 +229,8 @@ def averages(c, use):
 def season_totals(c):
     """BDL regular-season totals against nba-player-data's RS lines, by season."""
     S, rs = c["S"], c["rs"]
-    X = S[S.played & (S.kind == "RS")]
+    # GP counts every line that has numbers, 0:00 included: a few seconds on the floor is a game played.
+    X = S[S.has_line & (S.kind == "RS")]
     st = ["pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov", "pf"]
     g = X.groupby(["pid", "sy", "F"])
     t = g[st].sum()
@@ -236,6 +253,8 @@ def season_totals(c):
                 continue
             v = y["t_" + s]
             o[s] = (int((v == y[s]).sum()), int(v.notna().sum()))
+        big = y[y.t_pts >= 100]
+        o["near"] = (int(((big.t_pts - big.pts).abs() <= .01 * big.t_pts).sum()), len(big))
         out[sy] = o
     return out, j
 
@@ -312,12 +331,13 @@ def build(c):
     stot, stj = season_totals(c)
     matched = set(M.li)
     dm = D.index.isin(M.li)
-    dated = set(ML.li)
+    empty_row = D.index.isin(c["empty_rows"])
     bo = P[~P.index.isin(M.ri) & P.kind.isin(["RS", "PO"])]
     R = {}
     for sy in seasons:
         r = R[sy] = {}
-        d = (D.sy == sy).values
+        d = (D.sy == sy).values & ~empty_row
+        r["empty_rows"] = int(((D.sy == sy).values & empty_row).sum())
         r["games"] = total[sy]
         r["miss"] = int((miss.sy == sy).sum())
         r["rows"] = int(d.sum())
@@ -345,7 +365,8 @@ def build(c):
             r[st]["h0"] = int((hz.h == 0).sum())
             r[st]["d_made_up"] = int(((hz.h == 0) & (hz.b == 0) & (hz.a > 0)).sum())
         tg = c["tg"]
-        t = tg[(tg.sy == sy) & tg.B.notna() & tg.score.notna()]
+        t = tg[(tg.sy == sy) & tg.B.notna() & (tg.score > 0)]
+        r["tg_all"] = int(((tg.sy == sy) & tg.B.notna()).sum())
         r["tg"], r["tg_ok"] = len(t), int((t.B == t.score).sum())
         ga = 100 * (r["games"] - r["miss"]) / max(1, r["games"])
         ro = 100 * r["both"] / max(1, r["rows"])

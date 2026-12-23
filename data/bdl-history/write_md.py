@@ -156,6 +156,11 @@ def write(c):
       f"{sum(R[s]['games'] - R[s]['miss'] for s in seasons):,} of them. {len(miss):,} are missing "
       f"({int((miss.why == 'listed by BDL, no player lines').sum()):,} of those are listed by BDL with a score but no player lines). "
       f"BDL has {len(only):,} regular-season or playoff games that data.bin lacks.")
+    if c["empty"]:
+        g = collections.Counter(c["empty"])
+        w("")
+        w(f"Not counted: {len(c['empty'])} games ({len(c['empty_rows'])} rows) that only data.bin has and where every player has 0 points: "
+          + "; ".join(f"{lab(s)} {p}" + (f" x{n}" if n > 1 else "") for (s, p), n in sorted(g.items())) + ". They are empty copies, not games BDL is missing.")
     w("")
     w("data.bin has no dates or game ids, so its games are counted from how often a team's players met each opponent. "
       "Dates come from history or from BDL's own schedule. The full list is at the end.")
@@ -170,9 +175,9 @@ def write(c):
       f"Only in BDL: {tot('bonly'):,}, of which {tot('bonly_in_only'):,} are in games data.bin does not have.")
     w("")
     rows = [[lab(s), f"{R[s]['rows']:,}", f"{R[s]['both']:,}", pct(R[s]["both"], R[s]["rows"] + R[s]["bonly"]), R[s]["donly"],
-             R[s]["donly_garbage"], R[s]["bonly"], pct(R[s]["tg_ok"], R[s]["tg"], 1)] for s in seasons]
+             R[s]["donly_garbage"], R[s]["bonly"], pct(R[s]["tg_ok"], R[s]["tg"], 1) if R[s]["tg"] else "-", R[s]["tg_all"] - R[s]["tg"]] for s in seasons]
     ext(table(["Season", "data.bin rows", "Found in BDL", "On both sides, of all rows", "Only in data.bin", "...of a minute or less", "Only in BDL",
-               "BDL team-games where player points add up to the score"], rows))
+               "BDL team-games where player points add up to the score", "Team-games with no score in BDL"], rows))
 
     # ------------------------------------------------------------------ values
     w("## c) Values: % of paired rows where BDL and data.bin show the same number")
@@ -355,8 +360,8 @@ def write(c):
         if s not in st:
             continue
         o = st[s]
-        rows.append([lab(s), o["lines"], pct(o["found"], o["lines"], 1)] + [pct(*o[k], 1) if k in o else "-" for k in cols])
-    ext(table(["Season", "Lines", "Found in BDL", "GP", "PTS", "REB", "AST", "STL", "BLK", "3PM"], rows))
+        rows.append([lab(s), o["lines"], pct(o["found"], o["lines"], 1)] + [pct(*o[k], 1) if k in o else "-" for k in cols] + [pct(*o["near"], 1)])
+    ext(table(["Season", "Lines", "Found in BDL", "GP", "PTS", "REB", "AST", "STL", "BLK", "3PM", "PTS within 1% (100+ points)"], rows))
 
     # ------------------------------------------------------------------ sample
     w("## 20 mismatches for an outside check")

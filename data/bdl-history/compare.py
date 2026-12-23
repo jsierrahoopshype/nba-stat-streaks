@@ -389,12 +389,12 @@ def main():
     ctx = dict(G=G, S=S, D=D, H=H, HP=HP, P=P, M=M, ML=ML, players=players, pn=pn, tmap=tmap, state=state,
                d2b=d2b, b2h=b2h, d2h=d2h, seasons=seasons, eras=eras, eras_all=eras_all, ext=a.ext,
                bdl_teams=read_jsonl("teams"))
+    import report
+    report.build(ctx)
     if a.dump:
         import pickle
         with open(os.path.join(a.dump, "ctx.pkl"), "wb") as f:
             pickle.dump(ctx, f)
-    import report
-    report.build(ctx)
     return 0
 
 
