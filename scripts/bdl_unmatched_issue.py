@@ -33,7 +33,8 @@ def gh(*args, payload=None):
 
 
 def body_for(rows):
-    L = [f"The nightly Stat Streaks build could not match these Ball Don't Lie players to an "
+    # the mention is what makes GitHub email him: nobody watches this repo
+    L = [f"@{REPO.split('/')[0]} The nightly Stat Streaks build could not match these Ball Don't Lie players to an "
          f"NBA.com player id, so their games are **left out** of the pages until they are matched. "
          f"The build itself carries on.", "",
          "| BDL player | BDL id | Team | Games | First game | Last game | Why |", "|---|---|---|---|---|---|---|"]
