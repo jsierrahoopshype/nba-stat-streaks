@@ -1,0 +1,162 @@
+name: BDL history test
+
+# TEST ONLY, by hand only. Checks whether Ball Don't Lie could supply the box-score
+# history (1946-47 to 2025-26) behind 73-9 and Beat the 1992 Dream Team. It changes no
+# game, page or nightly job. It commits only data/bdl-history/COMPARE.md, player-map.json
+# and team-map.json, after the key guard. Raw BDL data stays in the Actions cache.
+#
+#   fetch       pull from Ball Don't Lie (continues where the last run stopped)
+#   compare     compare the pulled data with data.bin and write the report (no BDL calls)
+#   guard_test  plant a fake key and check the guard blocks the commit (no BDL calls)
+#   probe       9 slow calls that show what the answers look like
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run"
+        type: choice
+        options: [compare, fetch, guard_test, probe]
+        default: compare
+  push:                                     # DEV-ONLY: removed before merging
+    branches: [claude/charming-babbage-21jif4]
+    paths: [data/bdl-history/RUN]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bdl-history
+  cancel-in-progress: false
+
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      MODE: ${{ inputs.mode }}
+      # Fixed versions of the two public inputs, so the report can be repeated.
+      BOXSCORELAB_SHA: 3786da4
+      PLAYER_DATA_SHA: 0d3d7d7
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Mode from the RUN file        # DEV-ONLY: removed before merging
+        if: github.event_name == 'push'
+        run: |
+          m="$(tr -d '[:space:]' < data/bdl-history/RUN)"
+          case "$m" in compare|fetch|guard_test|probe) echo "MODE=$m" >> "$GITHUB_ENV";; *) exit 1;; esac
+
+      # ---- Self-test: a random fake key, masked, planted in a file that would be
+      # committed and in a raw file. The commit step must refuse.
+      - name: "Guard self-test: plant a fake key"
+        if: env.MODE == 'guard_test'
+        run: |
+          fake="bdltest_$(openssl rand -hex 20)"
+          echo "::add-mask::$fake"
+          printf '%s' "$fake" > "$RUNNER_TEMP/fake_key"
+          mkdir -p data/bdl-history/raw
+          printf 'planted for the key-guard self-test: %s\n' "$fake" > data/bdl-history/COMPARE.md
+          printf '{"planted":"%s"}\n' "$fake" > data/bdl-history/raw/planted.json
+
+      - name: Restore the raw data (never committed)
+        if: env.MODE == 'fetch' || env.MODE == 'compare'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/bdl-history/raw
+          key: bdl-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bdl-history-v1-
+
+      - name: Probe
+        if: env.MODE == 'probe'
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python data/bdl-history/fetch.py --probe
+
+      # Exit 3 = paused with progress saved: not a failure.
+      - name: Pull from Ball Don't Lie
+        id: fetch
+        if: env.MODE == 'fetch'
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          rc=0; python data/bdl-history/fetch.py || rc=$?
+          if [ "$rc" = 3 ]; then echo "::warning::Paused before the end; run fetch again to continue."; exit 0; fi
+          exit "$rc"
+
+      - name: Key guard on the pulled data
+        id: rawguard
+        if: always() && env.MODE == 'fetch' && steps.fetch.outcome != 'skipped'
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+
+      - name: Save the raw data (never committed)
+        if: always() && env.MODE == 'fetch' && steps.rawguard.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: data/bdl-history/raw
+          key: bdl-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Compare
+        if: env.MODE == 'compare'
+        run: |
+          pip install -q pandas==3.0.5 numpy==2.5.3
+          ext="$RUNNER_TEMP/ext"; mkdir -p "$ext"
+          curl -sSfL -o "$ext/data.bin" "https://raw.githubusercontent.com/aderoa/BoxScoreLab/$BOXSCORELAB_SHA/data.bin"
+          curl -sSfL -o "$ext/salaries.json" "https://raw.githubusercontent.com/aderoa/BoxScoreLab/$BOXSCORELAB_SHA/salaries.json"
+          curl -sSfL -o "$ext/rs-stats.csv" "https://raw.githubusercontent.com/jsierrahoopshype/nba-player-data/$PLAYER_DATA_SHA/data/stats/rs-stats.csv"
+          python data/bdl-history/compare.py --ext "$ext"
+
+      - name: Commit ONLY the report and the maps (key-guarded)
+        id: commit
+        if: env.MODE == 'compare' || env.MODE == 'guard_test'
+        continue-on-error: ${{ env.MODE == 'guard_test' }}
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: |
+          if [ "$MODE" = "guard_test" ]; then export BALLDONTLIE_API_KEY="$(cat "$RUNNER_TEMP/fake_key")"; fi
+          git config user.name  "nba-streaks-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in COMPARE.md player-map.json team-map.json; do
+            if [ -f "data/bdl-history/$f" ]; then git add -f -- "data/bdl-history/$f"; fi   # data/* is gitignored
+          done
+          staged="$(git diff --cached --name-only)"
+          if echo "$staged" | grep -v '^$' | grep -qvE '^data/bdl-history/(COMPARE\.md|(player|team)-map\.json)$'; then
+            echo "::error::Out-of-scope file staged; refusing to commit."
+            git reset -q; exit 1
+          fi
+          # Key guard: every staged file and everything under data/ (prints paths only).
+          if ! python scripts/bdl_shadow_keyguard.py; then
+            echo "::error::Key guard failed; nothing committed."
+            git reset -q; exit 1
+          fi
+          if [ "$MODE" = "guard_test" ]; then
+            echo "::error::Self-test: the guard did NOT catch the planted key."
+            git reset -q; exit 1
+          fi
+          if [ -z "$staged" ]; then echo "No changes."; exit 0; fi
+          git commit -q -m "BDL history test: report and maps ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3 4; do
+            if git push; then exit 0; fi
+            sleep $((i * 10))
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          done
+          echo "::error::Push failed 4 times."; exit 1
+
+      - name: "Guard self-test: check the guard blocked the commit"
+        if: env.MODE == 'guard_test'
+        env:
+          OUTCOME: ${{ steps.commit.outcome }}
+          STAGED_HITS: ${{ steps.commit.outputs.staged_hits }}
+          DATA_HITS: ${{ steps.commit.outputs.data_hits }}
+        run: |
+          echo "commit step: $OUTCOME; key found in staged=$STAGED_HITS data/=$DATA_HITS"
+          [ "$OUTCOME" = "failure" ] || { echo "::error::Commit step did not fail."; exit 1; }
+          [ "${STAGED_HITS:-0}" -ge 1 ] && [ "${DATA_HITS:-0}" -ge 2 ] || { echo "::error::Guard missed a planted file."; exit 1; }
+          [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] || { echo "::error::A commit was made."; exit 1; }
+          [ -z "$(git diff --cached --name-only)" ] || { echo "::error::Files left staged."; exit 1; }
+          echo "Self-test passed: planted key caught; nothing committed or pushed."
