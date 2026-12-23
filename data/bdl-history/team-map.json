@@ -1,0 +1,647 @@
+{
+ "1": {
+  "franchise": "ATL",
+  "bdl_name": "Atlanta Hawks",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1950-51",
+    "name": "Tri-Cities Blackhawks"
+   },
+   {
+    "from": "1951-52",
+    "to": "1954-55",
+    "name": "Milwaukee Hawks"
+   },
+   {
+    "from": "1955-56",
+    "to": "1967-68",
+    "name": "St. Louis Hawks"
+   },
+   {
+    "from": "1968-69",
+    "to": null,
+    "name": "Atlanta Hawks"
+   }
+  ]
+ },
+ "2": {
+  "franchise": "BOS",
+  "bdl_name": "Boston Celtics",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": null,
+    "name": "Boston Celtics"
+   }
+  ]
+ },
+ "3": {
+  "franchise": "BKN",
+  "bdl_name": "Brooklyn Nets",
+  "names": [
+   {
+    "from": "1976-77",
+    "to": "1976-77",
+    "name": "New York Nets"
+   },
+   {
+    "from": "1977-78",
+    "to": "2011-12",
+    "name": "New Jersey Nets"
+   },
+   {
+    "from": "2012-13",
+    "to": null,
+    "name": "Brooklyn Nets"
+   }
+  ]
+ },
+ "4": {
+  "franchise": "CHA",
+  "bdl_name": "Charlotte Hornets",
+  "names": [
+   {
+    "from": "1988-89",
+    "to": "2001-02",
+    "name": "Charlotte Hornets"
+   },
+   {
+    "from": "2004-05",
+    "to": "2013-14",
+    "name": "Charlotte Bobcats"
+   },
+   {
+    "from": "2014-15",
+    "to": null,
+    "name": "Charlotte Hornets"
+   }
+  ]
+ },
+ "5": {
+  "franchise": "CHI",
+  "bdl_name": "Chicago Bulls",
+  "names": [
+   {
+    "from": "1966-67",
+    "to": null,
+    "name": "Chicago Bulls"
+   }
+  ]
+ },
+ "6": {
+  "franchise": "CLE",
+  "bdl_name": "Cleveland Cavaliers",
+  "names": [
+   {
+    "from": "1970-71",
+    "to": null,
+    "name": "Cleveland Cavaliers"
+   }
+  ]
+ },
+ "7": {
+  "franchise": "DAL",
+  "bdl_name": "Dallas Mavericks",
+  "names": [
+   {
+    "from": "1980-81",
+    "to": null,
+    "name": "Dallas Mavericks"
+   }
+  ]
+ },
+ "8": {
+  "franchise": "DEN",
+  "bdl_name": "Denver Nuggets",
+  "names": [
+   {
+    "from": "1976-77",
+    "to": null,
+    "name": "Denver Nuggets"
+   }
+  ]
+ },
+ "9": {
+  "franchise": "DET",
+  "bdl_name": "Detroit Pistons",
+  "names": [
+   {
+    "from": "1948-49",
+    "to": "1956-57",
+    "name": "Fort Wayne Pistons"
+   },
+   {
+    "from": "1957-58",
+    "to": null,
+    "name": "Detroit Pistons"
+   }
+  ]
+ },
+ "10": {
+  "franchise": "GSW",
+  "bdl_name": "Golden State Warriors",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1961-62",
+    "name": "Philadelphia Warriors"
+   },
+   {
+    "from": "1962-63",
+    "to": "1970-71",
+    "name": "San Francisco Warriors"
+   },
+   {
+    "from": "1971-72",
+    "to": null,
+    "name": "Golden State Warriors"
+   }
+  ]
+ },
+ "11": {
+  "franchise": "HOU",
+  "bdl_name": "Houston Rockets",
+  "names": [
+   {
+    "from": "1967-68",
+    "to": "1970-71",
+    "name": "San Diego Rockets"
+   },
+   {
+    "from": "1971-72",
+    "to": null,
+    "name": "Houston Rockets"
+   }
+  ]
+ },
+ "12": {
+  "franchise": "IND",
+  "bdl_name": "Indiana Pacers",
+  "names": [
+   {
+    "from": "1976-77",
+    "to": null,
+    "name": "Indiana Pacers"
+   }
+  ]
+ },
+ "13": {
+  "franchise": "LAC",
+  "bdl_name": "LA Clippers",
+  "names": [
+   {
+    "from": "1970-71",
+    "to": "1977-78",
+    "name": "Buffalo Braves"
+   },
+   {
+    "from": "1978-79",
+    "to": "1983-84",
+    "name": "San Diego Clippers"
+   },
+   {
+    "from": "1984-85",
+    "to": null,
+    "name": "Los Angeles Clippers"
+   }
+  ]
+ },
+ "14": {
+  "franchise": "LAL",
+  "bdl_name": "Los Angeles Lakers",
+  "names": [
+   {
+    "from": "1948-49",
+    "to": "1959-60",
+    "name": "Minneapolis Lakers"
+   },
+   {
+    "from": "1960-61",
+    "to": null,
+    "name": "Los Angeles Lakers"
+   }
+  ]
+ },
+ "15": {
+  "franchise": "MEM",
+  "bdl_name": "Memphis Grizzlies",
+  "names": [
+   {
+    "from": "1995-96",
+    "to": "2000-01",
+    "name": "Vancouver Grizzlies"
+   },
+   {
+    "from": "2001-02",
+    "to": null,
+    "name": "Memphis Grizzlies"
+   }
+  ]
+ },
+ "16": {
+  "franchise": "MIA",
+  "bdl_name": "Miami Heat",
+  "names": [
+   {
+    "from": "1988-89",
+    "to": null,
+    "name": "Miami Heat"
+   }
+  ]
+ },
+ "17": {
+  "franchise": "MIL",
+  "bdl_name": "Milwaukee Bucks",
+  "names": [
+   {
+    "from": "1968-69",
+    "to": null,
+    "name": "Milwaukee Bucks"
+   }
+  ]
+ },
+ "18": {
+  "franchise": "MIN",
+  "bdl_name": "Minnesota Timberwolves",
+  "names": [
+   {
+    "from": "1989-90",
+    "to": null,
+    "name": "Minnesota Timberwolves"
+   }
+  ]
+ },
+ "19": {
+  "franchise": "NOP",
+  "bdl_name": "New Orleans Pelicans",
+  "names": [
+   {
+    "from": "2002-03",
+    "to": "2004-05",
+    "name": "New Orleans Hornets"
+   },
+   {
+    "from": "2005-06",
+    "to": "2006-07",
+    "name": "New Orleans/Oklahoma City Hornets"
+   },
+   {
+    "from": "2007-08",
+    "to": "2012-13",
+    "name": "New Orleans Hornets"
+   },
+   {
+    "from": "2013-14",
+    "to": null,
+    "name": "New Orleans Pelicans"
+   }
+  ]
+ },
+ "20": {
+  "franchise": "NYK",
+  "bdl_name": "New York Knicks",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": null,
+    "name": "New York Knicks"
+   }
+  ]
+ },
+ "21": {
+  "franchise": "OKC",
+  "bdl_name": "Oklahoma City Thunder",
+  "names": [
+   {
+    "from": "1967-68",
+    "to": "2007-08",
+    "name": "Seattle SuperSonics"
+   },
+   {
+    "from": "2008-09",
+    "to": null,
+    "name": "Oklahoma City Thunder"
+   }
+  ]
+ },
+ "22": {
+  "franchise": "ORL",
+  "bdl_name": "Orlando Magic",
+  "names": [
+   {
+    "from": "1989-90",
+    "to": null,
+    "name": "Orlando Magic"
+   }
+  ]
+ },
+ "23": {
+  "franchise": "PHI",
+  "bdl_name": "Philadelphia 76ers",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1962-63",
+    "name": "Syracuse Nationals"
+   },
+   {
+    "from": "1963-64",
+    "to": null,
+    "name": "Philadelphia 76ers"
+   }
+  ]
+ },
+ "24": {
+  "franchise": "PHX",
+  "bdl_name": "Phoenix Suns",
+  "names": [
+   {
+    "from": "1968-69",
+    "to": null,
+    "name": "Phoenix Suns"
+   }
+  ]
+ },
+ "25": {
+  "franchise": "POR",
+  "bdl_name": "Portland Trail Blazers",
+  "names": [
+   {
+    "from": "1970-71",
+    "to": null,
+    "name": "Portland Trail Blazers"
+   }
+  ]
+ },
+ "26": {
+  "franchise": "SAC",
+  "bdl_name": "Sacramento Kings",
+  "names": [
+   {
+    "from": "1948-49",
+    "to": "1956-57",
+    "name": "Rochester Royals"
+   },
+   {
+    "from": "1957-58",
+    "to": "1971-72",
+    "name": "Cincinnati Royals"
+   },
+   {
+    "from": "1972-73",
+    "to": "1974-75",
+    "name": "Kansas City-Omaha Kings"
+   },
+   {
+    "from": "1975-76",
+    "to": "1984-85",
+    "name": "Kansas City Kings"
+   },
+   {
+    "from": "1985-86",
+    "to": null,
+    "name": "Sacramento Kings"
+   }
+  ]
+ },
+ "27": {
+  "franchise": "SAS",
+  "bdl_name": "San Antonio Spurs",
+  "names": [
+   {
+    "from": "1976-77",
+    "to": null,
+    "name": "San Antonio Spurs"
+   }
+  ]
+ },
+ "28": {
+  "franchise": "TOR",
+  "bdl_name": "Toronto Raptors",
+  "names": [
+   {
+    "from": "1995-96",
+    "to": null,
+    "name": "Toronto Raptors"
+   }
+  ]
+ },
+ "29": {
+  "franchise": "UTA",
+  "bdl_name": "Utah Jazz",
+  "names": [
+   {
+    "from": "1974-75",
+    "to": "1978-79",
+    "name": "New Orleans Jazz"
+   },
+   {
+    "from": "1979-80",
+    "to": null,
+    "name": "Utah Jazz"
+   }
+  ]
+ },
+ "30": {
+  "franchise": "WAS",
+  "bdl_name": "Washington Wizards",
+  "names": [
+   {
+    "from": "1961-62",
+    "to": "1961-62",
+    "name": "Chicago Packers"
+   },
+   {
+    "from": "1962-63",
+    "to": "1962-63",
+    "name": "Chicago Zephyrs"
+   },
+   {
+    "from": "1963-64",
+    "to": "1972-73",
+    "name": "Baltimore Bullets"
+   },
+   {
+    "from": "1973-74",
+    "to": "1973-74",
+    "name": "Capital Bullets"
+   },
+   {
+    "from": "1974-75",
+    "to": "1996-97",
+    "name": "Washington Bullets"
+   },
+   {
+    "from": "1997-98",
+    "to": null,
+    "name": "Washington Wizards"
+   }
+  ]
+ },
+ "37": {
+  "franchise": "CHS",
+  "bdl_name": "Chicago Stags",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1949-50",
+    "name": "Chicago Stags"
+   }
+  ]
+ },
+ "38": {
+  "franchise": "STB",
+  "bdl_name": "St. Louis Bombers",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1949-50",
+    "name": "St. Louis Bombers"
+   }
+  ]
+ },
+ "39": {
+  "franchise": "CLR",
+  "bdl_name": "Cleveland Rebels",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1946-47",
+    "name": "Cleveland Rebels"
+   }
+  ]
+ },
+ "40": {
+  "franchise": "DTF",
+  "bdl_name": "Detroit Falcons",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1946-47",
+    "name": "Detroit Falcons"
+   }
+  ]
+ },
+ "41": {
+  "franchise": "TOH",
+  "bdl_name": "Toronto Huskies",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1946-47",
+    "name": "Toronto Huskies"
+   }
+  ]
+ },
+ "42": {
+  "franchise": "WSC",
+  "bdl_name": "Washington Capitols",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1950-51",
+    "name": "Washington Capitols"
+   }
+  ]
+ },
+ "43": {
+  "franchise": "PRO",
+  "bdl_name": "Providence Steamrollers",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1948-49",
+    "name": "Providence Steamrollers"
+   }
+  ]
+ },
+ "44": {
+  "franchise": "PIT",
+  "bdl_name": "Pittsburgh Ironmen",
+  "names": [
+   {
+    "from": "1946-47",
+    "to": "1946-47",
+    "name": "Pittsburgh Ironmen"
+   }
+  ]
+ },
+ "45": {
+  "franchise": "BAL",
+  "bdl_name": "Baltimore Bullets",
+  "names": [
+   {
+    "from": "1947-48",
+    "to": "1954-55",
+    "name": "Baltimore Bullets"
+   }
+  ]
+ },
+ "46": {
+  "franchise": "INJ",
+  "bdl_name": "Indianapolis Jets",
+  "names": [
+   {
+    "from": "1948-49",
+    "to": "1948-49",
+    "name": "Indianapolis Jets"
+   }
+  ]
+ },
+ "47": {
+  "franchise": "AND",
+  "bdl_name": "Anderson Packers",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1949-50",
+    "name": "Anderson Packers"
+   }
+  ]
+ },
+ "48": {
+  "franchise": "WAT",
+  "bdl_name": "Waterloo Hawks",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1949-50",
+    "name": "Waterloo Hawks"
+   }
+  ]
+ },
+ "49": {
+  "franchise": "INO",
+  "bdl_name": "Indianapolis Olympians",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1952-53",
+    "name": "Indianapolis Olympians"
+   }
+  ]
+ },
+ "50": {
+  "franchise": "DNN",
+  "bdl_name": "Denver Nuggets",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1949-50",
+    "name": "Denver Nuggets"
+   }
+  ]
+ },
+ "51": {
+  "franchise": "SHE",
+  "bdl_name": "Sheboygan Redskins",
+  "names": [
+   {
+    "from": "1949-50",
+    "to": "1949-50",
+    "name": "Sheboygan Red Skins"
+   }
+  ]
+ }
+}
