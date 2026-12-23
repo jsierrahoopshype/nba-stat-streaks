@@ -179,6 +179,24 @@ def write(c):
     ext(table(["Season", "data.bin rows", "Found in BDL", "On both sides, of all rows", "Only in data.bin", "...of a minute or less", "Only in BDL",
                "BDL team-games where player points add up to the score", "Team-games with no score in BDL"], rows))
 
+    gh = S.loc[c["ghosts"]]
+    w("### Lines in BDL that should not be there")
+    w("")
+    w(f"{len(gh):,} \"ghost\" lines in {gh.groupby(['gid', 'F']).ngroups:,} team box scores: a player with points but no minutes, in a box score that has minutes "
+      f"for the others, and the team only adds up to its final score without him. {int((~gh.index.isin(M.ri)).sum()):,} of them are not in data.bin. "
+      "They can be found with BDL's own data, so they can be dropped automatically.")
+    w("")
+    if len(gh):
+        ext(table(["Season", "Ghost lines", "Points in them"], [[lab(s), len(x), int(x.pts.sum())] for s, x in gh.groupby("sy")]))
+    w("### Games filed under different players")
+    w("")
+    w("Three or more games that data.bin gives to one player and BDL to a team-mate. The ruling is whose points come closer to the official season totals of both players.")
+    w("")
+    wn = c["wrong_names"]
+    ext(table(["Season", "Team", "data.bin says", "BDL says", "Games", "Points off: data.bin", "Points off: BDL", "Ruling"],
+              [[lab(r["sy"]), T.era_name(r["F"], r["sy"]) or r["F"], r["d"], r["b"], r["n"]] +
+               ["?" if np.isnan(r["err"][k]) else int(r["err"][k]) for k in ("data.bin", "BDL")] + [r["wrong"]] for r in wn]) if wn else ["None.", ""])
+
     # ------------------------------------------------------------------ values
     w("## c) Values: % of paired rows where BDL and data.bin show the same number")
     w("")

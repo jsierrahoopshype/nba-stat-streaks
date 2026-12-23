@@ -196,6 +196,49 @@ def game_score(x):
             + .7 * x.ast + .7 * x.blk - .4 * x.pf - x.tov)
 
 
+def ghosts(c):
+    """BDL lines that should not be there: points but no minutes in a team box score that has minutes,
+    where the team only adds up to its final score without them. Found with BDL's own data alone."""
+    S = c["S"]
+    X = S[S.has_line & S.kind.isin(["RS", "PO"])]
+    tsec = X.sec.fillna(0).groupby([X.gid, X.F]).transform("sum")
+    tpts = X.pts.groupby([X.gid, X.F]).transform("sum")
+    sus = (X.sec.fillna(0) == 0) & (tsec > 0) & (X.pts > 0)
+    off = X.pts.where(sus, 0).groupby([X.gid, X.F]).transform("sum")
+    return X.index[sus & (X.score > 0) & (tpts != X.score) & (tpts - off == X.score)]
+
+
+def wrong_names(c):
+    """Runs of games that data.bin files under one player and BDL under a team-mate."""
+    D, S, M, bo, rs = c["D"], c["S"], c["M"], c["bo"], c["rs"]
+    a = D[~D.index.isin(M.li) & ~D.index.isin(c["empty_rows"]) & (D.pts > 0)].reset_index()
+    b = bo[bo.pts > 0].reset_index()
+    m = a.merge(b, on=["sy", "F", "op", "pts"], suffixes=("_d", "_b"))
+    out, rows = [], set()
+    for (sy, f, dn, bn), g in m.groupby(["sy", "F", "name_d", "name_b"]):
+        if len(g) < 3:
+            continue
+        r = dict(sy=sy, F=f, d=dn, b=bn, n=g.index_d.nunique(), rows=list(g.index_b))
+        err = {}
+        for src in ("data.bin", "BDL"):
+            e = 0
+            for who in (dn, bn):
+                t = rs.t_pts.get((norm(who), sy, f), np.nan)
+                if src == "data.bin":
+                    have = D[(D.nn == norm(who)) & (D.sy == sy) & (D.F == f) & (D.po == "RS")].pts.sum()
+                else:
+                    have = S[(S.nn == norm(who)) & (S.sy == sy) & (S.F == f) & (S.kind == "RS")].pts.sum()
+                e += abs(have - t)
+            err[src] = e
+        r["err"] = err
+        r["wrong"] = "can't be settled" if any(np.isnan(v) for v in err.values()) or err["data.bin"] == err["BDL"] else \
+            "BDL wrong" if err["data.bin"] < err["BDL"] else "data.bin wrong"
+        out.append(r)
+        rows |= set(g.index_b)
+    c["swapped_rows"] = rows
+    return out
+
+
 def averages(c, use):
     """Player-season averages as the games compute them (all rows, playoffs included),
     before and after replacing the values of paired rows with BDL's in the seasons `use`."""
@@ -214,6 +257,9 @@ def averages(c, use):
             B.loc[m.li, k] = np.where(rec & ~bl, v, cur)
     P = c["P"]
     add = P[~P.index.isin(M.ri) & P.kind.isin(["RS", "PO"]) & P.sy.isin(use)]
+    # Not added: BDL's ghost lines, its games filed under a team-mate, and lines with neither minutes nor points.
+    add = add[~add.index.isin(c["ghosts"]) & ~add.index.isin(c["swapped_rows"]) &
+              ((add.sec.fillna(0) > 0) | (add.pts.fillna(0) > 0))]
     b2d = {}
     for (sy, f, n), v in c["d2b"].items():
         b2d.setdefault((sy, v[0]), n)
@@ -232,7 +278,7 @@ def season_totals(c):
     S, rs = c["S"], c["rs"]
     # GP counts 0:00 lines too (a few seconds on the floor is a game played), but only up to 2017-18:
     # from 2018-19 BDL also gives 0:00 lines to players who never got in.
-    X = S[S.has_line & (S.played | (S.sy <= 2018)) & (S.kind == "RS")]
+    X = S[S.has_line & (S.played | (S.sy <= 2018)) & (S.kind == "RS") & ~S.index.isin(c["ghosts"])]
     st = ["pts", "reb", "ast", "stl", "blk", "tpm", "fgm", "fga", "ftm", "fta", "tov", "pf"]
     g = X.groupby(["pid", "sy", "F"])
     t = g[st].sum()
@@ -342,11 +388,13 @@ def build(c):
     log("games counted")
     pmap = players_part(c)
     log("players mapped")
+    c["ghosts"] = ghosts(c)
     stot, stj = season_totals(c)
     matched = set(M.li)
     dm = D.index.isin(M.li)
     empty_row = D.index.isin(c["empty_rows"])
-    bo = P[~P.index.isin(M.ri) & P.kind.isin(["RS", "PO"])]
+    bo = c["bo"] = P[~P.index.isin(M.ri) & P.kind.isin(["RS", "PO"])]
+    c["wrong_names"] = wrong_names(c)
     R = {}
     for sy in seasons:
         r = R[sy] = {}
