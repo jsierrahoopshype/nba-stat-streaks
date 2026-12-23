@@ -1,10 +1,74 @@
 # Ball Don't Lie history vs data.bin
 
-Generated 2026-12-23 19:49 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
+Generated 2026-12-23 19:53 UTC by `data/bdl-history/compare.py`. Test only: no game, page or nightly job reads this folder.
 
 BDL = Ball Don't Lie. data.bin = the file 73-9 and the Dream Team read (BoxScoreLab commit `3786da4`). History = this repo's `history/` files.
 
+## The short version
 
+**BDL is good enough to replace data.bin from 1982-83 on (one season, 1984-85, needs a few gaps filled). Before 1974-75 it is not, because BDL leaves too many rebounds and assists blank.** Confidence: high.
+
+- **73-9 could move completely.** It only uses 1990-91 on, and every one of those seasons passes at 99.5% or better.
+- **The Dream Team could move partly.** It starts in 1951-52. 1974-75 to 1981-82 and 1984-85 need gaps filled, and 1951-52 to 1973-74 stay on data.bin under the rule used here.
+- **The bigger news is about data.bin.** Points are right in every era. From 1985-86 rebounds, minutes and shooting are right too. But assists, steals, blocks, turnovers and fouls are wrong in roughly 15% to 30% of rows, up to 2023-24: a player who had 0 is often shown with 1 or more. Added up over a season, that inflates assists by about 13%, steals by about 45% and blocks by about 60%. 2024-25 and 2025-26 are clean.
+- **Before 1985-86, most of data.bin's rebounds, assists and minutes are estimates.** They differ from the real box score far more often than they match it.
+
+"Keep data.bin" for 1946-47 to 1973-74 therefore means "BDL cannot replace it alone", not "data.bin is right". Where BDL has a number for those years it is almost always the real one.
+
+### How sure is this?
+
+- History and BDL share a source: they even share the same mistakes (see "Games filed under different players"). So history agreeing with BDL is not independent proof.
+- The check that does not lean on history is the official season totals. From 1986-87 on, BDL's box scores add up to them almost exactly. data.bin's do for points and rebounds, but only for about 1 player in 8 in assists. See "The same check on data.bin".
+
+### What BDL gets wrong
+
+- **Ghost lines, 1959-60 to 1983-84.** Players with points in games they did not play. They can be spotted and dropped with BDL's own data.
+- **Games under the wrong player, 1984-85 and 1985-86.** Four cases, for example nine Mychal Thompson games credited to Bernard Thompson. data.bin is right in all four.
+- **Minutes, 2005-06 and 2006-07.** About 930 lines differ from history, most by 1 or 2 minutes.
+- **2023-24.** A few dozen rebounds, assists, steals and blocks are off by one, probably because BDL missed later NBA corrections.
+- **Zeros instead of blanks.** Minutes show 0, not blank, whenever they are missing. Other stats do this now and then. Treat a whole team on 0 as "not recorded".
+- **A few seconds on the floor.** From 2018-19 BDL shows the same 0:00 line for someone who played two seconds and someone who never got in.
+- One missing playoff box score (Milwaukee against Philadelphia, 3 May 1986) and three regular-season games from the early 1950s.
+
+### Other data.bin mistakes found
+
+- Two Brandon Williamses in one, as you knew. Also four Matt Guokas Sr. games filed under his son.
+- The 1950 Finals are in there twice, the second time with every player on 0 points. The 1948 and 1949 Finals have the games but show 0 points for everyone. George Mikan and Joe Fulks lose points per game because of it.
+- In 2024-25 and 2025-26, playoff and play-in games are not marked as such, and the 2025-26 Cup final is counted as a normal game.
+
+## If the games switched
+
+**Old 73-9 results stay as history but should not be compared with new ones.** Each stored result was scored with the old ratings against the old bar. After a switch the average rating drops, and so does the 2015-16 Warriors five that the bar is built from (numbers below). Use the new data for new games only, and start a new leaderboard period on the day of the switch.
+
+**The server keeps its scoring bar.** It is calculated once and stored. Reloading the game data does not recalculate it, so that has to be done on purpose at the same moment. Otherwise new, lower ratings would face the old, higher bar.
+
+**The Dailies.** The best possible answer for each day is worked out in advance, but tries are scored on live data. Regenerate every queued day after the switch, and switch between two days, never during one.
+
+## Beat LeBron and Keep or Swap
+
+**1986-87 on: yes, good enough.** At least 98% of points, rebounds and assists totals match exactly in most seasons, and points practically always. Exceptions: 2023-24 (91% of rebound and 87% of steal totals, usually off by one) and games played from 2019-20 (about 92%, the few-seconds problem).
+
+**1983-84 to 1985-86: close, but not as good as what you have.** **Before 1983-84: no.** Too many blanks, and early point totals do not add up to the official ones either.
+
+nba-player-data already holds the official totals for every season, so there is no reason to replace it for past seasons. BDL would make sense for keeping a current season fresh.
+
+## Switch plan (not built)
+
+1. **Agree with Alberto** (below) and read BDL's terms. I could not confirm whether they allow publishing its box scores in a public file.
+2. **Make a corrected history file.** From 1974-75 on, take BDL. Drop ghost lines, repair the four wrong-player cases, treat whole-team zeros as blanks, and fill gaps from data.bin. Before 1974-75, use data.bin with BDL's real numbers wherever they exist. Remove the empty Finals copies, and mark playoffs in the last two seasons.
+3. **Try it on copies of both games**, comparing ratings and win rates with today's.
+4. **Switch between two Dailies.** Load the new data, recalculate the 73-9 bar, regenerate the queued Dailies and start a new leaderboard period.
+5. **Keep the old file for a month** so the change can be undone.
+
+A cheaper idea for the early years: both games only use season averages, never single games. Official season and playoff totals would fix 1951-52 to 1973-74 better than any box-score source. Not tested here.
+
+**What Alberto would have to agree to**
+
+- Replacing the frozen file behind data.bin (seasons to 2023-24), or letting our two games read a separate corrected file and leaving his alone. The second is safer.
+- If his file changes: Draft Roulette and every other BoxScoreLab game that reads it change too, so he has to test them.
+- Splitting Brandon Williams into two names, and any other renamed player, because names link the data to salaries and positions.
+- Who builds the file each season and holds the BDL key. The key must never go into his public repo.
+- Nothing about 2026-27: that is his PR 18 and stays as it is.
 
 ## Verdict per season
 
@@ -17,16 +81,16 @@ Rule used: games, player rows, points, rebounds and assists must each reach 99.5
 | Season | Games BDL has | Games % | Rows % | PTS % good | REB % good | AST % good | Verdict | What held it back |
 |---|---|---|---|---|---|---|---|---|
 | 1946-47 | 350/350 | 100.00 | 99.94 | 99.98 | - | 0.76 | Keep data.bin | AST 0.76% (99% blank) |
-| 1947-48 | 214/214 | 100.00 | 99.63 | 99.79 | - | 4.36 | Keep data.bin | AST 4.36% (91% blank) |
+| 1947-48 | 212/212 | 100.00 | 99.63 | 99.79 | - | 4.36 | Keep data.bin | AST 4.36% (91% blank) |
 | 1948-49 | 380/380 | 100.00 | 99.98 | 99.83 | - | 0.34 | Keep data.bin | AST 0.34% (99% blank) |
-| 1949-50 | 593/593 | 100.00 | 100.00 | 99.96 | - | 5.17 | Keep data.bin | AST 5.17% (89% blank) |
+| 1949-50 | 592/592 | 100.00 | 100.00 | 99.96 | - | 5.17 | Keep data.bin | AST 5.17% (89% blank) |
 | 1950-51 | 380/380 | 100.00 | 99.97 | 99.95 | 4.69 | 11.71 | Keep data.bin | REB 4.69% (94% blank); AST 11.71% (86% blank) |
 | 1951-52 | 355/355 | 100.00 | 100.00 | 99.98 | 6.34 | 13.61 | Keep data.bin | REB 6.34% (92% blank); AST 13.61% (84% blank) |
-| 1952-53 | 374/376 | 99.46 | 99.46 | 99.98 | 2.40 | 7.84 | Keep data.bin | games 99.46%; player rows 99.46%; REB 2.40% (97% blank); AST 7.84% (91% blank) |
+| 1952-53 | 372/374 | 99.46 | 99.46 | 99.98 | 2.40 | 7.84 | Keep data.bin | games 99.46%; player rows 99.46%; REB 2.40% (97% blank); AST 7.84% (91% blank) |
 | 1953-54 | 346/347 | 99.71 | 99.63 | 99.98 | 23.02 | 27.80 | Keep data.bin | REB 23.02% (74% blank); AST 27.80% (69% blank) |
 | 1954-55 | 309/309 | 100.00 | 100.00 | 100.00 | 25.53 | 28.64 | Keep data.bin | REB 25.53% (74% blank); AST 28.64% (71% blank) |
-| 1955-56 | 311/311 | 100.00 | 99.93 | 99.96 | 44.30 | 49.18 | Keep data.bin | REB 44.30% (56% blank); AST 49.18% (51% blank) |
-| 1956-57 | 307/307 | 100.00 | 100.00 | 100.00 | 38.12 | 35.64 | Keep data.bin | REB 38.12% (62% blank); AST 35.64% (64% blank) |
+| 1955-56 | 310/310 | 100.00 | 99.93 | 99.96 | 44.30 | 49.18 | Keep data.bin | REB 44.30% (56% blank); AST 49.18% (51% blank) |
+| 1956-57 | 305/305 | 100.00 | 100.00 | 100.00 | 38.12 | 35.64 | Keep data.bin | REB 38.12% (62% blank); AST 35.64% (64% blank) |
 | 1957-58 | 309/309 | 100.00 | 100.00 | 100.00 | 44.52 | 34.84 | Keep data.bin | REB 44.52% (55% blank); AST 34.84% (65% blank) |
 | 1958-59 | 310/310 | 100.00 | 100.00 | 100.00 | 52.39 | 32.39 | Keep data.bin | REB 52.39% (48% blank); AST 32.39% (68% blank) |
 | 1959-60 | 325/325 | 100.00 | 99.98 | 100.00 | 68.97 | 37.29 | Keep data.bin | REB 68.97% (31% blank); AST 37.29% (63% blank) |
@@ -90,16 +154,16 @@ Rule used: games, player rows, points, rebounds and assists must each reach 99.5
 | 2017-18 | 1312/1312 | 100.00 | 100.00 | 100.00 | 100.00 | 99.93 | BDL can be the main source | all five checks at 99.5% or better |
 | 2018-19 | 1312/1312 | 100.00 | 99.99 | 100.00 | 99.97 | 99.90 | BDL can be the main source | all five checks at 99.5% or better |
 | 2019-20 | 1142/1142 | 100.00 | 100.00 | 100.00 | 100.00 | 99.91 | BDL can be the main source | all five checks at 99.5% or better |
-| 2020-21 | 1166/1166 | 100.00 | 100.00 | 100.00 | 99.99 | 99.83 | BDL can be the main source | all five checks at 99.5% or better |
-| 2021-22 | 1318/1318 | 100.00 | 100.00 | 100.00 | 99.99 | 99.88 | BDL can be the main source | all five checks at 99.5% or better |
-| 2022-23 | 1315/1315 | 100.00 | 100.00 | 100.00 | 99.99 | 99.86 | BDL can be the main source | all five checks at 99.5% or better |
-| 2023-24 | 1313/1313 | 100.00 | 100.00 | 99.98 | 99.75 | 99.78 | BDL can be the main source | all five checks at 99.5% or better |
+| 2020-21 | 1165/1165 | 100.00 | 100.00 | 100.00 | 99.99 | 99.83 | BDL can be the main source | all five checks at 99.5% or better |
+| 2021-22 | 1317/1317 | 100.00 | 100.00 | 100.00 | 99.99 | 99.88 | BDL can be the main source | all five checks at 99.5% or better |
+| 2022-23 | 1314/1314 | 100.00 | 100.00 | 100.00 | 99.99 | 99.86 | BDL can be the main source | all five checks at 99.5% or better |
+| 2023-24 | 1312/1312 | 100.00 | 100.00 | 99.98 | 99.75 | 99.78 | BDL can be the main source | all five checks at 99.5% or better |
 | 2024-25 | 1320/1320 | 100.00 | 100.00 | 100.00 | 99.98 | 99.98 | BDL can be the main source | all five checks at 99.5% or better |
 | 2025-26 | 1322/1322 | 100.00 | 100.00 | 100.00 | 99.98 | 100.00 | BDL can be the main source | all five checks at 99.5% or better |
 
 ## a) Games
 
-data.bin holds at least 73,154 games; BDL has a box score for 73,150 of them. 4 are missing (1 of those are listed by BDL with a score but no player lines). BDL has 1 regular-season or playoff games that data.bin lacks.
+data.bin holds at least 73,142 games; BDL has a box score for 73,138 of them. 4 are missing (1 of those are listed by BDL with a score but no player lines). BDL has 9 regular-season or playoff games that data.bin lacks.
 
 Not counted: 8 games (141 rows) that only data.bin has and where every player has 0 points: 1946-47 BAL-GSW; 1949-50 LAL-PHI x6; 1952-53 ATL-GSW. They are empty copies, not games BDL is missing.
 
@@ -107,7 +171,7 @@ data.bin has no dates or game ids, so its games are counted from how often a tea
 
 ## b) Player rows
 
-1,480,077 of data.bin's 1,480,456 rows were found in BDL (99.97%). Only in data.bin: 379, of which 20 are appearances of a minute or less with no shot. Only in BDL: 2,566, of which 17 are in games data.bin does not have.
+1,480,077 of data.bin's 1,480,456 rows were found in BDL (99.97%). Only in data.bin: 379, of which 20 are appearances of a minute or less with no shot. Only in BDL: 2,566, of which 129 are in games data.bin does not have.
 
 | Season | data.bin rows | Found in BDL | On both sides, of all rows | Only in data.bin | ...of a minute or less | Only in BDL | BDL team-games where player points add up to the score | Team-games with no score in BDL |
 |---|---|---|---|---|---|---|---|---|
@@ -1167,6 +1231,20 @@ BDL regular-season box scores added up, against the lines in `nba-player-data/da
 | 2024-25 | 654 | 100.0% | 90.6% | 100.0% | 100.0% | 99.6% | 99.8% | 99.6% | 100.0% | 100.0% |
 | 2025-26 | 582 | 99.3% | 93.7% | 100.0% | 99.8% | 100.0% | 100.0% | 99.8% | 100.0% | 100.0% |
 
+### The same check on data.bin
+
+How often data.bin's box scores add up exactly to a player's official season total, and how far the league-wide sum is off.
+
+| Seasons | Lines | PTS exact | PTS sum | REB exact | REB sum | AST exact | AST sum | STL exact | STL sum | BLK exact | BLK sum |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1946-47 to 1959-60 | 2,456 | 38.7% | -0% | 2.2% | +9% | 7.4% | +9% | - | - | - | - |
+| 1960-61 to 1972-73 | 2,457 | 68.7% | +0% | 2.3% | +6% | 6.1% | +6% | - | - | - | - |
+| 1973-74 to 1984-85 | 4,464 | 77.8% | +0% | 2.7% | +8% | 5.1% | +8% | 9.5% | +9% | 12.7% | +19% |
+| 1985-86 to 1994-95 | 4,799 | 84.3% | +0% | 84.3% | +0% | 12.1% | +12% | 7.5% | +41% | 13.3% | +54% |
+| 1995-96 to 2004-05 | 5,938 | 82.6% | +0% | 82.8% | +0% | 11.2% | +14% | 7.6% | +44% | 14.0% | +57% |
+| 2005-06 to 2014-15 | 6,602 | 79.8% | +0% | 79.7% | +0% | 10.5% | +15% | 7.1% | +48% | 12.6% | +61% |
+| 2015-16 to 2023-24 | 6,947 | 79.2% | +0% | 79.5% | +0% | 13.3% | +14% | 8.9% | +48% | 13.4% | +64% |
+
 ## 20 mismatches for an outside check
 
 A fixed random draw, spread over eras, stats and rulings. A reviewer who had not seen this work checked them; see the result below the table.
@@ -1216,8 +1294,8 @@ date unknown ATL-BAL
 
 </details>
 
-<details><summary>1 games in BDL that data.bin does not have</summary>
+<details><summary>9 games in BDL that data.bin does not have</summary>
 
-1947-12-03 BAL@GSW
+1947-12-03 BAL@GSW; 1948-03-23 WSC@CHS; 1948-03-25 BAL@CHS; 1950-03-21 LAL@SAC; 1953-03-17 BOS@PHI; 1953-03-18 INO@ATL; 1956-03-15 NYK@PHI; 1957-03-14 DET@ATL; 1957-03-16 LAL@ATL
 
 </details>
