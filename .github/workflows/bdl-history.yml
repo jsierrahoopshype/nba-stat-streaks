@@ -17,9 +17,6 @@ on:
         type: choice
         options: [compare, fetch, guard_test, probe]
         default: compare
-  push:                                     # DEV-ONLY: removed before merging
-    branches: [claude/charming-babbage-21jif4]
-    paths: [data/bdl-history/RUN]
 
 permissions:
   contents: write
@@ -43,12 +40,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-
-      - name: Mode from the RUN file        # DEV-ONLY: removed before merging
-        if: github.event_name == 'push'
-        run: |
-          m="$(tr -d '[:space:]' < data/bdl-history/RUN)"
-          case "$m" in compare|fetch|guard_test|probe) echo "MODE=$m" >> "$GITHUB_ENV";; *) exit 1;; esac
 
       # ---- Self-test: a random fake key, masked, planted in a file that would be
       # committed and in a raw file. The commit step must refuse.
