@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "current_season_year": 2026,
- "data_through": "2026-12-21",
+ "data_through": "2026-12-22",
  "floors": {
   "pts10": 10,
   "pts20": 5,
@@ -57,8 +57,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 292,
-   "last_date": "2026-12-20",
+   "length": 293,
+   "last_date": "2026-12-22",
    "started": "2023-10-30",
    "team": "Oklahoma City"
   },
@@ -81,8 +81,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 244,
-   "last_date": "2026-12-20",
+   "length": 245,
+   "last_date": "2026-12-22",
    "started": "2023-10-30",
    "team": "Oklahoma City"
   },
@@ -297,8 +297,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 56,
-   "last_date": "2026-12-19",
+   "length": 57,
+   "last_date": "2026-12-22",
    "started": "2026-01-19",
    "team": "Dallas"
   },
@@ -309,8 +309,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 56,
-   "last_date": "2026-12-19",
+   "length": 57,
+   "last_date": "2026-12-22",
    "started": "2026-01-19",
    "team": "Dallas"
   },
@@ -663,6 +663,18 @@
    "team": "Phoenix"
   },
   {
+   "personId": 1628983,
+   "player": "Shai Gilgeous-Alexander",
+   "slug": "shai-gilgeous-alexander-1628983",
+   "type": "pts20",
+   "label": "20+ points",
+   "scope": "regular",
+   "length": 26,
+   "last_date": "2026-12-22",
+   "started": "2026-10-25",
+   "team": "Oklahoma City"
+  },
+  {
    "personId": 1626164,
    "player": "Devin Booker",
    "slug": "devin-booker-1626164",
@@ -687,6 +699,18 @@
    "team": "LA Lakers"
   },
   {
+   "personId": 1628983,
+   "player": "Shai Gilgeous-Alexander",
+   "slug": "shai-gilgeous-alexander-1628983",
+   "type": "pts20",
+   "label": "20+ points",
+   "scope": "combined",
+   "length": 26,
+   "last_date": "2026-12-22",
+   "started": "2026-10-25",
+   "team": "Oklahoma City"
+  },
+  {
    "personId": 1627750,
    "player": "Jamal Murray",
    "slug": "jamal-murray-1627750",
@@ -697,18 +721,6 @@
    "last_date": "2026-12-21",
    "started": "2026-10-24",
    "team": "Denver"
-  },
-  {
-   "personId": 1628983,
-   "player": "Shai Gilgeous-Alexander",
-   "slug": "shai-gilgeous-alexander-1628983",
-   "type": "pts20",
-   "label": "20+ points",
-   "scope": "regular",
-   "length": 25,
-   "last_date": "2026-12-20",
-   "started": "2026-10-25",
-   "team": "Oklahoma City"
   },
   {
    "personId": 1627750,
@@ -735,16 +747,16 @@
    "team": "Denver"
   },
   {
-   "personId": 1628983,
-   "player": "Shai Gilgeous-Alexander",
-   "slug": "shai-gilgeous-alexander-1628983",
-   "type": "pts20",
-   "label": "20+ points",
-   "scope": "combined",
-   "length": 25,
-   "last_date": "2026-12-20",
-   "started": "2026-10-25",
-   "team": "Oklahoma City"
+   "personId": 203076,
+   "player": "Anthony Davis",
+   "slug": "anthony-davis-203076",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 24,
+   "last_date": "2026-12-22",
+   "started": "2026-10-24",
+   "team": "Washington"
   },
   {
    "personId": 1629029,
@@ -771,6 +783,18 @@
    "team": "New York"
   },
   {
+   "personId": 203076,
+   "player": "Anthony Davis",
+   "slug": "anthony-davis-203076",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 24,
+   "last_date": "2026-12-22",
+   "started": "2026-10-24",
+   "team": "Washington"
+  },
+  {
    "personId": 1629029,
    "player": "Luka Doncic",
    "slug": "luka-doncic-1629029",
@@ -781,30 +805,6 @@
    "last_date": "2026-12-21",
    "started": "2026-10-21",
    "team": "LA Lakers"
-  },
-  {
-   "personId": 203076,
-   "player": "Anthony Davis",
-   "slug": "anthony-davis-203076",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 23,
-   "last_date": "2026-12-20",
-   "started": "2026-10-24",
-   "team": "Washington"
-  },
-  {
-   "personId": 203076,
-   "player": "Anthony Davis",
-   "slug": "anthony-davis-203076",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 23,
-   "last_date": "2026-12-20",
-   "started": "2026-10-24",
-   "team": "Washington"
   },
   {
    "personId": 1629630,
@@ -927,6 +927,18 @@
    "team": "Toronto"
   },
   {
+   "personId": 1643407,
+   "player": "AJ Dybantsa",
+   "slug": "aj-dybantsa-1643407",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 17,
+   "last_date": "2026-12-22",
+   "started": "2026-11-15",
+   "team": "Washington"
+  },
+  {
    "personId": 1629628,
    "player": "RJ Barrett",
    "slug": "rj-barrett-1629628",
@@ -992,22 +1004,34 @@
    "slug": "aj-dybantsa-1643407",
    "type": "pts10",
    "label": "10+ points",
-   "scope": "regular",
-   "length": 16,
-   "last_date": "2026-12-20",
+   "scope": "combined",
+   "length": 17,
+   "last_date": "2026-12-22",
    "started": "2026-11-15",
    "team": "Washington"
   },
   {
-   "personId": 1643407,
-   "player": "AJ Dybantsa",
-   "slug": "aj-dybantsa-1643407",
+   "personId": 1629027,
+   "player": "Trae Young",
+   "slug": "trae-young-1629027",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 16,
+   "last_date": "2026-12-22",
+   "started": "2026-11-16",
+   "team": "Washington"
+  },
+  {
+   "personId": 1629027,
+   "player": "Trae Young",
+   "slug": "trae-young-1629027",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 16,
-   "last_date": "2026-12-20",
-   "started": "2026-11-15",
+   "last_date": "2026-12-22",
+   "started": "2026-11-16",
    "team": "Washington"
   },
   {
@@ -1033,18 +1057,6 @@
    "last_date": "2026-12-21",
    "started": "2026-11-20",
    "team": "New Orleans"
-  },
-  {
-   "personId": 1629027,
-   "player": "Trae Young",
-   "slug": "trae-young-1629027",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 15,
-   "last_date": "2026-12-20",
-   "started": "2026-11-16",
-   "team": "Washington"
   },
   {
    "personId": 1641705,
@@ -1095,18 +1107,6 @@
    "team": "New Orleans"
   },
   {
-   "personId": 1629027,
-   "player": "Trae Young",
-   "slug": "trae-young-1629027",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 15,
-   "last_date": "2026-12-20",
-   "started": "2026-11-16",
-   "team": "Washington"
-  },
-  {
    "personId": 1641705,
    "player": "Victor Wembanyama",
    "slug": "victor-wembanyama-1641705",
@@ -1131,18 +1131,6 @@
    "team": "Cleveland"
   },
   {
-   "personId": 1629628,
-   "player": "RJ Barrett",
-   "slug": "rj-barrett-1629628",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 14,
-   "last_date": "2026-12-20",
-   "started": "2026-11-01",
-   "team": "Toronto"
-  },
-  {
    "personId": 1641705,
    "player": "Victor Wembanyama",
    "slug": "victor-wembanyama-1641705",
@@ -1165,18 +1153,6 @@
    "last_date": "2026-12-21",
    "started": "2026-11-18",
    "team": "Cleveland"
-  },
-  {
-   "personId": 1629628,
-   "player": "RJ Barrett",
-   "slug": "rj-barrett-1629628",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 14,
-   "last_date": "2026-12-20",
-   "started": "2026-11-01",
-   "team": "Toronto"
   },
   {
    "personId": 203954,
@@ -1395,6 +1371,18 @@
    "team": "Oklahoma City"
   },
   {
+   "personId": 1642843,
+   "player": "Cooper Flagg",
+   "slug": "cooper-flagg-1642843",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 11,
+   "last_date": "2026-12-22",
+   "started": "2026-11-24",
+   "team": "Dallas"
+  },
+  {
    "personId": 203999,
    "player": "Nikola Jokic",
    "slug": "nikola-jokic-203999",
@@ -1417,6 +1405,18 @@
    "last_date": "2026-12-18",
    "started": "2026-11-22",
    "team": "Oklahoma City"
+  },
+  {
+   "personId": 1642843,
+   "player": "Cooper Flagg",
+   "slug": "cooper-flagg-1642843",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 11,
+   "last_date": "2026-12-22",
+   "started": "2026-11-24",
+   "team": "Dallas"
   },
   {
    "personId": 1628401,
@@ -1491,18 +1491,6 @@
    "team": "LA Clippers"
   },
   {
-   "personId": 1642843,
-   "player": "Cooper Flagg",
-   "slug": "cooper-flagg-1642843",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "regular",
-   "length": 10,
-   "last_date": "2026-12-19",
-   "started": "2026-11-24",
-   "team": "Dallas"
-  },
-  {
    "personId": 1630217,
    "player": "Desmond Bane",
    "slug": "desmond-bane-1630217",
@@ -1573,18 +1561,6 @@
    "last_date": "2026-12-20",
    "started": "2026-11-27",
    "team": "LA Clippers"
-  },
-  {
-   "personId": 1642843,
-   "player": "Cooper Flagg",
-   "slug": "cooper-flagg-1642843",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "combined",
-   "length": 10,
-   "last_date": "2026-12-19",
-   "started": "2026-11-24",
-   "team": "Dallas"
   },
   {
    "personId": 203999,
@@ -2067,6 +2043,18 @@
    "team": "Boston"
   },
   {
+   "personId": 1629027,
+   "player": "Trae Young",
+   "slug": "trae-young-1629027",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 5,
+   "last_date": "2026-12-22",
+   "started": "2026-12-14",
+   "team": "Washington"
+  },
+  {
    "personId": 1629614,
    "player": "Andrew Nembhard",
    "slug": "andrew-nembhard-1629614",
@@ -2269,6 +2257,18 @@
    "last_date": "2026-12-20",
    "started": "2026-12-08",
    "team": "Boston"
+  },
+  {
+   "personId": 1629027,
+   "player": "Trae Young",
+   "slug": "trae-young-1629027",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 5,
+   "last_date": "2026-12-22",
+   "started": "2026-12-14",
+   "team": "Washington"
   },
   {
    "personId": 1629614,
