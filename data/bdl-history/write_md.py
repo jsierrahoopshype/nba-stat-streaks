@@ -10,7 +10,7 @@ import pandas as pd
 import teams as T
 from compare import HERE, LABEL, STATS, lab, log, norm, pct
 from hand_checks import MIXED, REVIEW, SAME_NAME, SUMMARY
-from report import CORE, FOLDED, KEY3, game_score, same, table
+from report import CORE, FOLDED, KEY3, databin_totals, game_score, same, table
 
 VERDICT = {"main": "BDL can be the main source", "gaps": "BDL with gaps filled from data.bin",
            "keep": "Keep data.bin"}
@@ -383,6 +383,12 @@ def write(c):
         o = st[s]
         rows.append([lab(s), o["lines"], pct(o["found"], o["lines"], 1)] + [pct(*o[k], 1) if k in o else "-" for k in cols] + [pct(*o["near"], 1)])
     ext(table(["Season", "Lines", "Found in BDL", "GP", "PTS", "REB", "AST", "STL", "BLK", "3PM", "PTS within 1% (100+ points)"], rows))
+
+    w("### The same check on data.bin")
+    w("")
+    w("How often data.bin's box scores add up exactly to a player's official season total, and how far the league-wide sum is off.")
+    w("")
+    ext(table(["Seasons", "Lines"] + [f"{LABEL[k]} {t}" for k in ("pts", "reb", "ast", "stl", "blk") for t in ("exact", "sum")], databin_totals(c)))
 
     # ------------------------------------------------------------------ sample
     w("## 20 mismatches for an outside check")

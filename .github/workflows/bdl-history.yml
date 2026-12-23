@@ -110,8 +110,7 @@ jobs:
           curl -sSfL -o "$ext/data.bin" "https://raw.githubusercontent.com/aderoa/BoxScoreLab/$BOXSCORELAB_SHA/data.bin"
           curl -sSfL -o "$ext/salaries.json" "https://raw.githubusercontent.com/aderoa/BoxScoreLab/$BOXSCORELAB_SHA/salaries.json"
           curl -sSfL -o "$ext/rs-stats.csv" "https://raw.githubusercontent.com/jsierrahoopshype/nba-player-data/$PLAYER_DATA_SHA/data/stats/rs-stats.csv"
-          python data/bdl-history/compare.py --ext "$ext" --dump "$RUNNER_TEMP"   # DEV-ONLY dump
-          python data/bdl-history/diag.py "$RUNNER_TEMP/ctx.pkl"   # DEV-ONLY
+          python data/bdl-history/compare.py --ext "$ext"
 
       - name: Commit ONLY the report and the maps (key-guarded)
         id: commit

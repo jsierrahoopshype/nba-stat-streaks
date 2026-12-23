@@ -312,7 +312,6 @@ def main():
     ap.add_argument("--ext", required=True)
     ap.add_argument("--from", dest="a", type=int, default=FIRST)
     ap.add_argument("--to", dest="b", type=int, default=LAST)
-    ap.add_argument("--dump", default="", help="local runs only: folder for intermediate tables")
     a = ap.parse_args()
     seasons = [y for y in range(a.a, a.b + 1) if os.path.exists(os.path.join(RAW, f"stats-{y - 1}.jsonl.gz"))]
 
@@ -391,10 +390,6 @@ def main():
                bdl_teams=read_jsonl("teams"))
     import report
     report.build(ctx)
-    if a.dump:
-        import pickle
-        with open(os.path.join(a.dump, "ctx.pkl"), "wb") as f:
-            pickle.dump(ctx, f)
     return 0
 
 

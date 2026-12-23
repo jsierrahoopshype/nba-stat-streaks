@@ -138,7 +138,8 @@ def games_table(c):
     box = set(S.loc[S.has_line, "gid"])
     G = G.copy()
     G["box"] = G.gid.isin(box)
-    seen = set(S.loc[M.ri, "gid"])
+    n_in = S.loc[M.ri, "gid"].value_counts()
+    seen = set(n_in.index[n_in >= 5])                    # one stray pairing is not a game
     G["in_d"] = G.gid.isin(seen)
     G["po"] = np.where(G.sy <= 2024, np.where(G.kind == "PO", "PO", "RS"), "all")
     pair = lambda x, y: x + "-" + y if x < y else y + "-" + x
@@ -315,6 +316,24 @@ def season_totals(c):
         o["near"] = (int(((big.t_pts - big.pts).abs() <= .01 * big.t_pts).sum()), len(big))
         out[sy] = o
     return out, j
+
+
+def databin_totals(c):
+    """data.bin's own regular-season totals against the official ones, by decade (it stops tagging playoffs after 2023-24)."""
+    D, rs = c["D"], c["rs"]
+    st = ["pts", "reb", "ast", "stl", "blk"]
+    g = D[(D.po == "RS") & ~D.index.isin(c["empty_rows"])].groupby(["nn", "sy", "F"])[st].sum()
+    j = rs.join(g, how="inner").reset_index()
+    j["era"] = pd.cut(j.sy, [1946, 1960, 1973, 1985, 1995, 2005, 2015, 2024])
+    rows = []
+    for e, x in j.groupby("era", observed=True):
+        r = [f"{lab(int(x.sy.min()))} to {lab(int(x.sy.max()))}", f"{len(x):,}"]
+        for s in st:
+            y = x[x.sy >= STATS[s][2]]
+            t = y["t_" + s]
+            r += ["-", "-"] if not len(y) or t.sum() == 0 else [pct(int((t == y[s]).sum()), int(t.notna().sum()), 1), f"{100 * (y[s].sum() / t.sum() - 1):+.0f}%"]
+        rows.append(r)
+    return rows
 
 
 def table(head, rows):
