@@ -124,7 +124,7 @@ def settle(c):
                        np.where(clash, "history and score disagree", np.where(e_t > 0, "season total",
                                 np.where(third, "history has a third number", "nothing to check with"))))
         if st == "pts":
-            how = np.where(e_z, "whole team on 0 points in data.bin", how)
+            how = np.where(e_z, "data.bin has the whole team on 0 points", how)
         out[st] = pd.DataFrame(dict(base, a=a, b=b, h=h, rec=rec, ok=ok & rec, blank=blank & rec, mism=mism,
                                     zero_blank=zero_blank & rec, side=np.where(mism, res, 0), how=how,
                                     h_zero=(h == 0) & ~hb_ * 0 == 0))

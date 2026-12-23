@@ -262,7 +262,7 @@ def pair_rows(L, R, base):
                   ["pts", "m"], ["pts", "ftm"], ["reb", "m"], ["pts"], None):
         k = base + (extra or [])
         l, r = L.dropna(subset=k), R.dropna(subset=k)
-        if extra == ["reb", "m"]:            # data.bin's old rebounds and minutes are estimates
+        if extra and {"reb", "m"} & set(extra):  # data.bin's rebounds and minutes are estimates before 1985-86
             l, r = l[l.sy >= 1986], r[r.sy >= 1986]
         if extra is None:                    # leftovers: in order, only if equally many on both sides
             cl, cr = l.groupby(base).size().rename("cl"), r.groupby(base).size().rename("cr")
@@ -338,7 +338,10 @@ def main():
     S["m"] = np.floor(S.sec / 60)
     H["m"] = np.floor(H.sec / 60)
     H["ftm"] = np.nan
-    S = S.reset_index(drop=True)
+    # Date order: when a player had the same points twice against a team, first goes with first
+    # (data.bin lists each player's games in date order).
+    S = S.sort_values(["date", "gid"], kind="stable").reset_index(drop=True)
+    H = H.sort_values("date", kind="stable").reset_index(drop=True)
 
     # data.bin marks playoffs only through 2023-24; its last two seasons mix them in untagged.
     D["po"] = np.where(D.sy <= 2024, np.where(D.ty > 0, "PO", "RS"), "all")
@@ -364,6 +367,8 @@ def main():
     S["npid"] = S.npid.astype("Float64").astype("Int64")
     base = ["sy", "F", "op", "po", "who"]
     L = D[D.bpid.notna()].assign(who=lambda x: x.bpid)
+    # In the 1948-1950 Finals data.bin has the points one column over (0 points, points under FGM).
+    L["pts"] = np.where((L.sy <= 1953) & (L.pts == 0) & (L.fgm > 0), L.fgm, L.pts)
     # (Cup finals stay in here: data.bin wrongly has the 2025-26 one.)
     R = S[S.has_line].assign(who=lambda x: x.pid.astype("Int64"))   # incl. 0:00 lines
     # played lines first; 0:00 lines only for what is left

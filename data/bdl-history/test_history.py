@@ -59,6 +59,14 @@ def test_pair_rows():
     assert m == {1: 0}                                  # missing games stay unpaired
 
 
+def test_pair_rows_ignores_old_estimates():
+    base = ["sy", "F", "op", "po", "who"]
+    # same points twice against one team; the estimated rebounds would cross them over
+    L = pd.DataFrame(rows((7, "A"), 1964, "BOS", "NYK", [(6, 9, 20), (6, 3, 30)]))
+    R_ = pd.DataFrame(rows((7, "A"), 1964, "BOS", "NYK", [(6, 3, 30), (6, 9, 20)]))
+    assert dict(C.pair_rows(L, R_, base).itertuples(index=False)) == {0: 0, 1: 1}
+
+
 def test_blank_box_score():
     X = pd.DataFrame(dict(gid=[1, 1, 2, 2], F=["A"] * 4, reb=[0, 0, 0, 7], stl=[0, 0, 0, 0], blk=[0, 0, 0, 1]))
     assert list(R.team_blank(X, ["gid", "F"], "reb")) == [True, True, False, False]

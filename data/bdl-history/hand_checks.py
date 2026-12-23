@@ -76,7 +76,8 @@ SUMMARY = """## The short version
 ### Other data.bin mistakes found
 
 - Two Brandon Williamses in one, as you knew. Also four Matt Guokas Sr. games filed under his son.
-- The 1950 Finals are in there twice, the second time with every player on 0 points. The 1948 and 1949 Finals have the games but show 0 points for everyone. George Mikan and Joe Fulks lose points per game because of it.
+- The 1948 and 1949 Finals show 0 points for everyone, because the numbers sit one column over (points under field goals). The 1950 Finals are in there twice: once right, once with the same slip. George Mikan and Joe Fulks lose points per game because of it.
+- Old shot attempts are not real: before the 1980s, field-goal attempts follow a formula from field goals made. Free-throw attempts are often missing before 1963-64, and three-point attempts are mostly missing from 1979-80 to 1984-85.
 - Eight division tie-break games from 1948 to 1957 are missing.
 - In 2024-25 and 2025-26, playoff and play-in games are not marked as such, and the 2025-26 Cup final is counted as a normal game.
 
