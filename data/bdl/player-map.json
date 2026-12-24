@@ -965,6 +965,13 @@
   "name": "Jayson Kent",
   "nba_id": 1643257
  },
+ "1080636470": {
+  "bdl_name": "Tyreke Key",
+  "first_seen": "2026-12-23",
+  "how": "name",
+  "name": "Tyreke Key",
+  "nba_id": 1642615
+ },
  "1091338860": {
   "bdl_name": "Darius Acuff Jr.",
   "first_seen": "2026-10-21",
@@ -1335,6 +1342,13 @@
   "how": "name",
   "name": "Ernest Udeh Jr.",
   "nba_id": 1643640
+ },
+ "1092195008": {
+  "bdl_name": "Quadir Copeland",
+  "first_seen": "2026-12-23",
+  "how": "name",
+  "name": "Quadir Copeland",
+  "nba_id": 1643595
  },
  "1092199652": {
   "bdl_name": "Nate Bittle",
@@ -3106,6 +3120,13 @@
   "how": "name",
   "name": "Jaylen Clark",
   "nba_id": 1641740
+ },
+ "56677857": {
+  "bdl_name": "Julian Phillips",
+  "first_seen": "2026-12-23",
+  "how": "name",
+  "name": "Julian Phillips",
+  "nba_id": 1641763
  },
  "56677858": {
   "bdl_name": "Brandin Podziemski",

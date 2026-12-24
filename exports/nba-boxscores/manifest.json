@@ -4,20 +4,20 @@
  "seasons": {
   "2027": {
    "boxscores": "https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/2027/boxscores.ndjson",
-   "games": 437,
+   "games": 452,
    "games_file": "https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/data/2027/games.ndjson",
    "left_out": {
-    "dnp_lines_left_out": 4310,
+    "dnp_lines_left_out": 4494,
     "no_nba_game_id": 0,
     "player_lines_left_out": 0,
     "players_without_nba_id": 0,
     "postseason_games_left_out": 0
    },
-   "player_lines": 9613,
-   "players": 501,
+   "player_lines": 9956,
+   "players": 504,
    "plus_minus": "from Ball Don't Lie",
    "season": "2026-27",
-   "through": "2026-12-22"
+   "through": "2026-12-23"
   }
  }
 }
