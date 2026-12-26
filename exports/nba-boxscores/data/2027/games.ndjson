@@ -450,3 +450,8 @@
 {"gameId":"0022600435","date":"2026-12-23","sy":2027,"home":"LAL","away":"DEN","homeScore":110,"awayScore":132}
 {"gameId":"0022600436","date":"2026-12-23","sy":2027,"home":"SAC","away":"DAL","homeScore":111,"awayScore":117}
 {"gameId":"0022600437","date":"2026-12-23","sy":2027,"home":"LAC","away":"GSW","homeScore":114,"awayScore":109}
+{"gameId":"0022600010","date":"2026-12-25","sy":2027,"home":"NYK","away":"SAS","homeScore":91,"awayScore":93}
+{"gameId":"0022600011","date":"2026-12-25","sy":2027,"home":"BOS","away":"MIA","homeScore":131,"awayScore":85}
+{"gameId":"0022600012","date":"2026-12-25","sy":2027,"home":"LAL","away":"PHI","homeScore":104,"awayScore":126}
+{"gameId":"0022600013","date":"2026-12-25","sy":2027,"home":"MIN","away":"OKC","homeScore":107,"awayScore":114}
+{"gameId":"0022600014","date":"2026-12-25","sy":2027,"home":"GSW","away":"DEN","homeScore":108,"awayScore":116}
