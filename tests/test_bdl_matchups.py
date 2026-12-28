@@ -128,6 +128,28 @@ class Update(unittest.TestCase):
             self.assertEqual([len(got["rows"][k]) for k in "126"], [70, 70, 70])
             self.assertEqual(len(got["rows"]["5"]), 10)
 
+    def test_a_real_smaller_correction_gets_in_after_three_days(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as out, mock.patch.object(M, "CACHE_DIR", d):
+            c = cache()
+            M.update(FakeApi(c["games"], c["rows"]), 2026, False, datetime.date(2026, 12, 24))
+            size = []
+            for day in (25, 26, 27, 28):
+                got = M.update(FakeApi(c["games"], {"1": [], "2": rows(62)}), 2026, True, datetime.date(2026, 12, day))
+                size.append(len(got["rows"]["2"]))
+                if day == 26:
+                    m = M.export(got, 2026, PMAP, GMAP, out)
+                    self.assertEqual([(h["id"], h["newest_answer_rows"]) for h in m["held"] if h["id"] in "12"], [("1", 0), ("2", 62)])
+            self.assertEqual(size, [70, 70, 70, 62])
+            self.assertEqual(len(got["rows"]["1"]), 70)         # an empty answer never gets in
+            self.assertNotIn("2", got["held"])
+
+    def test_play_in_games_are_looked_up_from_april(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(M, "CACHE_DIR", d):
+            c = cache()
+            games = {k: g for k, g in c["games"].items() if not g["post"]}
+            self.assertEqual(M.update(FakeApi(games, c["rows"]), 2026, False, datetime.date(2027, 3, 31))["playin"], [])
+            self.assertEqual(M.update(FakeApi(games, c["rows"]), 2026, False, datetime.date(2027, 4, 14))["playin"], ["7"])
+
     def test_an_incomplete_game_is_asked_for_again(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(M, "CACHE_DIR", d):
             c = cache()

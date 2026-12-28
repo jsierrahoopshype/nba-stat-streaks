@@ -62,6 +62,7 @@ CUTOFF = {2026: "2026-12-21"}
 # (2024-25 to 2026-27) is 84 rows and 404 possessions.
 MIN_ROWS, MIN_POSS = 60, 300
 KEEP = 0.9
+HOLD_DAYS = 3                   # the same smaller answer this long is a correction
 BATCH = 8                      # games per request series
 WORKERS = 4
 MAX_PER_MIN = 200              # the plan allows 600; Stat Streaks uses the same key
@@ -225,11 +226,25 @@ def update(api, season, full, today):
     ask = {k for k in count if full or short(cache["rows"].get(k) or []) or cache["games"][k]["date"] >= since}
     print("%s: %d finished games count; asking for %d" % (S.season_label(season), len(count), len(ask)), flush=True)
     got = pull_matchups(api, ask) if ask else {}
-    # An empty or cut-off answer never replaces good rows.
-    kept = [k for k, r in got.items() if cut_off(r, cache["rows"].get(k) or [])]
-    if kept:
-        print("  kept the last good rows of %d game(s) whose new answer was cut off: %s" % (len(kept), ", ".join(kept)))
-    cache["rows"].update({k: r for k, r in got.items() if k not in kept})
+    # An empty or cut-off answer never replaces good rows. The same smaller answer again after
+    # HOLD_DAYS is a real correction; an empty one never is. The manifest lists what is held.
+    held, was = cache.setdefault("held", {}), {}
+    for k in sorted(ask, key=int):
+        old, new = cache["rows"].get(k) or [], got.get(k) or []
+        was[k] = held.pop(k, None)
+        if not old or (new and not cut_off(new, old)):
+            continue
+        size = [len(new), round(sum(r[2] for r in new), 1)]
+        since_day = was[k][0] if was[k] and was[k][1:] == size else today.isoformat()
+        waited = (today - datetime.date.fromisoformat(since_day)).days
+        if not short(new) and waited >= HOLD_DAYS:
+            continue
+        held[k] = [since_day] + size
+        got.pop(k, None)
+    if held:
+        print("  kept the last good rows of %d game(s) with an empty or cut-off answer: %s" % (len(held), ", ".join(held)))
+    cache["rows"].update(got)
+    cache["held"] = {k: v for k, v in held.items() if k in count}
     cache["rows"] = {k: v for k, v in cache["rows"].items() if k in count}
     ids = {str(x) for rows in cache["rows"].values() for r in rows for x in r[:2]}
     new = {int(x) for x in ids if x not in cache["players"]}
@@ -276,7 +291,7 @@ def export(cache, season, pmap, gmap, out_dir=OUT_DIR):
     label, cutoff = S.season_label(season), CUTOFF.get(season)
     ids = {k: int(v["nba_id"]) for k, v in pmap.items()}
     parts = {"until": {}, "after": {}, "po": {}}
-    games, waiting, out = [], [], []
+    games, waiting, out, held = [], [], [], []
     for gid, g in sorted(cache["games"].items(), key=lambda kv: (kv[1]["date"], int(kv[0]))):
         if not is_final(g):
             continue
@@ -300,6 +315,8 @@ def export(cache, season, pmap, gmap, out_dir=OUT_DIR):
         part = "po" if g["post"] else "until" if cutoff and g["date"] <= cutoff else "after"
         parts[part][gid] = rows
         games.append(dict(row, part=part, rows=len(rows)))
+        if gid in (cache.get("held") or {}):
+            held.append(dict(row, rows=len(rows), newest_answer_rows=cache["held"][gid][1]))
     if not games:
         return None
     d = os.path.join(out_dir, label)
@@ -320,7 +337,7 @@ def export(cache, season, pmap, gmap, out_dir=OUT_DIR):
         "about": "Who guarded whom: season totals per pair (offensive player, defender) in NBA.com ids, "
                  "for hoopsmatic.com/matchups/. Added up from Ball Don't Lie by bdl_matchups.py.",
         "season": label, "cutoff": cutoff, "through": max(g["date"] for g in games),
-        "games_counted": len(games), "games": games, "waiting": waiting, "left_out": out, "files": files,
+        "games_counted": len(games), "games": games, "waiting": waiting, "left_out": out, "held": held, "files": files,
     }
     write(os.path.join(d, "manifest.json"), json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
     return manifest
@@ -354,6 +371,8 @@ def main(argv=None):
     lines = ["%s: %d games counted, through %s" % (m["season"], m["games_counted"], m["through"])]
     lines += ["waiting: %s %s (%s)" % (w["date"], w["game"], w["why"]) for w in m["waiting"]]
     lines += ["left out: %s %s (%s)" % (w["date"], w["game"], w["why"]) for w in m["left_out"]]
+    lines += ["held, newest answer too small (%d rows, not %d): %s %s" % (h["newest_answer_rows"], h["rows"], h["date"], h["game"])
+              for h in m["held"]]
     print("\n".join(lines), flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
