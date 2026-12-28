@@ -1,0 +1,29 @@
+name: Matchups BDL test (step 1)
+on:
+  push:
+    branches: [claude/lucid-albattani-ux9r3p]
+    paths: [.github/workflows/matchups-test.yml]
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pull and add up
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/matchups_test_pull.py
+      - name: Key guard
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: matchups-test
+          path: data/matchups-cache/test/
+          retention-days: 1
