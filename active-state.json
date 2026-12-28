@@ -1,7 +1,7 @@
 {
  "season": "2026-27",
  "current_season_year": 2026,
- "data_through": "2026-12-26",
+ "data_through": "2026-12-27",
  "floors": {
   "pts10": 10,
   "pts20": 5,
@@ -24,7 +24,7 @@
   "p20r10": 3,
   "p30r5a5": 3
  },
- "count": 205,
+ "count": 219,
  "streaks": [
   {
    "personId": 201142,
@@ -33,8 +33,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 390,
-   "last_date": "2026-12-23",
+   "length": 391,
+   "last_date": "2026-12-27",
    "started": "2021-04-25",
    "team": "Houston"
   },
@@ -45,8 +45,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 358,
-   "last_date": "2026-12-23",
+   "length": 359,
+   "last_date": "2026-12-27",
    "started": "2021-04-25",
    "team": "Houston"
   },
@@ -225,8 +225,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 95,
-   "last_date": "2026-12-25",
+   "length": 96,
+   "last_date": "2026-12-27",
    "started": "2025-03-08",
    "team": "LA Lakers"
   },
@@ -261,8 +261,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 68,
-   "last_date": "2026-12-25",
+   "length": 69,
+   "last_date": "2026-12-27",
    "started": "2026-01-27",
    "team": "Philadelphia"
   },
@@ -273,8 +273,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 64,
-   "last_date": "2026-12-25",
+   "length": 65,
+   "last_date": "2026-12-27",
    "started": "2026-03-08",
    "team": "New York"
   },
@@ -285,8 +285,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 60,
-   "last_date": "2026-12-25",
+   "length": 61,
+   "last_date": "2026-12-27",
    "started": "2026-01-30",
    "team": "New York"
   },
@@ -321,8 +321,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 57,
-   "last_date": "2026-12-25",
+   "length": 58,
+   "last_date": "2026-12-27",
    "started": "2026-01-27",
    "team": "Philadelphia"
   },
@@ -333,8 +333,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 53,
-   "last_date": "2026-12-23",
+   "length": 54,
+   "last_date": "2026-12-27",
    "started": "2026-03-30",
    "team": "Cleveland"
   },
@@ -369,8 +369,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 48,
-   "last_date": "2026-12-25",
+   "length": 49,
+   "last_date": "2026-12-27",
    "started": "2025-12-27",
    "team": "Miami"
   },
@@ -381,8 +381,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 48,
-   "last_date": "2026-12-25",
+   "length": 49,
+   "last_date": "2026-12-27",
    "started": "2025-12-27",
    "team": "Miami"
   },
@@ -393,8 +393,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 47,
-   "last_date": "2026-12-25",
+   "length": 48,
+   "last_date": "2026-12-27",
    "started": "2026-03-18",
    "team": "Denver"
   },
@@ -405,8 +405,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 45,
-   "last_date": "2026-12-25",
+   "length": 46,
+   "last_date": "2026-12-27",
    "started": "2026-03-08",
    "team": "New York"
   },
@@ -465,10 +465,22 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 41,
-   "last_date": "2026-12-25",
+   "length": 42,
+   "last_date": "2026-12-27",
    "started": "2026-03-18",
    "team": "Denver"
+  },
+  {
+   "personId": 203944,
+   "player": "Julius Randle",
+   "slug": "julius-randle-203944",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 39,
+   "last_date": "2026-12-27",
+   "started": "2026-03-25",
+   "team": "Brooklyn"
   },
   {
    "personId": 203954,
@@ -483,28 +495,40 @@
    "team": "Philadelphia"
   },
   {
-   "personId": 203944,
-   "player": "Julius Randle",
-   "slug": "julius-randle-203944",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 38,
-   "last_date": "2026-12-26",
-   "started": "2026-03-25",
-   "team": "Brooklyn"
-  },
-  {
    "personId": 1628378,
    "player": "Donovan Mitchell",
    "slug": "donovan-mitchell-1628378",
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 35,
-   "last_date": "2026-12-23",
+   "length": 36,
+   "last_date": "2026-12-27",
    "started": "2026-03-30",
    "team": "Cleveland"
+  },
+  {
+   "personId": 1626157,
+   "player": "Karl-Anthony Towns",
+   "slug": "karl-anthony-towns-1626157",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "regular",
+   "length": 34,
+   "last_date": "2026-12-27",
+   "started": "2026-04-01",
+   "team": "New York"
+  },
+  {
+   "personId": 1626157,
+   "player": "Karl-Anthony Towns",
+   "slug": "karl-anthony-towns-1626157",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "regular",
+   "length": 34,
+   "last_date": "2026-12-27",
+   "started": "2026-04-01",
+   "team": "New York"
   },
   {
    "personId": 1629660,
@@ -519,30 +543,6 @@
    "team": "Memphis"
   },
   {
-   "personId": 1626157,
-   "player": "Karl-Anthony Towns",
-   "slug": "karl-anthony-towns-1626157",
-   "type": "reb10",
-   "label": "10+ rebounds",
-   "scope": "regular",
-   "length": 33,
-   "last_date": "2026-12-25",
-   "started": "2026-04-01",
-   "team": "New York"
-  },
-  {
-   "personId": 1626157,
-   "player": "Karl-Anthony Towns",
-   "slug": "karl-anthony-towns-1626157",
-   "type": "dd",
-   "label": "Double-double",
-   "scope": "regular",
-   "length": 33,
-   "last_date": "2026-12-25",
-   "started": "2026-04-01",
-   "team": "New York"
-  },
-  {
    "personId": 1630532,
    "player": "Franz Wagner",
    "slug": "franz-wagner-1630532",
@@ -561,8 +561,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 31,
-   "last_date": "2026-12-26",
+   "length": 32,
+   "last_date": "2026-12-27",
    "started": "2026-10-21",
    "team": "Brooklyn"
   },
@@ -573,9 +573,57 @@
    "type": "reb10",
    "label": "10+ rebounds",
    "scope": "combined",
-   "length": 31,
-   "last_date": "2026-12-25",
+   "length": 32,
+   "last_date": "2026-12-27",
    "started": "2026-06-10",
+   "team": "New York"
+  },
+  {
+   "personId": 1643411,
+   "player": "Darius Acuff Jr.",
+   "slug": "darius-acuff-jr-1643411",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 30,
+   "last_date": "2026-12-27",
+   "started": "2026-10-21",
+   "team": "Sacramento"
+  },
+  {
+   "personId": 1626157,
+   "player": "Karl-Anthony Towns",
+   "slug": "karl-anthony-towns-1626157",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 30,
+   "last_date": "2026-12-27",
+   "started": "2026-10-20",
+   "team": "New York"
+  },
+  {
+   "personId": 1643411,
+   "player": "Darius Acuff Jr.",
+   "slug": "darius-acuff-jr-1643411",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 30,
+   "last_date": "2026-12-27",
+   "started": "2026-10-21",
+   "team": "Sacramento"
+  },
+  {
+   "personId": 1626157,
+   "player": "Karl-Anthony Towns",
+   "slug": "karl-anthony-towns-1626157",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "combined",
+   "length": 30,
+   "last_date": "2026-12-27",
+   "started": "2026-10-20",
    "team": "New York"
   },
   {
@@ -591,18 +639,6 @@
    "team": "Orlando"
   },
   {
-   "personId": 1643411,
-   "player": "Darius Acuff Jr.",
-   "slug": "darius-acuff-jr-1643411",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 29,
-   "last_date": "2026-12-23",
-   "started": "2026-10-21",
-   "team": "Sacramento"
-  },
-  {
    "personId": 1630178,
    "player": "Tyrese Maxey",
    "slug": "tyrese-maxey-1630178",
@@ -615,88 +651,76 @@
    "team": "Philadelphia"
   },
   {
-   "personId": 1626157,
-   "player": "Karl-Anthony Towns",
-   "slug": "karl-anthony-towns-1626157",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 29,
-   "last_date": "2026-12-25",
-   "started": "2026-10-20",
-   "team": "New York"
-  },
-  {
-   "personId": 1643411,
-   "player": "Darius Acuff Jr.",
-   "slug": "darius-acuff-jr-1643411",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 29,
-   "last_date": "2026-12-23",
-   "started": "2026-10-21",
-   "team": "Sacramento"
-  },
-  {
-   "personId": 1626157,
-   "player": "Karl-Anthony Towns",
-   "slug": "karl-anthony-towns-1626157",
-   "type": "dd",
-   "label": "Double-double",
-   "scope": "combined",
-   "length": 29,
-   "last_date": "2026-12-25",
-   "started": "2026-10-20",
-   "team": "New York"
-  },
-  {
-   "personId": 1626164,
-   "player": "Devin Booker",
-   "slug": "devin-booker-1626164",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 28,
-   "last_date": "2026-12-26",
-   "started": "2026-10-30",
-   "team": "Phoenix"
-  },
-  {
-   "personId": 1628983,
-   "player": "Shai Gilgeous-Alexander",
-   "slug": "shai-gilgeous-alexander-1628983",
-   "type": "pts20",
-   "label": "20+ points",
-   "scope": "regular",
-   "length": 28,
-   "last_date": "2026-12-25",
-   "started": "2026-10-25",
-   "team": "Oklahoma City"
-  },
-  {
-   "personId": 1626164,
-   "player": "Devin Booker",
-   "slug": "devin-booker-1626164",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 28,
-   "last_date": "2026-12-26",
-   "started": "2026-10-30",
-   "team": "Phoenix"
-  },
-  {
    "personId": 1630559,
    "player": "Austin Reaves",
    "slug": "austin-reaves-1630559",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 28,
-   "last_date": "2026-12-25",
+   "length": 29,
+   "last_date": "2026-12-27",
    "started": "2026-05-07",
    "team": "LA Lakers"
+  },
+  {
+   "personId": 1626164,
+   "player": "Devin Booker",
+   "slug": "devin-booker-1626164",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 28,
+   "last_date": "2026-12-26",
+   "started": "2026-10-30",
+   "team": "Phoenix"
+  },
+  {
+   "personId": 1627750,
+   "player": "Jamal Murray",
+   "slug": "jamal-murray-1627750",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 28,
+   "last_date": "2026-12-27",
+   "started": "2026-10-24",
+   "team": "Denver"
+  },
+  {
+   "personId": 1628983,
+   "player": "Shai Gilgeous-Alexander",
+   "slug": "shai-gilgeous-alexander-1628983",
+   "type": "pts20",
+   "label": "20+ points",
+   "scope": "regular",
+   "length": 28,
+   "last_date": "2026-12-25",
+   "started": "2026-10-25",
+   "team": "Oklahoma City"
+  },
+  {
+   "personId": 1626164,
+   "player": "Devin Booker",
+   "slug": "devin-booker-1626164",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 28,
+   "last_date": "2026-12-26",
+   "started": "2026-10-30",
+   "team": "Phoenix"
+  },
+  {
+   "personId": 1627750,
+   "player": "Jamal Murray",
+   "slug": "jamal-murray-1627750",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 28,
+   "last_date": "2026-12-27",
+   "started": "2026-10-24",
+   "team": "Denver"
   },
   {
    "personId": 1628983,
@@ -711,28 +735,16 @@
    "team": "Oklahoma City"
   },
   {
-   "personId": 1627750,
-   "player": "Jamal Murray",
-   "slug": "jamal-murray-1627750",
+   "personId": 203076,
+   "player": "Anthony Davis",
+   "slug": "anthony-davis-203076",
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 27,
-   "last_date": "2026-12-25",
+   "length": 25,
+   "last_date": "2026-12-27",
    "started": "2026-10-24",
-   "team": "Denver"
-  },
-  {
-   "personId": 1627750,
-   "player": "Jamal Murray",
-   "slug": "jamal-murray-1627750",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 27,
-   "last_date": "2026-12-25",
-   "started": "2026-10-24",
-   "team": "Denver"
+   "team": "Washington"
   },
   {
    "personId": 1629029,
@@ -759,6 +771,18 @@
    "team": "Denver"
   },
   {
+   "personId": 203076,
+   "player": "Anthony Davis",
+   "slug": "anthony-davis-203076",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 25,
+   "last_date": "2026-12-27",
+   "started": "2026-10-24",
+   "team": "Washington"
+  },
+  {
    "personId": 1629029,
    "player": "Luka Doncic",
    "slug": "luka-doncic-1629029",
@@ -771,16 +795,16 @@
    "team": "LA Lakers"
   },
   {
-   "personId": 203076,
-   "player": "Anthony Davis",
-   "slug": "anthony-davis-203076",
+   "personId": 1629630,
+   "player": "Ja Morant",
+   "slug": "ja-morant-1629630",
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
    "length": 24,
-   "last_date": "2026-12-22",
-   "started": "2026-10-24",
-   "team": "Washington"
+   "last_date": "2026-12-27",
+   "started": "2025-12-12",
+   "team": "Portland"
   },
   {
    "personId": 1628384,
@@ -795,64 +819,52 @@
    "team": "New York"
   },
   {
-   "personId": 203076,
-   "player": "Anthony Davis",
-   "slug": "anthony-davis-203076",
+   "personId": 1629630,
+   "player": "Ja Morant",
+   "slug": "ja-morant-1629630",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 24,
-   "last_date": "2026-12-22",
-   "started": "2026-10-24",
+   "last_date": "2026-12-27",
+   "started": "2025-12-12",
+   "team": "Portland"
+  },
+  {
+   "personId": 1626181,
+   "player": "Norman Powell",
+   "slug": "norman-powell-1626181",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 22,
+   "last_date": "2026-12-26",
+   "started": "2026-04-12",
+   "team": "Chicago"
+  },
+  {
+   "personId": 1626181,
+   "player": "Norman Powell",
+   "slug": "norman-powell-1626181",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "combined",
+   "length": 22,
+   "last_date": "2026-12-26",
+   "started": "2026-04-12",
+   "team": "Chicago"
+  },
+  {
+   "personId": 1643407,
+   "player": "AJ Dybantsa",
+   "slug": "aj-dybantsa-1643407",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 20,
+   "last_date": "2026-12-27",
+   "started": "2026-11-15",
    "team": "Washington"
-  },
-  {
-   "personId": 1629630,
-   "player": "Ja Morant",
-   "slug": "ja-morant-1629630",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 23,
-   "last_date": "2026-12-26",
-   "started": "2025-12-12",
-   "team": "Portland"
-  },
-  {
-   "personId": 1629630,
-   "player": "Ja Morant",
-   "slug": "ja-morant-1629630",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 23,
-   "last_date": "2026-12-26",
-   "started": "2025-12-12",
-   "team": "Portland"
-  },
-  {
-   "personId": 1626181,
-   "player": "Norman Powell",
-   "slug": "norman-powell-1626181",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 22,
-   "last_date": "2026-12-26",
-   "started": "2026-04-12",
-   "team": "Chicago"
-  },
-  {
-   "personId": 1626181,
-   "player": "Norman Powell",
-   "slug": "norman-powell-1626181",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 22,
-   "last_date": "2026-12-26",
-   "started": "2026-04-12",
-   "team": "Chicago"
   },
   {
    "personId": 1630595,
@@ -872,21 +884,9 @@
    "slug": "aj-dybantsa-1643407",
    "type": "pts10",
    "label": "10+ points",
-   "scope": "regular",
-   "length": 19,
-   "last_date": "2026-12-26",
-   "started": "2026-11-15",
-   "team": "Washington"
-  },
-  {
-   "personId": 1643407,
-   "player": "AJ Dybantsa",
-   "slug": "aj-dybantsa-1643407",
-   "type": "pts10",
-   "label": "10+ points",
    "scope": "combined",
-   "length": 19,
-   "last_date": "2026-12-26",
+   "length": 20,
+   "last_date": "2026-12-27",
    "started": "2026-11-15",
    "team": "Washington"
   },
@@ -897,8 +897,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 18,
-   "last_date": "2026-12-26",
+   "length": 19,
+   "last_date": "2026-12-27",
    "started": "2026-11-16",
    "team": "Washington"
   },
@@ -909,8 +909,8 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 18,
-   "last_date": "2026-12-26",
+   "length": 19,
+   "last_date": "2026-12-27",
    "started": "2026-11-16",
    "team": "Washington"
   },
@@ -1023,6 +1023,18 @@
    "team": "Philadelphia"
   },
   {
+   "personId": 201935,
+   "player": "James Harden",
+   "slug": "james-harden-201935",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 16,
+   "last_date": "2026-12-27",
+   "started": "2026-11-18",
+   "team": "Cleveland"
+  },
+  {
    "personId": 2544,
    "player": "LeBron James",
    "slug": "lebron-james-2544",
@@ -1040,9 +1052,9 @@
    "slug": "james-harden-201935",
    "type": "pts10",
    "label": "10+ points",
-   "scope": "regular",
-   "length": 15,
-   "last_date": "2026-12-23",
+   "scope": "combined",
+   "length": 16,
+   "last_date": "2026-12-27",
    "started": "2026-11-18",
    "team": "Cleveland"
   },
@@ -1071,18 +1083,6 @@
    "team": "Orlando"
   },
   {
-   "personId": 201935,
-   "player": "James Harden",
-   "slug": "james-harden-201935",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 15,
-   "last_date": "2026-12-23",
-   "started": "2026-11-18",
-   "team": "Cleveland"
-  },
-  {
    "personId": 1630200,
    "player": "Tre Jones",
    "slug": "tre-jones-1630200",
@@ -1093,6 +1093,30 @@
    "last_date": "2026-12-26",
    "started": "2026-11-23",
    "team": "Chicago"
+  },
+  {
+   "personId": 203954,
+   "player": "Joel Embiid",
+   "slug": "joel-embiid-203954",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 14,
+   "last_date": "2026-12-27",
+   "started": "2026-11-08",
+   "team": "Philadelphia"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 14,
+   "last_date": "2026-12-27",
+   "started": "2026-11-20",
+   "team": "Houston"
   },
   {
    "personId": 1641705,
@@ -1112,9 +1136,9 @@
    "slug": "joel-embiid-203954",
    "type": "pts10",
    "label": "10+ points",
-   "scope": "regular",
-   "length": 13,
-   "last_date": "2026-12-17",
+   "scope": "combined",
+   "length": 14,
+   "last_date": "2026-12-27",
    "started": "2026-11-08",
    "team": "Philadelphia"
   },
@@ -1124,11 +1148,35 @@
    "slug": "alperen-sengun-1630578",
    "type": "pts10",
    "label": "10+ points",
-   "scope": "regular",
-   "length": 13,
-   "last_date": "2026-12-23",
+   "scope": "combined",
+   "length": 14,
+   "last_date": "2026-12-27",
    "started": "2026-11-20",
    "team": "Houston"
+  },
+  {
+   "personId": 1630217,
+   "player": "Desmond Bane",
+   "slug": "desmond-bane-1630217",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 13,
+   "last_date": "2026-12-27",
+   "started": "2026-11-29",
+   "team": "Orlando"
+  },
+  {
+   "personId": 1642285,
+   "player": "Cam Spencer",
+   "slug": "cam-spencer-1642285",
+   "type": "pts10",
+   "label": "10+ points",
+   "scope": "regular",
+   "length": 13,
+   "last_date": "2026-12-27",
+   "started": "2026-12-01",
+   "team": "Memphis"
   },
   {
    "personId": 1642843,
@@ -1155,28 +1203,28 @@
    "team": "Houston"
   },
   {
-   "personId": 203954,
-   "player": "Joel Embiid",
-   "slug": "joel-embiid-203954",
+   "personId": 1630217,
+   "player": "Desmond Bane",
+   "slug": "desmond-bane-1630217",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 13,
-   "last_date": "2026-12-17",
-   "started": "2026-11-08",
-   "team": "Philadelphia"
+   "last_date": "2026-12-27",
+   "started": "2026-11-29",
+   "team": "Orlando"
   },
   {
-   "personId": 1630578,
-   "player": "Alperen Sengun",
-   "slug": "alperen-sengun-1630578",
+   "personId": 1642285,
+   "player": "Cam Spencer",
+   "slug": "cam-spencer-1642285",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 13,
-   "last_date": "2026-12-23",
-   "started": "2026-11-20",
-   "team": "Houston"
+   "last_date": "2026-12-27",
+   "started": "2026-12-01",
+   "team": "Memphis"
   },
   {
    "personId": 1642843,
@@ -1203,28 +1251,40 @@
    "team": "Boston"
   },
   {
-   "personId": 1630217,
-   "player": "Desmond Bane",
-   "slug": "desmond-bane-1630217",
+   "personId": 1630163,
+   "player": "LaMelo Ball",
+   "slug": "lamelo-ball-1630163",
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
    "length": 12,
-   "last_date": "2026-12-26",
-   "started": "2026-11-29",
-   "team": "Orlando"
+   "last_date": "2026-12-27",
+   "started": "2026-11-17",
+   "team": "Minnesota"
   },
   {
-   "personId": 1642285,
-   "player": "Cam Spencer",
-   "slug": "cam-spencer-1642285",
+   "personId": 1642272,
+   "player": "Jared McCain",
+   "slug": "jared-mccain-1642272",
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
    "length": 12,
-   "last_date": "2026-12-26",
-   "started": "2026-12-01",
-   "team": "Memphis"
+   "last_date": "2026-12-27",
+   "started": "2026-11-30",
+   "team": "Oklahoma City"
+  },
+  {
+   "personId": 203999,
+   "player": "Nikola Jokic",
+   "slug": "nikola-jokic-203999",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 12,
+   "last_date": "2026-12-27",
+   "started": "2026-11-30",
+   "team": "Denver"
   },
   {
    "personId": 1630532,
@@ -1299,28 +1359,40 @@
    "team": "Boston"
   },
   {
-   "personId": 1630217,
-   "player": "Desmond Bane",
-   "slug": "desmond-bane-1630217",
+   "personId": 1630163,
+   "player": "LaMelo Ball",
+   "slug": "lamelo-ball-1630163",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 12,
-   "last_date": "2026-12-26",
-   "started": "2026-11-29",
-   "team": "Orlando"
+   "last_date": "2026-12-27",
+   "started": "2026-11-17",
+   "team": "Minnesota"
   },
   {
-   "personId": 1642285,
-   "player": "Cam Spencer",
-   "slug": "cam-spencer-1642285",
+   "personId": 1642272,
+   "player": "Jared McCain",
+   "slug": "jared-mccain-1642272",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 12,
-   "last_date": "2026-12-26",
-   "started": "2026-12-01",
-   "team": "Memphis"
+   "last_date": "2026-12-27",
+   "started": "2026-11-30",
+   "team": "Oklahoma City"
+  },
+  {
+   "personId": 203999,
+   "player": "Nikola Jokic",
+   "slug": "nikola-jokic-203999",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 12,
+   "last_date": "2026-12-27",
+   "started": "2026-11-30",
+   "team": "Denver"
   },
   {
    "personId": 1630532,
@@ -1335,42 +1407,6 @@
    "team": "Orlando"
   },
   {
-   "personId": 1630163,
-   "player": "LaMelo Ball",
-   "slug": "lamelo-ball-1630163",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 11,
-   "last_date": "2026-12-25",
-   "started": "2026-11-17",
-   "team": "Minnesota"
-  },
-  {
-   "personId": 1630530,
-   "player": "Trey Murphy III",
-   "slug": "trey-murphy-iii-1630530",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 11,
-   "last_date": "2026-12-26",
-   "started": "2026-11-27",
-   "team": "Brooklyn"
-  },
-  {
-   "personId": 1642272,
-   "player": "Jared McCain",
-   "slug": "jared-mccain-1642272",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "regular",
-   "length": 11,
-   "last_date": "2026-12-25",
-   "started": "2026-11-30",
-   "team": "Oklahoma City"
-  },
-  {
    "personId": 1642349,
    "player": "Ajay Mitchell",
    "slug": "ajay-mitchell-1642349",
@@ -1383,16 +1419,16 @@
    "team": "Oklahoma City"
   },
   {
-   "personId": 203999,
-   "player": "Nikola Jokic",
-   "slug": "nikola-jokic-203999",
-   "type": "ast5",
-   "label": "5+ assists",
+   "personId": 1643414,
+   "player": "Mikel Brown Jr.",
+   "slug": "mikel-brown-jr-1643414",
+   "type": "pts10",
+   "label": "10+ points",
    "scope": "regular",
    "length": 11,
-   "last_date": "2026-12-25",
-   "started": "2026-11-30",
-   "team": "Denver"
+   "last_date": "2026-12-27",
+   "started": "2026-12-02",
+   "team": "Brooklyn"
   },
   {
    "personId": 203999,
@@ -1407,42 +1443,6 @@
    "team": "Denver"
   },
   {
-   "personId": 1630163,
-   "player": "LaMelo Ball",
-   "slug": "lamelo-ball-1630163",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 11,
-   "last_date": "2026-12-25",
-   "started": "2026-11-17",
-   "team": "Minnesota"
-  },
-  {
-   "personId": 1630530,
-   "player": "Trey Murphy III",
-   "slug": "trey-murphy-iii-1630530",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 11,
-   "last_date": "2026-12-26",
-   "started": "2026-11-27",
-   "team": "Brooklyn"
-  },
-  {
-   "personId": 1642272,
-   "player": "Jared McCain",
-   "slug": "jared-mccain-1642272",
-   "type": "pts10",
-   "label": "10+ points",
-   "scope": "combined",
-   "length": 11,
-   "last_date": "2026-12-25",
-   "started": "2026-11-30",
-   "team": "Oklahoma City"
-  },
-  {
    "personId": 1642349,
    "player": "Ajay Mitchell",
    "slug": "ajay-mitchell-1642349",
@@ -1455,16 +1455,16 @@
    "team": "Oklahoma City"
   },
   {
-   "personId": 203999,
-   "player": "Nikola Jokic",
-   "slug": "nikola-jokic-203999",
-   "type": "ast5",
-   "label": "5+ assists",
+   "personId": 1643414,
+   "player": "Mikel Brown Jr.",
+   "slug": "mikel-brown-jr-1643414",
+   "type": "pts10",
+   "label": "10+ points",
    "scope": "combined",
    "length": 11,
-   "last_date": "2026-12-25",
-   "started": "2026-11-30",
-   "team": "Denver"
+   "last_date": "2026-12-27",
+   "started": "2026-12-02",
+   "team": "Brooklyn"
   },
   {
    "personId": 1630169,
@@ -1503,16 +1503,16 @@
    "team": "Orlando"
   },
   {
-   "personId": 1643414,
-   "player": "Mikel Brown Jr.",
-   "slug": "mikel-brown-jr-1643414",
+   "personId": 1642907,
+   "player": "Cedric Coward",
+   "slug": "cedric-coward-1642907",
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
    "length": 10,
-   "last_date": "2026-12-26",
-   "started": "2026-12-02",
-   "team": "Brooklyn"
+   "last_date": "2026-12-27",
+   "started": "2026-12-08",
+   "team": "Memphis"
   },
   {
    "personId": 1630217,
@@ -1551,28 +1551,16 @@
    "team": "Indiana"
   },
   {
-   "personId": 1643414,
-   "player": "Mikel Brown Jr.",
-   "slug": "mikel-brown-jr-1643414",
+   "personId": 1642907,
+   "player": "Cedric Coward",
+   "slug": "cedric-coward-1642907",
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
    "length": 10,
-   "last_date": "2026-12-26",
-   "started": "2026-12-02",
-   "team": "Brooklyn"
-  },
-  {
-   "personId": 1630578,
-   "player": "Alperen Sengun",
-   "slug": "alperen-sengun-1630578",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "regular",
-   "length": 9,
-   "last_date": "2026-12-23",
-   "started": "2026-11-30",
-   "team": "Houston"
+   "last_date": "2026-12-27",
+   "started": "2026-12-08",
+   "team": "Memphis"
   },
   {
    "personId": 1630595,
@@ -1587,16 +1575,16 @@
    "team": "Detroit"
   },
   {
-   "personId": 1630578,
-   "player": "Alperen Sengun",
-   "slug": "alperen-sengun-1630578",
+   "personId": 1643411,
+   "player": "Darius Acuff Jr.",
+   "slug": "darius-acuff-jr-1643411",
    "type": "ast5",
    "label": "5+ assists",
-   "scope": "combined",
+   "scope": "regular",
    "length": 9,
-   "last_date": "2026-12-23",
-   "started": "2026-11-30",
-   "team": "Houston"
+   "last_date": "2026-12-27",
+   "started": "2026-12-06",
+   "team": "Sacramento"
   },
   {
    "personId": 1630595,
@@ -1609,6 +1597,18 @@
    "last_date": "2026-11-22",
    "started": "2026-11-02",
    "team": "Detroit"
+  },
+  {
+   "personId": 1643411,
+   "player": "Darius Acuff Jr.",
+   "slug": "darius-acuff-jr-1643411",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 9,
+   "last_date": "2026-12-27",
+   "started": "2026-12-06",
+   "team": "Sacramento"
   },
   {
    "personId": 1626164,
@@ -1647,6 +1647,42 @@
    "team": "San Antonio"
   },
   {
+   "personId": 201935,
+   "player": "James Harden",
+   "slug": "james-harden-201935",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 8,
+   "last_date": "2026-12-27",
+   "started": "2026-12-12",
+   "team": "Cleveland"
+  },
+  {
+   "personId": 1629027,
+   "player": "Trae Young",
+   "slug": "trae-young-1629027",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 8,
+   "last_date": "2026-12-27",
+   "started": "2026-12-14",
+   "team": "Washington"
+  },
+  {
+   "personId": 1629614,
+   "player": "Andrew Nembhard",
+   "slug": "andrew-nembhard-1629614",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 8,
+   "last_date": "2026-12-27",
+   "started": "2026-12-13",
+   "team": "Indiana"
+  },
+  {
    "personId": 1630581,
    "player": "Josh Giddey",
    "slug": "josh-giddey-1630581",
@@ -1659,28 +1695,16 @@
    "team": "Chicago"
   },
   {
-   "personId": 1642264,
-   "player": "Stephon Castle",
-   "slug": "stephon-castle-1642264",
-   "type": "ast5",
-   "label": "5+ assists",
+   "personId": 1631117,
+   "player": "Walker Kessler",
+   "slug": "walker-kessler-1631117",
+   "type": "blk2",
+   "label": "2+ blocks",
    "scope": "regular",
    "length": 8,
-   "last_date": "2026-12-25",
-   "started": "2026-12-13",
-   "team": "San Antonio"
-  },
-  {
-   "personId": 1643411,
-   "player": "Darius Acuff Jr.",
-   "slug": "darius-acuff-jr-1643411",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "regular",
-   "length": 8,
-   "last_date": "2026-12-23",
-   "started": "2026-12-06",
-   "team": "Sacramento"
+   "last_date": "2026-12-27",
+   "started": "2026-12-14",
+   "team": "LA Lakers"
   },
   {
    "personId": 1641705,
@@ -1755,6 +1779,42 @@
    "team": "San Antonio"
   },
   {
+   "personId": 201935,
+   "player": "James Harden",
+   "slug": "james-harden-201935",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 8,
+   "last_date": "2026-12-27",
+   "started": "2026-12-12",
+   "team": "Cleveland"
+  },
+  {
+   "personId": 1629027,
+   "player": "Trae Young",
+   "slug": "trae-young-1629027",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 8,
+   "last_date": "2026-12-27",
+   "started": "2026-12-14",
+   "team": "Washington"
+  },
+  {
+   "personId": 1629614,
+   "player": "Andrew Nembhard",
+   "slug": "andrew-nembhard-1629614",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 8,
+   "last_date": "2026-12-27",
+   "started": "2026-12-13",
+   "team": "Indiana"
+  },
+  {
    "personId": 1630581,
    "player": "Josh Giddey",
    "slug": "josh-giddey-1630581",
@@ -1767,28 +1827,16 @@
    "team": "Chicago"
   },
   {
-   "personId": 1642264,
-   "player": "Stephon Castle",
-   "slug": "stephon-castle-1642264",
-   "type": "ast5",
-   "label": "5+ assists",
+   "personId": 1631117,
+   "player": "Walker Kessler",
+   "slug": "walker-kessler-1631117",
+   "type": "blk2",
+   "label": "2+ blocks",
    "scope": "combined",
    "length": 8,
-   "last_date": "2026-12-25",
-   "started": "2026-12-13",
-   "team": "San Antonio"
-  },
-  {
-   "personId": 1643411,
-   "player": "Darius Acuff Jr.",
-   "slug": "darius-acuff-jr-1643411",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "combined",
-   "length": 8,
-   "last_date": "2026-12-23",
-   "started": "2026-12-06",
-   "team": "Sacramento"
+   "last_date": "2026-12-27",
+   "started": "2026-12-14",
+   "team": "LA Lakers"
   },
   {
    "personId": 1641705,
@@ -1815,52 +1863,16 @@
    "team": "San Antonio"
   },
   {
-   "personId": 201935,
-   "player": "James Harden",
-   "slug": "james-harden-201935",
-   "type": "ast5",
-   "label": "5+ assists",
+   "personId": 1628374,
+   "player": "Lauri Markkanen",
+   "slug": "lauri-markkanen-1628374",
+   "type": "tpm3",
+   "label": "3+ threes",
    "scope": "regular",
    "length": 7,
-   "last_date": "2026-12-23",
-   "started": "2026-12-12",
-   "team": "Cleveland"
-  },
-  {
-   "personId": 1629027,
-   "player": "Trae Young",
-   "slug": "trae-young-1629027",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "regular",
-   "length": 7,
-   "last_date": "2026-12-26",
+   "last_date": "2026-12-27",
    "started": "2026-12-14",
-   "team": "Washington"
-  },
-  {
-   "personId": 1629614,
-   "player": "Andrew Nembhard",
-   "slug": "andrew-nembhard-1629614",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "regular",
-   "length": 7,
-   "last_date": "2026-12-26",
-   "started": "2026-12-13",
-   "team": "Indiana"
-  },
-  {
-   "personId": 1631117,
-   "player": "Walker Kessler",
-   "slug": "walker-kessler-1631117",
-   "type": "blk2",
-   "label": "2+ blocks",
-   "scope": "regular",
-   "length": 7,
-   "last_date": "2026-12-25",
-   "started": "2026-12-14",
-   "team": "LA Lakers"
+   "team": "Utah"
   },
   {
    "personId": 1630174,
@@ -1899,52 +1911,16 @@
    "team": "Oklahoma City"
   },
   {
-   "personId": 201935,
-   "player": "James Harden",
-   "slug": "james-harden-201935",
-   "type": "ast5",
-   "label": "5+ assists",
+   "personId": 1628374,
+   "player": "Lauri Markkanen",
+   "slug": "lauri-markkanen-1628374",
+   "type": "tpm3",
+   "label": "3+ threes",
    "scope": "combined",
    "length": 7,
-   "last_date": "2026-12-23",
-   "started": "2026-12-12",
-   "team": "Cleveland"
-  },
-  {
-   "personId": 1629027,
-   "player": "Trae Young",
-   "slug": "trae-young-1629027",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "combined",
-   "length": 7,
-   "last_date": "2026-12-26",
+   "last_date": "2026-12-27",
    "started": "2026-12-14",
-   "team": "Washington"
-  },
-  {
-   "personId": 1629614,
-   "player": "Andrew Nembhard",
-   "slug": "andrew-nembhard-1629614",
-   "type": "ast5",
-   "label": "5+ assists",
-   "scope": "combined",
-   "length": 7,
-   "last_date": "2026-12-26",
-   "started": "2026-12-13",
-   "team": "Indiana"
-  },
-  {
-   "personId": 1631117,
-   "player": "Walker Kessler",
-   "slug": "walker-kessler-1631117",
-   "type": "blk2",
-   "label": "2+ blocks",
-   "scope": "combined",
-   "length": 7,
-   "last_date": "2026-12-25",
-   "started": "2026-12-14",
-   "team": "LA Lakers"
+   "team": "Utah"
   },
   {
    "personId": 1630174,
@@ -1959,6 +1935,30 @@
    "team": "Indiana"
   },
   {
+   "personId": 203507,
+   "player": "Giannis Antetokounmpo",
+   "slug": "giannis-antetokounmpo-203507",
+   "type": "pts20",
+   "label": "20+ points",
+   "scope": "regular",
+   "length": 6,
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Miami"
+  },
+  {
+   "personId": 1630700,
+   "player": "Dyson Daniels",
+   "slug": "dyson-daniels-1630700",
+   "type": "stl2",
+   "label": "2+ steals",
+   "scope": "regular",
+   "length": 6,
+   "last_date": "2026-12-27",
+   "started": "2026-12-17",
+   "team": "Atlanta"
+  },
+  {
    "personId": 1626167,
    "player": "Myles Turner",
    "slug": "myles-turner-1626167",
@@ -1971,16 +1971,16 @@
    "team": "Milwaukee"
   },
   {
-   "personId": 1628374,
-   "player": "Lauri Markkanen",
-   "slug": "lauri-markkanen-1628374",
-   "type": "tpm3",
-   "label": "3+ threes",
+   "personId": 1642259,
+   "player": "Alex Sarr",
+   "slug": "alex-sarr-1642259",
+   "type": "blk2",
+   "label": "2+ blocks",
    "scope": "regular",
    "length": 6,
-   "last_date": "2026-12-26",
-   "started": "2026-12-14",
-   "team": "Utah"
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Washington"
   },
   {
    "personId": 1629029,
@@ -2007,6 +2007,30 @@
    "team": "Denver"
   },
   {
+   "personId": 203507,
+   "player": "Giannis Antetokounmpo",
+   "slug": "giannis-antetokounmpo-203507",
+   "type": "pts20",
+   "label": "20+ points",
+   "scope": "combined",
+   "length": 6,
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Miami"
+  },
+  {
+   "personId": 1630700,
+   "player": "Dyson Daniels",
+   "slug": "dyson-daniels-1630700",
+   "type": "stl2",
+   "label": "2+ steals",
+   "scope": "combined",
+   "length": 6,
+   "last_date": "2026-12-27",
+   "started": "2026-12-17",
+   "team": "Atlanta"
+  },
+  {
    "personId": 1626167,
    "player": "Myles Turner",
    "slug": "myles-turner-1626167",
@@ -2019,16 +2043,16 @@
    "team": "Milwaukee"
   },
   {
-   "personId": 1628374,
-   "player": "Lauri Markkanen",
-   "slug": "lauri-markkanen-1628374",
-   "type": "tpm3",
-   "label": "3+ threes",
+   "personId": 1642259,
+   "player": "Alex Sarr",
+   "slug": "alex-sarr-1642259",
+   "type": "blk2",
+   "label": "2+ blocks",
    "scope": "combined",
    "length": 6,
-   "last_date": "2026-12-26",
-   "started": "2026-12-14",
-   "team": "Utah"
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Washington"
   },
   {
    "personId": 1629029,
@@ -2043,16 +2067,28 @@
    "team": "LA Lakers"
   },
   {
-   "personId": 203507,
-   "player": "Giannis Antetokounmpo",
-   "slug": "giannis-antetokounmpo-203507",
+   "personId": 1628973,
+   "player": "Jalen Brunson",
+   "slug": "jalen-brunson-1628973",
    "type": "pts20",
    "label": "20+ points",
    "scope": "regular",
    "length": 5,
-   "last_date": "2026-12-25",
+   "last_date": "2026-12-27",
+   "started": "2026-12-16",
+   "team": "New York"
+  },
+  {
+   "personId": 203497,
+   "player": "Rudy Gobert",
+   "slug": "rudy-gobert-203497",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "regular",
+   "length": 5,
+   "last_date": "2026-12-27",
    "started": "2026-12-18",
-   "team": "Miami"
+   "team": "Minnesota"
   },
   {
    "personId": 2544,
@@ -2067,16 +2103,16 @@
    "team": "Philadelphia"
   },
   {
-   "personId": 1627750,
-   "player": "Jamal Murray",
-   "slug": "jamal-murray-1627750",
+   "personId": 1629630,
+   "player": "Ja Morant",
+   "slug": "ja-morant-1629630",
    "type": "ast5",
    "label": "5+ assists",
    "scope": "regular",
    "length": 5,
-   "last_date": "2026-12-25",
+   "last_date": "2026-12-27",
    "started": "2026-12-17",
-   "team": "Denver"
+   "team": "Portland"
   },
   {
    "personId": 1631094,
@@ -2091,15 +2127,27 @@
    "team": "Orlando"
   },
   {
-   "personId": 1630700,
-   "player": "Dyson Daniels",
-   "slug": "dyson-daniels-1630700",
-   "type": "stl2",
-   "label": "2+ steals",
+   "personId": 1641718,
+   "player": "Keyonte George",
+   "slug": "keyonte-george-1641718",
+   "type": "ast5",
+   "label": "5+ assists",
    "scope": "regular",
    "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-17",
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Utah"
+  },
+  {
+   "personId": 1643412,
+   "player": "Kingston Flemings",
+   "slug": "kingston-flemings-1643412",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "regular",
+   "length": 5,
+   "last_date": "2026-12-27",
+   "started": "2026-12-19",
    "team": "Atlanta"
   },
   {
@@ -2113,18 +2161,6 @@
    "last_date": "2026-12-26",
    "started": "2026-12-18",
    "team": "Toronto"
-  },
-  {
-   "personId": 1630700,
-   "player": "Dyson Daniels",
-   "slug": "dyson-daniels-1630700",
-   "type": "stl3",
-   "label": "3+ steals",
-   "scope": "regular",
-   "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-17",
-   "team": "Atlanta"
   },
   {
    "personId": 1642867,
@@ -2151,28 +2187,28 @@
    "team": "San Antonio"
   },
   {
-   "personId": 1642259,
-   "player": "Alex Sarr",
-   "slug": "alex-sarr-1642259",
-   "type": "blk2",
-   "label": "2+ blocks",
-   "scope": "regular",
-   "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-18",
-   "team": "Washington"
-  },
-  {
-   "personId": 1630530,
-   "player": "Trey Murphy III",
-   "slug": "trey-murphy-iii-1630530",
+   "personId": 1630217,
+   "player": "Desmond Bane",
+   "slug": "desmond-bane-1630217",
    "type": "tpm3",
    "label": "3+ threes",
    "scope": "regular",
    "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-16",
-   "team": "Brooklyn"
+   "last_date": "2026-12-27",
+   "started": "2026-12-19",
+   "team": "Orlando"
+  },
+  {
+   "personId": 203497,
+   "player": "Rudy Gobert",
+   "slug": "rudy-gobert-203497",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "regular",
+   "length": 5,
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Minnesota"
   },
   {
    "personId": 1628378,
@@ -2247,16 +2283,28 @@
    "team": "Orlando"
   },
   {
-   "personId": 203507,
-   "player": "Giannis Antetokounmpo",
-   "slug": "giannis-antetokounmpo-203507",
+   "personId": 1628973,
+   "player": "Jalen Brunson",
+   "slug": "jalen-brunson-1628973",
    "type": "pts20",
    "label": "20+ points",
    "scope": "combined",
    "length": 5,
-   "last_date": "2026-12-25",
+   "last_date": "2026-12-27",
+   "started": "2026-12-16",
+   "team": "New York"
+  },
+  {
+   "personId": 203497,
+   "player": "Rudy Gobert",
+   "slug": "rudy-gobert-203497",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "combined",
+   "length": 5,
+   "last_date": "2026-12-27",
    "started": "2026-12-18",
-   "team": "Miami"
+   "team": "Minnesota"
   },
   {
    "personId": 2544,
@@ -2271,16 +2319,16 @@
    "team": "Philadelphia"
   },
   {
-   "personId": 1627750,
-   "player": "Jamal Murray",
-   "slug": "jamal-murray-1627750",
+   "personId": 1629630,
+   "player": "Ja Morant",
+   "slug": "ja-morant-1629630",
    "type": "ast5",
    "label": "5+ assists",
    "scope": "combined",
    "length": 5,
-   "last_date": "2026-12-25",
+   "last_date": "2026-12-27",
    "started": "2026-12-17",
-   "team": "Denver"
+   "team": "Portland"
   },
   {
    "personId": 1631094,
@@ -2295,15 +2343,27 @@
    "team": "Orlando"
   },
   {
-   "personId": 1630700,
-   "player": "Dyson Daniels",
-   "slug": "dyson-daniels-1630700",
-   "type": "stl2",
-   "label": "2+ steals",
+   "personId": 1641718,
+   "player": "Keyonte George",
+   "slug": "keyonte-george-1641718",
+   "type": "ast5",
+   "label": "5+ assists",
    "scope": "combined",
    "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-17",
+   "last_date": "2026-12-27",
+   "started": "2026-12-18",
+   "team": "Utah"
+  },
+  {
+   "personId": 1643412,
+   "player": "Kingston Flemings",
+   "slug": "kingston-flemings-1643412",
+   "type": "ast5",
+   "label": "5+ assists",
+   "scope": "combined",
+   "length": 5,
+   "last_date": "2026-12-27",
+   "started": "2026-12-19",
    "team": "Atlanta"
   },
   {
@@ -2317,18 +2377,6 @@
    "last_date": "2026-12-26",
    "started": "2026-12-18",
    "team": "Toronto"
-  },
-  {
-   "personId": 1630700,
-   "player": "Dyson Daniels",
-   "slug": "dyson-daniels-1630700",
-   "type": "stl3",
-   "label": "3+ steals",
-   "scope": "combined",
-   "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-17",
-   "team": "Atlanta"
   },
   {
    "personId": 1642867,
@@ -2355,64 +2403,16 @@
    "team": "San Antonio"
   },
   {
-   "personId": 1642259,
-   "player": "Alex Sarr",
-   "slug": "alex-sarr-1642259",
-   "type": "blk2",
-   "label": "2+ blocks",
-   "scope": "combined",
-   "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-18",
-   "team": "Washington"
-  },
-  {
-   "personId": 1630530,
-   "player": "Trey Murphy III",
-   "slug": "trey-murphy-iii-1630530",
+   "personId": 1630217,
+   "player": "Desmond Bane",
+   "slug": "desmond-bane-1630217",
    "type": "tpm3",
    "label": "3+ threes",
    "scope": "combined",
    "length": 5,
-   "last_date": "2026-12-26",
-   "started": "2026-12-16",
-   "team": "Brooklyn"
-  },
-  {
-   "personId": 203497,
-   "player": "Rudy Gobert",
-   "slug": "rudy-gobert-203497",
-   "type": "reb10",
-   "label": "10+ rebounds",
-   "scope": "regular",
-   "length": 4,
-   "last_date": "2026-12-25",
-   "started": "2026-12-18",
-   "team": "Minnesota"
-  },
-  {
-   "personId": 203497,
-   "player": "Rudy Gobert",
-   "slug": "rudy-gobert-203497",
-   "type": "dd",
-   "label": "Double-double",
-   "scope": "regular",
-   "length": 4,
-   "last_date": "2026-12-25",
-   "started": "2026-12-18",
-   "team": "Minnesota"
-  },
-  {
-   "personId": 203497,
-   "player": "Rudy Gobert",
-   "slug": "rudy-gobert-203497",
-   "type": "reb10",
-   "label": "10+ rebounds",
-   "scope": "combined",
-   "length": 4,
-   "last_date": "2026-12-25",
-   "started": "2026-12-18",
-   "team": "Minnesota"
+   "last_date": "2026-12-27",
+   "started": "2026-12-19",
+   "team": "Orlando"
   },
   {
    "personId": 203497,
@@ -2421,8 +2421,8 @@
    "type": "dd",
    "label": "Double-double",
    "scope": "combined",
-   "length": 4,
-   "last_date": "2026-12-25",
+   "length": 5,
+   "last_date": "2026-12-27",
    "started": "2026-12-18",
    "team": "Minnesota"
   },
@@ -2433,10 +2433,106 @@
    "type": "dd",
    "label": "Double-double",
    "scope": "regular",
-   "length": 3,
-   "last_date": "2026-12-25",
+   "length": 4,
+   "last_date": "2026-12-27",
    "started": "2026-12-21",
    "team": "Denver"
+  },
+  {
+   "personId": 203999,
+   "player": "Nikola Jokic",
+   "slug": "nikola-jokic-203999",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "combined",
+   "length": 4,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Denver"
+  },
+  {
+   "personId": 1628386,
+   "player": "Jarrett Allen",
+   "slug": "jarrett-allen-1628386",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Cleveland"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-20",
+   "team": "Houston"
+  },
+  {
+   "personId": 1642276,
+   "player": "Kel'el Ware",
+   "slug": "kelel-ware-1642276",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Milwaukee"
+  },
+  {
+   "personId": 1628386,
+   "player": "Jarrett Allen",
+   "slug": "jarrett-allen-1628386",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Cleveland"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-20",
+   "team": "Houston"
+  },
+  {
+   "personId": 1642276,
+   "player": "Kel'el Ware",
+   "slug": "kelel-ware-1642276",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Milwaukee"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "p20r10",
+   "label": "20+ pts & 10+ reb",
+   "scope": "regular",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-20",
+   "team": "Houston"
   },
   {
    "personId": 1628973,
@@ -2475,16 +2571,88 @@
    "team": "Boston"
   },
   {
-   "personId": 203999,
-   "player": "Nikola Jokic",
-   "slug": "nikola-jokic-203999",
+   "personId": 1628386,
+   "player": "Jarrett Allen",
+   "slug": "jarrett-allen-1628386",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "combined",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Cleveland"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "combined",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-20",
+   "team": "Houston"
+  },
+  {
+   "personId": 1642276,
+   "player": "Kel'el Ware",
+   "slug": "kelel-ware-1642276",
+   "type": "reb10",
+   "label": "10+ rebounds",
+   "scope": "combined",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Milwaukee"
+  },
+  {
+   "personId": 1628386,
+   "player": "Jarrett Allen",
+   "slug": "jarrett-allen-1628386",
    "type": "dd",
    "label": "Double-double",
    "scope": "combined",
    "length": 3,
-   "last_date": "2026-12-25",
+   "last_date": "2026-12-27",
    "started": "2026-12-21",
-   "team": "Denver"
+   "team": "Cleveland"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "combined",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-20",
+   "team": "Houston"
+  },
+  {
+   "personId": 1642276,
+   "player": "Kel'el Ware",
+   "slug": "kelel-ware-1642276",
+   "type": "dd",
+   "label": "Double-double",
+   "scope": "combined",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-21",
+   "team": "Milwaukee"
+  },
+  {
+   "personId": 1630578,
+   "player": "Alperen Sengun",
+   "slug": "alperen-sengun-1630578",
+   "type": "p20r10",
+   "label": "20+ pts & 10+ reb",
+   "scope": "combined",
+   "length": 3,
+   "last_date": "2026-12-27",
+   "started": "2026-12-20",
+   "team": "Houston"
   }
  ]
 }
