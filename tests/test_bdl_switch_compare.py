@@ -38,5 +38,21 @@ class B0(unittest.TestCase):
         self.assertEqual(C.data_diff(a, b0)["diffs"], [])
 
 
+class Verdict(unittest.TestCase):
+    NEW = {"date": "2026-12-28", "game": "1", "matchup": "DET @ BOS", "name": "P1", "team": "DET", "stat": "MIN", "bdl": 27,
+           "live": 29, "official": "= live (BDL differs from the official record)", "official_raw": "29:51"}
+
+    def test_new_differences_are_listed(self):
+        text = "\n".join(C.verdict(["1 of 5 differing values"], [self.NEW], 23))
+        self.assertIn("New differences to review", text)
+        self.assertIn("2026-12-28 DET @ BOS, P1 (DET), minutes: BDL 27, live 29", text)
+        self.assertNotIn("switch", text.lower())
+
+    def test_nothing_new(self):
+        text = "\n".join(C.verdict([], [], 23))
+        self.assertIn("Nothing new to review", text)
+        self.assertIn("23 accepted values", text)
+
+
 if __name__ == "__main__":
     unittest.main()

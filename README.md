@@ -26,3 +26,5 @@ Each nightly run, right after the Ball Don't Lie pull and its key guard, `script
 - https://jsierrahoopshype.github.io/nba-stat-streaks/exports/nba-boxscores/manifest.json (counts, date covered, what was left out)
 
 It changes nothing the Stat Streaks pages show: it only reads the cache and the id maps, and a failure there is a warning that never blocks the update. The file is rebuilt in full every night and committed behind the same allowlist and key-leak guard as the pages.
+
+`exports/matchups/<season>/` is a separate export for hoopsmatic.com/matchups/: who guarded whom, season totals per pair, written by `bdl_matchups.py` on its own schedule (`matchups-bdl.yml`). A failure there never touches the Stat Streaks update.

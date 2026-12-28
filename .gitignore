@@ -6,6 +6,8 @@ data/*
 # Ball Don't Lie id maps (ids and names only). data/bdl-cache/ (raw BDL data) stays ignored.
 !data/bdl/
 *.csv
+# The Matchups export: our own season totals per pair (bdl_matchups.py)
+!exports/matchups/**/*.csv
 *.parquet
 
 # Archives
