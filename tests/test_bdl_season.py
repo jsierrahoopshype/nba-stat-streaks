@@ -118,5 +118,35 @@ class T(unittest.TestCase):
         self.assertIn("already belongs", unmatched[0]["reason"])
 
 
+class Redirect(unittest.TestCase):
+    def test_key_is_not_sent_to_a_redirect_target(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        seen = []
+
+        class H(BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen.append((self.path, self.headers.get("Authorization")))
+                self.send_response(302 if self.path.startswith("/v1/") else 200)
+                self.send_header("Location", "/elsewhere")
+                self.end_headers()
+                self.wfile.write(b"{}")
+
+            def log_message(self, *a):
+                pass
+
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        api, S.API = S.API, f"http://127.0.0.1:{srv.server_port}/v1"
+        try:
+            with self.assertRaises(SystemExit) as e:
+                S.BDL("not-a-real-key").get("games", {})
+        finally:
+            S.API = api
+            srv.shutdown()
+        self.assertEqual([p.split("?")[0] for p, _ in seen], ["/v1/games"])
+        self.assertNotIn("not-a-real-key", str(e.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

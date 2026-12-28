@@ -126,6 +126,16 @@ def utcnow():
 # --------------------------------------------------------------------------- #
 # API client
 # --------------------------------------------------------------------------- #
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: Python would send the key along to the new address."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+OPEN = urllib.request.build_opener(NoRedirect).open
+
+
 class BDL:
     def __init__(self, key):
         self._key = key
@@ -147,13 +157,15 @@ class BDL:
                 "Authorization": self._key, "Accept": "application/json",
                 "User-Agent": "nba-stat-streaks/1.0"})
             try:
-                with urllib.request.urlopen(req, timeout=60) as r:
+                with OPEN(req, timeout=60) as r:
                     return json.loads(r.read().decode("utf-8"))
             except urllib.error.HTTPError as e:
                 # Status code only: never echo the body or the request headers.
                 print(f"  {path}: HTTP {e.code} (attempt {attempt + 1})", flush=True)
                 if e.code in (401, 403):
                     raise SystemExit(f"Ball Don't Lie refused the key (HTTP {e.code})")
+                if e.code in (301, 302, 303, 307, 308):
+                    raise SystemExit(f"Ball Don't Lie answered /{path} with a redirect (HTTP {e.code}); not followed")
                 if e.code == 429:
                     if not self.limited:
                         print(f"  rate limited: one call every {SLOW_GAP:.0f} s from now on", flush=True)
