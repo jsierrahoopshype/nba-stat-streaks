@@ -1,0 +1,43 @@
+name: Matchups BDL timing (step 1)
+on:
+  push:
+    branches: [claude/lucid-albattani-ux9r3p]
+    paths: [.github/workflows/matchups-poll.yml]
+permissions:
+  contents: read
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/matchups_poll.py 340
+  b:
+    needs: a
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/matchups_poll.py 340
+  c:
+    needs: b
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python scripts/matchups_poll.py 340
