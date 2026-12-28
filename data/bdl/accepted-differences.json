@@ -218,5 +218,38 @@
   "stat": "STL",
   "bdl": 4,
   "official": 3
+ },
+ {
+  "date": "2026-12-20",
+  "game": "DET @ BOS",
+  "nba_game_id": "0022600407",
+  "player": "Ausar Thompson",
+  "nba_player_id": 1641709,
+  "team": "DET",
+  "stat": "MIN",
+  "bdl": 27,
+  "official": "29:51"
+ },
+ {
+  "date": "2026-12-20",
+  "game": "DET @ BOS",
+  "nba_game_id": "0022600407",
+  "player": "Isaiah Joe",
+  "nba_player_id": 1630198,
+  "team": "DET",
+  "stat": "MIN",
+  "bdl": 28,
+  "official": "26:38"
+ },
+ {
+  "date": "2026-12-20",
+  "game": "DET @ BOS",
+  "nba_game_id": "0022600407",
+  "player": "Mitchell Robinson",
+  "nba_player_id": 1629011,
+  "team": "BOS",
+  "stat": "MIN",
+  "bdl": 27,
+  "official": "26:25"
  }
 ]

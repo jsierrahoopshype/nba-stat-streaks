@@ -15,7 +15,7 @@ section from BDL data and compare it with what is live.
 
 Steps:
   1. Data: every player-game in A and B, keyed on NBA player id + game id. Lists games
-     or lines on one side only (NOT a stat correction -> do not switch) and every
+     or lines on one side only (NOT a stat correction -> to review) and every
      value that differs (stat corrections), grouped into teammate credit swaps.
   2. Build REF, B0 and B with the unchanged builders (nightly_build.py) in copies of
      the live checkout.
@@ -27,7 +27,7 @@ Steps:
      agrees with. Only agreement is reported, never ESPN's numbers.
 
 Writes data/bdl-cache/switch-compare.md (never committed; posted to the PR) and
-exits 0 if switching is safe, 3 if something other than a stat correction or the
+exits 0 if there is nothing new to review, 3 if something other than a stat correction or the
 Cup final differs.
 
   python scripts/bdl_switch_compare.py --live <dir> [--espn]
@@ -338,6 +338,22 @@ def espn_check(diffs):
             d["espn"] = "agrees with neither"
 
 
+def verdict(blockers, not_corr, n_acc):
+    """The report's first lines. Stat Streaks runs on BDL since 2026-12-16, so this is about
+    what is new, not about whether to switch."""
+    if not blockers:
+        return ["**Nothing new to review.** Every difference is an official stat correction, the NBA Cup final (left out)"
+                + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
+                   "from the official record; already reviewed)" if n_acc else "") + "."]
+    out = ["**New differences to review:**"] + [f"- {x}" for x in blockers]
+    if not_corr:
+        out += ["", "The new values:", ""] + [
+            f"- {d['date']} {d['matchup']}, {d['name']} ({d['team']}), {SHOWN[d['stat']]}: BDL {d['bdl']}, live {d['live']}, "
+            f"NBA.com now: {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else "")
+            for d in sorted(not_corr, key=lambda d: (d["date"], d["game"], d["stat"], d["name"]))]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", required=True, help="checkout of main (the live build)")
@@ -411,10 +427,7 @@ def main():
          f"in a copy of main. *Live* below means the NBA.com (nba-editorial-bots) values and their build.", ""]
     L += ["## Verdict", ""]
     n_acc = sum(1 for d in dd["diffs"] if d["official"].startswith("accepted"))
-    L += (["**Switch: OK.** Every difference is an official stat correction, the NBA Cup final (left out)"
-           + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
-              "from the official record; switch approved anyway)" if n_acc else "") + "."] if not blockers else
-          ["**Do not switch.** Differences that are not stat corrections:"] + [f"- {x}" for x in blockers])
+    L += verdict(blockers, not_corr, n_acc)
     L += ["", "## Data", "",
           f"| | |", "|---|---|",
           f"| Games in both (through {through}) | {dd['games']} |",
