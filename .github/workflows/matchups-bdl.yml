@@ -13,7 +13,8 @@ name: Matchups export (Ball Don't Lie)
 on:
   schedule:
     - cron: "7 10 * * *"      # daily, after the Stat Streaks update has matched new players
-    - cron: "7 15 * * *"      # second try, for games that came late
+    - cron: "37 15 * * *"     # main one: last night's matchups are usually there by now
+    - cron: "37 19 * * *"     # backup, for games that came late
     - cron: "37 11 * * 1"     # Mondays: the whole season again, for corrections
   workflow_dispatch:
     inputs:
