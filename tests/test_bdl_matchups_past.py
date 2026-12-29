@@ -76,12 +76,21 @@ class Past(unittest.TestCase):
     def test_a_missing_game_or_player_stops_it(self):
         self.nba()
         self.c["rows"]["2"] = rows()[:10]
-        self.assertEqual(self.run_it()["games_missing"], ["2018-10-17 NYK @ BOS"])
+        self.assertEqual(self.run_it()["games_missing"], ["2018-10-17 NYK @ BOS (10 rows)"])
         self.c["rows"]["2"] = rows()
         self.c["names"]["100"] = "Somebody Else"         # a defender has no numbers of his own to match by
         r = self.run_it()
         self.assertFalse(r["fit"])
         self.assertEqual(len(r["unmatched"]), 2)
+
+    def test_a_game_neither_has_does_not_stop_it(self):
+        self.nba(games=(1, 1))
+        del self.c["rows"]["2"]
+        r = self.run_it()
+        self.assertTrue(r["fit"])
+        self.assertEqual((r["games_missing"], r["games_nowhere"]), ([], ["2018-10-17 NYK @ BOS"]))
+        self.c["names"]["100"] = "Somebody Else"         # everything else still does
+        self.assertFalse(self.run_it()["fit"])
 
     def test_two_players_with_one_name_are_told_apart_by_their_numbers(self):
         self.c["names"]["1"] = self.c["names"]["2"] = "Same Name"

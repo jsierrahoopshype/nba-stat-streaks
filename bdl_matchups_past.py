@@ -12,7 +12,9 @@ data/matchups-cache/past/ (gitignored). Changes nothing on the site and in no ot
 
 The comparison: nba-matchups/data/totals/<season>-RS and -PO.csv.gz (--nba <folder>). A season
 is fit to change over only with at least 99.9% of its pair totals identical (every number), no
-game missing and no player unmatched. "Identical but for possessions" is listed apart.
+player unmatched and no game missing, unless NBA.com's totals lack that game too: a whole game is at
+least MIN_ROWS pairs, so they lack it when they hold fewer pair games than that beyond Ball Don't
+Lie's. "Identical but for possessions" is listed apart.
 
 Players are matched by name among those NBA.com has in that season; a name that does not match,
 or matches two, by his numbers: the same points, shots, assists and turnovers as one free player.
@@ -174,7 +176,8 @@ def compare(mine, nba):
     n = len(keys) or 1
     return {"pairs": len(keys), "identical": same, "pct": round(100 * same / n, 3), "only_poss_rounding": near,
             "pct_with_rounding": round(100 * (same + near) / n, 3), "only_bdl": len(mine.keys() - nba.keys()),
-            "only_nba": len(nba.keys() - mine.keys()), "fields": dict(by_field.most_common()),
+            "only_nba": len(nba.keys() - mine.keys()),
+            "games_only_nba": round(sum(max(0, nba.get(k, zero)[0] - mine.get(k, zero)[0]) for k in keys)), "fields": dict(by_field.most_common()),
             "totals": {f: [round(sum(v[i] for v in mine.values()), 1), round(sum(v[i] for v in nba.values()), 1)]
                        for i, f in enumerate(FIELDS)}, "different": [[k, a, b] for _, k, a, b in bad]}
 
@@ -182,8 +185,8 @@ def compare(mine, nba):
 def run(season, c, nba_dir, known):
     keep, out = counted(c, season)
     nba_names = S.load_json(os.path.join(nba_dir, "players.json"), {})
-    missing = ["%s %s @ %s" % (c["games"][g]["date"], c["games"][g]["vis"], c["games"][g]["home"])
-               for g in keep if M.short(c["rows"].get(g) or [])]
+    lacking = {p: [g for g in keep if M.short(c["rows"].get(g) or []) and c["games"][g]["post"] == (p == "PO")]
+               for p in ("RS", "PO")}
     ids = {"RS": [g for g in keep if not c["games"][g]["post"]], "PO": [g for g in keep if c["games"][g]["post"]]}
     nba = {p: load_nba(nba_dir, season, p) for p in ids}
     raw = {p: add_up(c, ids[p]) for p in ids}
@@ -199,10 +202,15 @@ def run(season, c, nba_dir, known):
         M.write(os.path.join(d, p.lower() + ".csv"), text)
         sums_now[p] = hashlib.sha256(text.encode()).hexdigest()
         res[p] = compare({k: tuple(round(float(x), 1) for x in v) for k, v in mine.items()}, nba[p])
+    missing, nowhere = [], []
+    for p, gs in lacking.items():
+        (nowhere if res[p]["games_only_nba"] < M.MIN_ROWS else missing).extend(
+            "%s %s @ %s%s" % (c["games"][g]["date"], c["games"][g]["vis"], c["games"][g]["home"],
+                              " (%d rows)" % len(c["rows"][g]) if c["rows"].get(g) else "") for g in gs)
     n_rs, need = len(ids["RS"]), RS_GAMES.get(season, 1230)
     fit = not missing and not left and n_rs == need and all(r["pct"] >= PASS_PCT for r in res.values())
     rep = {"season": label, "rs_games": n_rs, "rs_games_expected": need, "po_games": len(ids["PO"]),
-           "games_missing": missing, "left_out": out, "players": how, "unmatched": left, "fit": fit, "sha256": sums_now, "phases": res}
+           "games_missing": missing, "games_nowhere": nowhere, "left_out": out, "players": how, "unmatched": left, "fit": fit, "sha256": sums_now, "phases": res}
     M.write(os.path.join(d, "report.json"), json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
     text = markdown(rep, nba_names)
     M.write(os.path.join(d, "report.md"), text)
@@ -224,8 +232,10 @@ def markdown(rep, nba_names):
     o = io.StringIO()
     w = lambda s="": o.write(s + "\n")
     w("## %s: %s" % (rep["season"], "fit to change over" if rep["fit"] else "stays with NBA.com for now"))
-    w("- Regular-season games: %d of %d; playoff games: %d; without matchups at Ball Don't Lie: %s"
+    w("- Regular-season games: %d of %d; playoff games: %d; missing only at Ball Don't Lie: %s"
       % (rep["rs_games"], rep["rs_games_expected"], rep["po_games"], "; ".join(rep["games_missing"]) or "none"))
+    w("- Without matchups at NBA.com either, so they don't count against the season: %s"
+      % ("; ".join(rep["games_nowhere"]) or "none"))
     w("- Left out: %s" % ("; ".join(rep["left_out"][:12]) or "none"))
     w("- Players matched: %s; unmatched: %s" % (rep["players"], "; ".join(rep["unmatched"][:20]) or "none"))
     for p, r in rep["phases"].items():
