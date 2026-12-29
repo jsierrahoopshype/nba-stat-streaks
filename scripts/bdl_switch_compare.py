@@ -31,6 +31,11 @@ exits 0 if there is nothing new to review, 3 if something other than a stat corr
 Cup final differs, 4 if nothing new was found but an NBA.com page could not be read (tried
 twice), so some values are unchecked.
 
+A value that differs in a game that began less than 48 hours ago is listed under "Too recent to
+judge" and does not count yet: both sides still correct such games. Everything else does, however
+recent the game: a missing game or player line, a player without an NBA.com id, a page that could
+not be read.
+
   python scripts/bdl_switch_compare.py --live <dir> [--espn]
 """
 import os
@@ -232,11 +237,12 @@ NBA_FIELD = {"MIN": "minutes", "PTS": "points", "REB": "reboundsTotal", "AST": "
 
 UNREAD = "couldn't read NBA.com"
 RETRY_WAIT = 20         # seconds before the second and last try of a page
+RECENT_HOURS = 48       # from tip-off: until then a different value is too recent to judge
 
 
 def read_box(gid):
-    """{player id: statistics} from the game's page. Raises when the page does not load or
-    comes without both teams' players."""
+    """({player id: statistics}, tip-off as the page gives it) from the game's page. Raises when
+    the page does not load or comes without both teams' players."""
     req = urllib.request.Request(NBA_GAME.format(gid=gid), headers={
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=45) as r:
@@ -246,8 +252,20 @@ def read_box(gid):
     g = js["props"]["pageProps"]["game"]
     if not all(g[t].get("players") for t in ("homeTeam", "awayTeam")):
         raise ValueError("no players on the page")
-    return {str(p["personId"]): p.get("statistics") or {}
-            for t in ("homeTeam", "awayTeam") for p in g[t]["players"]}
+    return ({str(p["personId"]): p.get("statistics") or {}
+             for t in ("homeTeam", "awayTeam") for p in g[t]["players"]}, g.get("gameTimeUTC"))
+
+
+def too_recent(d, now):
+    """Did the game begin less than RECENT_HOURS ago? Without a tip-off time, as if it had begun at
+    noon in New York on its date, earlier than nearly any game: never more lenient."""
+    try:
+        tip = datetime.datetime.fromisoformat(str(d.get("tip")).replace("Z", "+00:00"))
+        if tip.tzinfo is None or abs(tip.date() - datetime.date.fromisoformat(d["date"])) > datetime.timedelta(days=1):
+            raise ValueError
+    except ValueError:
+        tip = datetime.datetime.fromisoformat(d["date"] + "T16:00:00+00:00")
+    return now - tip < datetime.timedelta(hours=RECENT_HOURS)
 
 
 def official_check(diffs):
@@ -268,10 +286,10 @@ def official_check(diffs):
                     if attempt == 1:
                         time.sleep(RETRY_WAIT)
             time.sleep(0.5)
-        box = cache[gid]
-        if box is None:
+        if cache[gid] is None:
             d["official"] = UNREAD
             continue
+        box, d["tip"] = cache[gid]
         st = box.get(d["pid"])
         if st is None:
             d["official"] = "not available"
@@ -368,27 +386,34 @@ def unread_line(d):
             f"BDL {d['bdl']}, live {d['live']}")
 
 
-def verdict(blockers, not_corr, n_acc, unread=()):
+def value_line(d):
+    return (f"{d['date']} {d['matchup']}, {d['name']} ({d['team']}), {SHOWN[d['stat']]}: BDL {d['bdl']}, live {d['live']}, "
+            f"NBA.com now: {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else ""))
+
+
+def verdict(blockers, not_corr, n_acc, unread=(), recent=()):
     """The report's first lines. Stat Streaks runs on BDL since 2026-12-16, so this is about
     what is new, not about whether to switch. Values on a page that could not be read are listed
-    apart from the differences: nobody knows yet whether they are one."""
+    apart from the differences: nobody knows yet whether they are one. So are those of games
+    too recent to judge, which do not count yet."""
     out = []
     if blockers:
         out += ["**New differences to review:**"] + [f"- {x}" for x in blockers]
         if not_corr:
-            out += ["", "The new values:", ""] + [
-                f"- {d['date']} {d['matchup']}, {d['name']} ({d['team']}), {SHOWN[d['stat']]}: BDL {d['bdl']}, live {d['live']}, "
-                f"NBA.com now: {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else "")
-                for d in by_game(not_corr)]
+            out += ["", "The new values:", ""] + [f"- {value_line(d)}" for d in by_game(not_corr)]
     if unread:
         out += ([""] if out else []) + [
             f"**Couldn't read NBA.com** for {len(unread)} value(s): the page didn't load in two tries. Not known to be "
             "differences to review, only unchecked. Run the check again.", ""] + [f"- {unread_line(d)}" for d in by_game(unread)]
-    if out:
-        return out
-    return ["**Nothing new to review.** Every difference is an official stat correction, the NBA Cup final (left out)"
-            + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
-               "from the official record; already reviewed)" if n_acc else "") + "."]
+    if not out:
+        out = ["**Nothing new to review.** Every " + ("other " if recent else "") +
+               "difference is an official stat correction, the NBA Cup final (left out)"
+               + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
+                  "from the official record; already reviewed)" if n_acc else "") + "."]
+    if recent:
+        out += ["", f"**Too recent to judge:** {len(recent)} value(s) in games that began less than {RECENT_HOURS} hours ago. "
+                "They count from then on if they still differ.", ""] + [f"- {value_line(d)}" for d in by_game(recent)]
+    return out
 
 
 def main():
@@ -432,7 +457,12 @@ def main():
     if dd["other"]:
         blockers.append(f"{len(dd['other'])} date/team/matchup mismatch(es)")
     unread = [d for d in dd["diffs"] if d["official"] == UNREAD]
-    not_corr = [d for d in dd["diffs"] if d["official"] != UNREAD and not d["official"].startswith(("= BDL", "accepted"))]
+    differ = [d for d in dd["diffs"] if d["official"] != UNREAD and not d["official"].startswith(("= BDL", "accepted"))]
+    now = datetime.datetime.now(datetime.timezone.utc)
+    recent = [d for d in differ if too_recent(d, now)]
+    not_corr = [d for d in differ if not too_recent(d, now)]
+    if unmatched:
+        blockers.append(f"{len(unmatched)} BDL player(s) without an NBA.com id")
     if not_corr:
         blockers.append(f"{len(not_corr)} of {len(dd['diffs'])} differing values are NOT official stat corrections: "
                         f"the current NBA.com box score does not match BDL "
@@ -465,7 +495,7 @@ def main():
          f"in a copy of main. *Live* below means the NBA.com (nba-editorial-bots) values and their build.", ""]
     L += ["## Verdict", ""]
     n_acc = sum(1 for d in dd["diffs"] if d["official"].startswith("accepted"))
-    L += verdict(blockers, not_corr, n_acc, unread)
+    L += verdict(blockers, not_corr, n_acc, unread, recent)
     L += ["", "## Data", "",
           f"| | |", "|---|---|",
           f"| Games in both (through {through}) | {dd['games']} |",
