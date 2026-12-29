@@ -92,6 +92,26 @@ class Past(unittest.TestCase):
         self.assertTrue(r["fit"], r["unmatched"])
         self.assertEqual(r["players"]["numbers"], 2)
 
+    def test_a_correction_after_the_review_is_reported(self):
+        self.nba()
+        sums = self.run_it()["sha256"]
+        reviewed, cache = os.path.join(self.tmp, "reviewed.json"), os.path.join(self.tmp, "2018-19.json")
+        with open(reviewed, "w") as f:
+            json.dump({"2018-19": sums}, f)
+
+        def check():
+            with open(cache, "w") as f:
+                json.dump(self.c, f)
+            out = io.StringIO()
+            with mock.patch.object(P, "REVIEWED", reviewed), mock.patch.object(P, "CACHE", self.tmp), \
+                    mock.patch.object(P.S, "PLAYER_MAP", os.path.join(self.tmp, "none.json")), contextlib.redirect_stdout(out):
+                return P.main(["2018", "--nba", self.tmp, "--offline", "--check"]), out.getvalue()
+        self.assertEqual(check()[0], 0)
+        self.c["rows"]["1"][0][3] += 1
+        rc, out = check()
+        self.assertEqual(rc, 3)
+        self.assertIn("pts", out)
+
     def test_the_cup_final_does_not_count(self):
         c = {"games": {"9": game("2023-12-09", home="LAL", vis="IND"), "8": game("2023-12-09")}, "playin": []}
         self.assertEqual(P.counted(c, 2023)[0], ["8"])

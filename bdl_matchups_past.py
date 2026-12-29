@@ -16,11 +16,16 @@ game missing and no player unmatched. "Identical but for possessions" is listed 
 
 Players are matched by name among those NBA.com has in that season; a name that does not match,
 or matches two, by his numbers: the same points, shots, assists and turnovers as one free player.
+
+exports/matchups-past.json keeps the checksum of every season's totals as last reviewed. With
+--check a season whose totals are no longer the same ends in 3: Ball Don't Lie corrected it. Nothing
+is applied: the site keeps its numbers until the change is reviewed and the checksums are updated.
 """
 import argparse
 import collections
 import csv
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -38,6 +43,7 @@ CUP_FINALS = {2023: ("2023-12-09", {"IND", "LAL"}), 2024: ("2024-12-17", {"MIL",
 # 2020-21 had 72 per team).
 RS_GAMES = {2019: 1059, 2020: 1080}
 PASS_PCT = 99.9
+REVIEWED = os.path.join(M.BASE, "exports", "matchups-past.json")
 FIELDS = ("games",) + M.KEYS
 
 
@@ -184,17 +190,19 @@ def run(season, c, nba_dir, known):
     both = lambda d: {(p,) + k: v for p in d for k, v in d[p].items()}
     joined = lambda d: _merge(both(d))
     got, left, how = match(c["names"], joined(raw), joined(nba), nba_names, known)
-    label, res = S.season_label(season), {}
+    label, res, sums_now = S.season_label(season), {}, {}
     d = os.path.join(OUT, label)
     os.makedirs(d, exist_ok=True)
     for p in ids:
         mine = {(got[o], got[x]): v for (o, x), v in raw[p].items() if o in got and x in got}
-        M.write(os.path.join(d, p.lower() + ".csv"), M.as_csv(mine))
+        text = M.as_csv(mine)
+        M.write(os.path.join(d, p.lower() + ".csv"), text)
+        sums_now[p] = hashlib.sha256(text.encode()).hexdigest()
         res[p] = compare({k: tuple(round(float(x), 1) for x in v) for k, v in mine.items()}, nba[p])
     n_rs, need = len(ids["RS"]), RS_GAMES.get(season, 1230)
     fit = not missing and not left and n_rs == need and all(r["pct"] >= PASS_PCT for r in res.values())
     rep = {"season": label, "rs_games": n_rs, "rs_games_expected": need, "po_games": len(ids["PO"]),
-           "games_missing": missing, "left_out": out, "players": how, "unmatched": left, "fit": fit, "phases": res}
+           "games_missing": missing, "left_out": out, "players": how, "unmatched": left, "fit": fit, "sha256": sums_now, "phases": res}
     M.write(os.path.join(d, "report.json"), json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
     text = markdown(rep, nba_names)
     M.write(os.path.join(d, "report.md"), text)
@@ -236,6 +244,7 @@ def main(argv=None):
     ap.add_argument("season", type=int, help="2018 for 2018-19")
     ap.add_argument("--nba", required=True, help="nba-matchups/data/totals")
     ap.add_argument("--full", action="store_true")
+    ap.add_argument("--check", action="store_true", help="exit 3 when the totals are not the ones last reviewed")
     ap.add_argument("--offline", action="store_true")
     a = ap.parse_args(argv)
     if a.offline:
@@ -247,7 +256,11 @@ def main(argv=None):
         if not key:
             raise SystemExit("BALLDONTLIE_API_KEY is not set")
         c = pull(M.Client(key), a.season, a.full)
-    run(a.season, c, a.nba, S.load_json(S.PLAYER_MAP, {}))
+    rep = run(a.season, c, a.nba, S.load_json(S.PLAYER_MAP, {}))
+    if a.check and rep["sha256"] != S.load_json(REVIEWED, {}).get(rep["season"]):
+        print("::error::%s changed at Ball Don't Lie since it was last reviewed. Nothing was applied; see the report."
+              % rep["season"])
+        return 3
     return 0
 
 
