@@ -28,7 +28,8 @@ Steps:
 
 Writes data/bdl-cache/switch-compare.md (never committed; posted to the PR) and
 exits 0 if there is nothing new to review, 3 if something other than a stat correction or the
-Cup final differs.
+Cup final differs, 4 if nothing new was found but an NBA.com page could not be read (tried
+twice), so some values are unchecked.
 
   python scripts/bdl_switch_compare.py --live <dir> [--espn]
 """
@@ -229,29 +230,49 @@ NBA_FIELD = {"MIN": "minutes", "PTS": "points", "REB": "reboundsTotal", "AST": "
              "BLK": "blocks", "FG3M": "threePointersMade", "FGA": "fieldGoalsAttempted", "FTA": "freeThrowsAttempted"}
 
 
+UNREAD = "couldn't read NBA.com"
+RETRY_WAIT = 20         # seconds before the second and last try of a page
+
+
+def read_box(gid):
+    """{player id: statistics} from the game's page. Raises when the page does not load or
+    comes without both teams' players."""
+    req = urllib.request.Request(NBA_GAME.format(gid=gid), headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "text/html"})
+    with urllib.request.urlopen(req, timeout=45) as r:
+        h = r.read().decode("utf-8", "replace")
+    js = json.loads(re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
+                              h, re.S).group(1))
+    g = js["props"]["pageProps"]["game"]
+    if not all(g[t].get("players") for t in ("homeTeam", "awayTeam")):
+        raise ValueError("no players on the page")
+    return {str(p["personId"]): p.get("statistics") or {}
+            for t in ("homeTeam", "awayTeam") for p in g[t]["players"]}
+
+
 def official_check(diffs):
     """d["official"] = which side the current official NBA.com box score agrees with. A value
-    where it agrees with BDL is a later official stat correction; with live, a BDL error."""
+    where it agrees with BDL is a later official stat correction; with live, a BDL error.
+    UNREAD = the page did not load in two tries, so nothing is known about the value."""
     cache = {}
     for d in diffs:
         gid = d["game"]
         if gid not in cache:
             cache[gid] = None
-            try:
-                req = urllib.request.Request(NBA_GAME.format(gid=gid), headers={
-                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)", "Accept": "text/html"})
-                with urllib.request.urlopen(req, timeout=45) as r:
-                    h = r.read().decode("utf-8", "replace")
-                js = json.loads(re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>',
-                                          h, re.S).group(1))
-                g = js["props"]["pageProps"]["game"]
-                cache[gid] = {str(p["personId"]): p.get("statistics") or {}
-                              for t in ("homeTeam", "awayTeam") for p in g[t].get("players", [])}
-            except Exception as e:
-                print(f"  NBA.com {gid}: {type(e).__name__}", flush=True)
+            for attempt in (1, 2):
+                try:
+                    cache[gid] = read_box(gid)
+                    break
+                except Exception as e:
+                    print(f"  NBA.com {gid}: {type(e).__name__} (try {attempt} of 2)", flush=True)
+                    if attempt == 1:
+                        time.sleep(RETRY_WAIT)
             time.sleep(0.5)
         box = cache[gid]
-        st = (box or {}).get(d["pid"])
+        if box is None:
+            d["official"] = UNREAD
+            continue
+        st = box.get(d["pid"])
         if st is None:
             d["official"] = "not available"
             continue
@@ -338,20 +359,36 @@ def espn_check(diffs):
             d["espn"] = "agrees with neither"
 
 
-def verdict(blockers, not_corr, n_acc):
+def by_game(diffs):
+    return sorted(diffs, key=lambda d: (d["date"], d["game"], d["stat"], d["name"]))
+
+
+def unread_line(d):
+    return (f"{d['date']} {d['matchup']}, {d['name']} ({d['team']}), {SHOWN[d['stat']]}: "
+            f"BDL {d['bdl']}, live {d['live']}")
+
+
+def verdict(blockers, not_corr, n_acc, unread=()):
     """The report's first lines. Stat Streaks runs on BDL since 2026-12-16, so this is about
-    what is new, not about whether to switch."""
-    if not blockers:
-        return ["**Nothing new to review.** Every difference is an official stat correction, the NBA Cup final (left out)"
-                + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
-                   "from the official record; already reviewed)" if n_acc else "") + "."]
-    out = ["**New differences to review:**"] + [f"- {x}" for x in blockers]
-    if not_corr:
-        out += ["", "The new values:", ""] + [
-            f"- {d['date']} {d['matchup']}, {d['name']} ({d['team']}), {SHOWN[d['stat']]}: BDL {d['bdl']}, live {d['live']}, "
-            f"NBA.com now: {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else "")
-            for d in sorted(not_corr, key=lambda d: (d["date"], d["game"], d["stat"], d["name"]))]
-    return out
+    what is new, not about whether to switch. Values on a page that could not be read are listed
+    apart from the differences: nobody knows yet whether they are one."""
+    out = []
+    if blockers:
+        out += ["**New differences to review:**"] + [f"- {x}" for x in blockers]
+        if not_corr:
+            out += ["", "The new values:", ""] + [
+                f"- {d['date']} {d['matchup']}, {d['name']} ({d['team']}), {SHOWN[d['stat']]}: BDL {d['bdl']}, live {d['live']}, "
+                f"NBA.com now: {d['official']}" + (f" ({d['official_raw']})" if d.get("official_raw") else "")
+                for d in by_game(not_corr)]
+    if unread:
+        out += ([""] if out else []) + [
+            f"**Couldn't read NBA.com** for {len(unread)} value(s): the page didn't load in two tries. Not known to be "
+            "differences to review, only unchecked. Run the check again.", ""] + [f"- {unread_line(d)}" for d in by_game(unread)]
+    if out:
+        return out
+    return ["**Nothing new to review.** Every difference is an official stat correction, the NBA Cup final (left out)"
+            + (f", or one of the {n_acc} accepted values in `data/bdl/accepted-differences.json` (BDL differs "
+               "from the official record; already reviewed)" if n_acc else "") + "."]
 
 
 def main():
@@ -394,7 +431,8 @@ def main():
         blockers.append(f"{len(dd['b_only'])} BDL player line(s) not in live")
     if dd["other"]:
         blockers.append(f"{len(dd['other'])} date/team/matchup mismatch(es)")
-    not_corr = [d for d in dd["diffs"] if not d["official"].startswith(("= BDL", "accepted"))]
+    unread = [d for d in dd["diffs"] if d["official"] == UNREAD]
+    not_corr = [d for d in dd["diffs"] if d["official"] != UNREAD and not d["official"].startswith(("= BDL", "accepted"))]
     if not_corr:
         blockers.append(f"{len(not_corr)} of {len(dd['diffs'])} differing values are NOT official stat corrections: "
                         f"the current NBA.com box score does not match BDL "
@@ -427,7 +465,7 @@ def main():
          f"in a copy of main. *Live* below means the NBA.com (nba-editorial-bots) values and their build.", ""]
     L += ["## Verdict", ""]
     n_acc = sum(1 for d in dd["diffs"] if d["official"].startswith("accepted"))
-    L += verdict(blockers, not_corr, n_acc)
+    L += verdict(blockers, not_corr, n_acc, unread)
     L += ["", "## Data", "",
           f"| | |", "|---|---|",
           f"| Games in both (through {through}) | {dd['games']} |",
@@ -512,7 +550,9 @@ def main():
     with open(OUT_MD, "w", encoding="utf-8") as f:
         f.write(md)
     print(md[:6000])
-    return 3 if blockers else 0
+    for d in by_game(unread):              # last, so they survive the workflow's "tail" of this output
+        print(f"::error::couldn't read NBA.com: {unread_line(d)}")
+    return 3 if blockers else 4 if unread else 0
 
 
 if __name__ == "__main__":

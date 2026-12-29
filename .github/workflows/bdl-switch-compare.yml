@@ -74,7 +74,7 @@ jobs:
           python scripts/bdl_switch_compare.py --live live --espn 2>&1 | tail -n 40
           rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
-          [ "$rc" = "0" ] || [ "$rc" = "3" ]
+          [ "$rc" = "0" ] || [ "$rc" = "3" ] || [ "$rc" = "4" ]
 
       - name: Key guard on the report, then summary, PR comment and artifact files
         env:
@@ -114,4 +114,7 @@ jobs:
         run: |
           if [ "${{ steps.cmp.outputs.rc }}" = "3" ]; then
             echo "::error::Something other than a stat correction, an accepted value or the Cup final differs. See the report."; exit 1
+          fi
+          if [ "${{ steps.cmp.outputs.rc }}" = "4" ]; then
+            echo "::error::Couldn't read NBA.com for some values (game and player in the report). No new difference was found. Run it again."; exit 1
           fi
