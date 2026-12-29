@@ -2,8 +2,8 @@
  "about": "Who guarded whom: season totals per pair (offensive player, defender) in NBA.com ids, for hoopsmatic.com/matchups/. Added up from Ball Don't Lie by bdl_matchups.py.",
  "season": "2026-27",
  "cutoff": "2026-12-21",
- "through": "2026-12-27",
- "games_counted": 474,
+ "through": "2026-12-28",
+ "games_counted": 478,
  "games": [
   {
    "id": "21717855",
@@ -4270,6 +4270,42 @@
    "phase": "RS",
    "part": "after",
    "rows": 203
+  },
+  {
+   "id": "21718376",
+   "nba_id": "0022600458",
+   "date": "2026-12-28",
+   "game": "NOP @ TOR",
+   "phase": "RS",
+   "part": "after",
+   "rows": 261
+  },
+  {
+   "id": "21718377",
+   "nba_id": "0022600459",
+   "date": "2026-12-28",
+   "game": "CLE @ BOS",
+   "phase": "RS",
+   "part": "after",
+   "rows": 197
+  },
+  {
+   "id": "21718378",
+   "nba_id": "0022600460",
+   "date": "2026-12-28",
+   "game": "GSW @ PHX",
+   "phase": "RS",
+   "part": "after",
+   "rows": 211
+  },
+  {
+   "id": "21718379",
+   "nba_id": "0022600461",
+   "date": "2026-12-28",
+   "game": "MIN @ DEN",
+   "phase": "RS",
+   "part": "after",
+   "rows": 197
   }
  ],
  "waiting": [
@@ -4296,38 +4332,6 @@
    "game": "DEN @ LAL",
    "phase": "RS",
    "why": "no matchups at Ball Don't Lie yet"
-  },
-  {
-   "id": "21718376",
-   "nba_id": "0022600458",
-   "date": "2026-12-28",
-   "game": "NOP @ TOR",
-   "phase": "RS",
-   "why": "no matchups at Ball Don't Lie yet"
-  },
-  {
-   "id": "21718377",
-   "nba_id": "0022600459",
-   "date": "2026-12-28",
-   "game": "CLE @ BOS",
-   "phase": "RS",
-   "why": "no matchups at Ball Don't Lie yet"
-  },
-  {
-   "id": "21718378",
-   "nba_id": "0022600460",
-   "date": "2026-12-28",
-   "game": "GSW @ PHX",
-   "phase": "RS",
-   "why": "no matchups at Ball Don't Lie yet"
-  },
-  {
-   "id": "21718379",
-   "nba_id": "0022600461",
-   "date": "2026-12-28",
-   "game": "MIN @ DEN",
-   "phase": "RS",
-   "why": "no matchups at Ball Don't Lie yet"
   }
  ],
  "left_out": [
@@ -4347,8 +4351,8 @@
    "sha256": "5cbb32ea731a89d1ca6996318d66a555d29034b4fc09d6bb6c5878d6a4b313be"
   },
   "after.csv": {
-   "pairs": 8421,
-   "sha256": "ef59bd18ece9585110897ca46a7373e3da26a5b5952951f545dcc131d2eac1e3"
+   "pairs": 9287,
+   "sha256": "9ccf04ea89934f2085bdc532b8e16206a34f7f18e936354ac8f092d6cb87253c"
   },
   "po.csv": {
    "pairs": 0,
