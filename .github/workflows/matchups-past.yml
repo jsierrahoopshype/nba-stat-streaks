@@ -1,0 +1,112 @@
+name: Matchups past seasons (Ball Don't Lie)
+
+# Compares the finished seasons 2018-19 to 2025-26 at Ball Don't Lie with the NBA.com totals the
+# Matchups section stores (bdl_matchups_past.py). Commits nothing and changes nothing on the site.
+# Each season is pulled once and then kept in actions/cache; raw answers are never committed or
+# uploaded. The artifact holds our own season totals per pair and the report.
+#
+# Once a week one season is pulled again. If its totals are not the ones last reviewed
+# (exports/matchups-past.json) the run fails, GitHub emails it, and nothing is applied.
+on:
+  pull_request:
+    paths:
+      - bdl_matchups_past.py
+      - .github/workflows/matchups-past.yml
+  schedule:
+    - cron: "43 5 * * 3"       # Wednesdays: one season again, a different one each week
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Pull the seasons again instead of using what was kept"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matchups-past
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      seasons: ${{ steps.pick.outputs.seasons }}
+    steps:
+      - id: pick
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = schedule ]; then
+            echo "seasons=[$((2018 + $(date +%s) / 604800 % 8))]" >> "$GITHUB_OUTPUT"
+          else
+            echo "seasons=[2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]" >> "$GITHUB_OUTPUT"
+          fi
+
+  season:
+    needs: pick
+    # never for pull requests from forks (no key there, and none should be offered)
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2          # 200 calls a minute each; the plan allows 600
+      matrix:
+        season: ${{ fromJSON(needs.pick.outputs.seasons) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jsierrahoopshype/nba-matchups
+          path: .site
+          sparse-checkout: data/totals
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Restore the season (never committed)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/matchups-cache/past
+          key: matchups-past-v1-${{ matrix.season }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: matchups-past-v1-${{ matrix.season }}-
+
+      - name: Pull and compare
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+          SEASON: ${{ matrix.season }}
+          FULL: ${{ (inputs.full || github.event_name == 'schedule') && '--full' || '' }}
+        run: |
+          set -euo pipefail
+          rc=0
+          python bdl_matchups_past.py "$SEASON" --nba .site/data/totals --check $FULL || rc=$?
+          cat data/matchups-past/*/report.md >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+      - name: Key guard
+        id: guard
+        if: ${{ !cancelled() }}
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+
+      - name: Keep the season (never committed)
+        uses: actions/cache/save@v4
+        with:
+          path: data/matchups-cache/past
+          key: matchups-past-v1-${{ matrix.season }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.guard.outcome == 'success' }}
+        with:
+          name: past-${{ matrix.season }}
+          path: data/matchups-past
+          retention-days: 14
