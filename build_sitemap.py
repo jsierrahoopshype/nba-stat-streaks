@@ -31,6 +31,9 @@ STATE_FILE = os.path.join(ROOT, "sitemap-lastmod.json")
 SKIP_DIRS = {".git", ".github", "data", "node_modules", "__pycache__"}
 NOINDEX_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', re.I)
 PAGE_TAIL = b"</body></html>\n"
+# The script that shortens a player page's tables on a phone (build_site.PLAYER_TABLES_TAG):
+# layout, not content.
+LAYOUT_TAG = b'<script src="../player-tables.js"></script>\n'
 CANON_RE = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', re.I)
 
 
@@ -62,6 +65,7 @@ def public_pages():
             # them (build_site.scripts_for) did not move any page's lastmod.
             if raw.endswith(PAGE_TAIL):
                 raw = raw[: -len(PAGE_TAIL)]
+            raw = raw.replace(LAYOUT_TAG, b"")
             text = raw.decode("utf-8", errors="replace")
             if NOINDEX_RE.search(text):
                 continue
