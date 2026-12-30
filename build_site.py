@@ -476,6 +476,8 @@ def search_box():
 # player-tables.js shortens a player page's tables on a phone. build_sitemap.py leaves this
 # exact line out of the content hash, so adding it moved no page's lastmod: keep both the same.
 PLAYER_TABLES_TAG = '<script src="../player-tables.js"></script>\n'
+# board-list.js: the same for the leaderboards (index, droughts, feats), two lines per row.
+BOARD_LIST_TAG = '<script src="board-list.js"></script>\n'
 
 
 def scripts_for(prefix, extra=""):
@@ -522,7 +524,7 @@ def build_index_html(meta):
             "rebounds, assists, steals, blocks and threes in a row — regular season, playoffs and combined.")
     return (head("NBA Statistical Streaks: every consecutive-game streak | HoopsMatic", desc)
             + nav("lb") + body
-            + scripts_for("", '<script src="streaks-data.js"></script>\n' + RENDER_JS + "\n"))
+            + scripts_for("", '<script src="streaks-data.js"></script>\n' + RENDER_JS + "\n" + BOARD_LIST_TAG))
 
 
 # --------------------------------------------------------------------------- #
@@ -554,7 +556,7 @@ def build_droughts_html(meta):
             "in a row, regular season, playoffs and combined. Ungated: career non-scorers included.")
     return (head("NBA Statistical Droughts — Longest Sub-Threshold Streaks | HoopsMatic", desc, path="droughts.html")
             + nav("droughts") + body
-            + scripts_for("", '<script src="droughts-leaderboard-data.js"></script>\n' + DROUGHT_RENDER_JS + "\n"))
+            + scripts_for("", '<script src="droughts-leaderboard-data.js"></script>\n' + DROUGHT_RENDER_JS + "\n" + BOARD_LIST_TAG))
 
 
 # --------------------------------------------------------------------------- #
@@ -581,7 +583,7 @@ def build_feats_html(feats):
             "20-rebound and 20-assist games — regular-season totals.")
     return (head("NBA Rarest Feats — Triple-Doubles, 50-Point Games & More | HoopsMatic", desc, path="feats.html")
             + nav("feats") + body
-            + scripts_for("", '<script src="feats-data.js"></script>\n' + FEATS_RENDER_JS + "\n"))
+            + scripts_for("", '<script src="feats-data.js"></script>\n' + FEATS_RENDER_JS + "\n" + BOARD_LIST_TAG))
 
 
 # --------------------------------------------------------------------------- #
