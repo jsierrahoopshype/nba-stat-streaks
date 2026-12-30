@@ -55,18 +55,21 @@ def ndjson(path):
 
 
 def match_games(ours, bdl):
-    """{our game id: BDL game id}: same date (then a day either side), at least half the players."""
+    """{our game id: BDL game id}, one to one. Each game is (date, players, {the two scores}). First the
+    same date and score, then a day either side, then any date (rescheduled games), then the same date
+    whatever the score. Always at least half the players in common."""
     by_date = collections.defaultdict(list)
-    for g, (date, ps) in bdl.items():
-        by_date[date].append(g)
+    for g, v in bdl.items():
+        by_date[v[0]].append(g)
     out, used = {}, set()
-    for shift in ((0,), (-1, 1)):
-        for g, (date, ps) in sorted(ours.items()):
+    for shift, score in (((0,), True), ((-1, 1), True), (None, True), ((0, -1, 1), False)):
+        for g, (date, ps, pts) in sorted(ours.items()):
             if g in out:
                 continue
             d = datetime.date.fromisoformat(date)
-            c = [(len(ps & bdl[b][1]) / max(1, min(len(ps), len(bdl[b][1]))), b)
-                 for s in shift for b in by_date[(d + datetime.timedelta(s)).isoformat()] if b not in used]
+            near = bdl if shift is None else [b for s in shift for b in by_date[(d + datetime.timedelta(s)).isoformat()]]
+            c = [(len(ps & bdl[b][1]) / max(1, min(len(ps), len(bdl[b][1]))), b) for b in near
+                 if b not in used and (not score or bdl[b][2] == pts)]
             if c and max(c)[0] >= .5:
                 out[g] = max(c)[1]
                 used.add(max(c)[1])
@@ -105,15 +108,21 @@ def season(job):
         v["played"] = bool(some or v["min"])
         v["home"] = r[3] == games[r[1]][5]
         theirs[r[1]][int(pid)] = v
-    m = match_games({g: (next(iter(p.values()))[0]["date"], set(p)) for g, p in ours.items()},
-                    {g: (games[g][1], {p for p, v in ps.items() if v["played"]})
+    score = {g["gameId"]: tuple(sorted((g["homeScore"], g["awayScore"])))
+             for g in ndjson(os.path.join(src, "data", str(end), "games.ndjson"))}
+    m = match_games({g: (next(iter(p.values()))[0]["date"], set(p), score.get(g)) for g, p in ours.items()},
+                    {g: (games[g][1], {p for p, v in ps.items() if v["played"]}, tuple(sorted((games[g][7] or 0, games[g][8] or 0))))
                      for g, ps in theirs.items()})
+    home, moved, same_nopm = set(), 0, 0
     out, by_stat, same, n, missing, min1 = [], collections.Counter(), 0, 0, 0, 0
     for g, ps in sorted(ours.items()):
         date = next(iter(ps.values()))[0]["date"]
         b = theirs.get(m.get(g))
         if b is None:
             out.append(f"NOGAME\t{lab}\t{g}\t{date}\t{len(ps)} lines")
+        elif games[m[g]][1] != date:
+            moved += 1
+            out.append(f"DATE\t{lab}\t{g}\t{date}\t{games[m[g]][1]}")
         for pid, rows in ps.items():
             for r in rows:
                 n += 1
@@ -138,18 +147,19 @@ def season(job):
                         continue
                     bad.append((k, o, t))
                 if v["home"] != bool(r["homeGame"]):
-                    bad.append(("home", r["homeGame"], int(v["home"])))
+                    home.add(g)                   # not a stat: listed, never counted against a line
                 for k, o, t in bad:
                     by_stat[k + ("" if o is not None and t is not None else " (blank BDL)" if t is None else " (blank ours)")] += 1
                     out.append(f"DIFF\t{lab}\t{g}\t{date}\t{pid}\t{r['name']}\t{r['team']}\t{k}\t{o}\t{t}")
                 same += not bad
+                same_nopm += not [x for x in bad if x[0] != "pm" or x[2] is not None]
         for pid, v in (b or {}).items():
             if pid not in ps and v["played"]:
                 out.append(f"EXTRA\t{lab}\t{g}\t{date}\t{pid}\tmin {v['min']} pts {v['pts']} reb {v['reb']} ast {v['ast']}")
     gone = set(theirs) - set(m.values())
     for b in sorted(gone, key=lambda x: games[x][1]):
         out.append(f"EXTRAGAME\t{lab}\t{b}\t{games[b][1]}\t{games[b][7]}-{games[b][8]}\tpostseason {games[b][4]}")
-    t = {"season": lab, "games": len(ours), "games_bdl": sum(g in m for g in ours), "lines": n, "same": same,
+    t = {"season": lab, "games": len(ours), "games_bdl": sum(g in m for g in ours), "lines": n, "same": same, "same_nopm": same_nopm, "home": sorted(home), "dates": moved,
          "missing": missing, "extra": sum(x.startswith("EXTRA\t") for x in out), "extra_games": len(gone),
          "min1": min1, "unmapped": len(unmapped), "by_stat": by_stat.most_common(), "shown": len(shown)}
     return lab, t, out
@@ -169,9 +179,12 @@ def main():
                 continue
             p = 100 * t["same"] / t["lines"]
             t["pct"] = int(p * 1000) / 1000        # cut, never rounded up
+            t["pct_nopm"] = int(100000 * t["same_nopm"] / t["lines"]) / 1000   # blank plus-minus not counted
             print("TABLE", json.dumps(t), flush=True)
-            if p >= LIST_FROM:
-                print("\n".join(out), flush=True)
+            # a blank plus-minus on every line is said once, in the table, not 27,000 times
+            near = 100 * t["same_nopm"] / t["lines"] >= LIST_FROM
+            keep = [x for x in out if not (x.endswith("\tNone") and "\tpm\t" in x)] if near else [x for x in out if x[:5] in ("NOGAM", "EXTRA")]
+            print("\n".join(keep), flush=True)
 
 
 if __name__ == "__main__":
