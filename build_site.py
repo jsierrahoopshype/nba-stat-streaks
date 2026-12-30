@@ -473,6 +473,11 @@ def search_box():
             '<div class="ac" role="listbox"></div></div>')
 
 
+# player-tables.js shortens a player page's tables on a phone. build_sitemap.py leaves this
+# exact line out of the content hash, so adding it moved no page's lastmod: keep both the same.
+PLAYER_TABLES_TAG = '<script src="../player-tables.js"></script>\n'
+
+
 def scripts_for(prefix, extra=""):
     return (f'<script>var PLAYER_PREFIX="{prefix}players/";</script>\n'
             f'<script src="{prefix}search-index.js"></script>\n{extra}{GLOBAL_SEARCH_JS}\n'
@@ -785,7 +790,7 @@ def build_player_page(pid, ctx):
         f'</div>\n'
     )
     return (head(title, desc, prefix="../", path=f"players/{slug}.html") + DROUGHT_TOGGLE_CSS + nav("lb", prefix="../")
-            + body + DROUGHT_TOGGLE_JS + scripts_for("../"))
+            + body + DROUGHT_TOGGLE_JS + scripts_for("../", PLAYER_TABLES_TAG))
 
 
 # --------------------------------------------------------------------------- #
