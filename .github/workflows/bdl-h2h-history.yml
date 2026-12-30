@@ -51,3 +51,15 @@ jobs:
         with:
           path: data/bdl-history/raw-h2h
           key: bdl-h2h-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      # No Ball Don't Lie call and no key from here on: the pull against the public copy
+      # Head to Head's history was made from. Prints a report, commits nothing.
+      - uses: actions/checkout@v4
+        if: always() && steps.rawguard.outcome == 'success'
+        with:
+          repository: aderoa/nba-boxscores
+          ref: bdd84728053b2dda0b25d63c8031a6bfe47b0d1d
+          path: nba-boxscores
+          persist-credentials: false
+      - name: Compare
+        if: always() && steps.rawguard.outcome == 'success'
+        run: python data/bdl-history/h2h_compare.py nba-boxscores
