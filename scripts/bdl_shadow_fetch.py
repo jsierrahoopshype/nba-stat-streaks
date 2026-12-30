@@ -16,7 +16,7 @@ with status "Final" are kept.
 Also runs a small history probe (~10 calls, one per sample season) to see how
 far back BDL player box scores go and which stats are empty in old seasons.
 
-The key comes from env BALLDONTLIE_API_KEY and is never printed. The trial key
+The key comes from env BALLDONTLIE_API_KEY, is never printed and never follows a redirect. The trial key
 allows 5 requests/minute, so calls are spaced at least 13 s apart, and a 429 is
 retried after a longer wait.
 
@@ -44,6 +44,16 @@ HISTORY_SEASONS = [1946, 1955, 1965, 1973, 1979, 1985, 1996, 2005, 2015, 2024]
 _last_call = [0.0]
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Never follow a redirect: Python would send the key along to the new address."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+OPEN = urllib.request.build_opener(NoRedirect).open
+
+
 def _key():
     k = os.environ.get("BALLDONTLIE_API_KEY", "").strip()
     if not k:
@@ -62,13 +72,15 @@ def get(params, key):
         req = urllib.request.Request(f"{API}?{qs}", headers={
             "Authorization": key, "User-Agent": "stat-streaks-shadow/1.0", "Accept": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            with OPEN(req, timeout=60) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             # Only the status code is logged: the body could in theory echo request data.
             print(f"  HTTP {e.code} on attempt {attempt + 1}", flush=True)
             if e.code in (401, 403):
                 sys.exit(f"BDL refused the key (HTTP {e.code})")
+            if e.code in (301, 302, 303, 307, 308):
+                sys.exit(f"BDL answered with a redirect (HTTP {e.code}); not followed")
             time.sleep(65 if e.code == 429 else 20)
         except (urllib.error.URLError, TimeoutError) as e:
             print(f"  network error on attempt {attempt + 1}: {type(e).__name__}", flush=True)
