@@ -14,9 +14,14 @@ _, by_ramiro, _, m, c = F.run(y, True, study)
 truth, shots = F.run.shots, P.load("shots-%d.json.gz" % y)
 url = "https://raw.githubusercontent.com/jsierrahoopshype/nba-stat-streaks/main/data/bdl/player-map.json"
 site = {k: int(v["nba_id"]) for k, v in json.loads(urllib.request.urlopen(url, timeout=60).read()).items()}
+if y == 2025:  # the live map holds this season's players only
+    site = {str(b): v for b, v in by_ramiro.items()}
 n, why, bad = collections.Counter(), collections.Counter(), []
 for gid, b in m.items():
-    raw = c[str(b["id"])]
+    raw = c.get(str(b["id"]))
+    if not raw or not shots.get(str(b["id"])):
+        n["not in the cache"] += 1
+        continue
     plays = [dict(zip(("order", "period", "clock", "type", "shooting_play", "scoring_play", "participants"), p)) for p in raw["plays"]]
     lu = [{"player": {"id": p}, "team": {"id": t}, "starter": s} for p, t, s, _ in raw["lineup"]]
     mine = [(s["p"], s["c"], site.get(str(s["pid"])), s["m"]) for s in map(P.theirs_shot, shots.get(str(b["id"]), []))]
