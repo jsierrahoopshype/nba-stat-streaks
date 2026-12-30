@@ -147,8 +147,8 @@ def walk(game, pmap):
         if acts and who and who[0] in team and who[0] not in five[team[who[0]]]:
             why.append("a play by a player who is on the bench")
         if p[4] and who and not kind.startswith("free throw"):
-            out.append((per, int(c), who[0], p[5], {t: frozenset(v) for t, v in five.items()}, (per, int(c)) in changes))
-    named = [(per, c, pmap.get(w), m, [frozenset(pmap.get(x, -x) for x in v) for v in f.values()], ch) for per, c, w, m, f, ch in out]
+            out.append((per, int(c), who[0], p[5], {t: frozenset(v) for t, v in five.items()}, (per, int(c)) in changes, i))
+    named = [(per, c, pmap.get(w), m, [frozenset(pmap.get(x, -x) for x in v) for v in f.values()], ch, i) for per, c, w, m, f, ch, i in out]
     return named, sorted(set(why))
 
 
@@ -157,7 +157,7 @@ def num(v):
     return int(s) if s.isdigit() else None
 
 
-def run(season, offline):
+def run(season, offline, study=None):
     df = ramiro(season)
     df["gid"] = df.game_id.astype(str).str.zfill(10)
     api = None if offline else P.Client()
@@ -224,9 +224,13 @@ def run(season, offline):
             t = ix.get(s[:4], [])
             if len(t) != cnt[s[:4]]:
                 k["not found"] += 1
+                if study is not None and not why:
+                    study.append((g["id"], s, None, raw))
                 continue
             ok = {s[4], s[5]} == set(t[i][4])
             k["same" if ok else "different"] += 1
+            if study is not None and not why and (t[i][5] or not ok):
+                study.append((g["id"], s, t[i], raw))
             if t[i][5]:
                 k["sub that second"] += 1
                 k["sub that second, different"] += not ok
@@ -240,6 +244,8 @@ def run(season, offline):
            "pct": {k: round(100 * v["same"] / v["shots"], 4) if v["shots"] else None for k, v in n.items()},
            "games_with_a_different_five": sum(1 for v in off.values() if v), "worst": off.most_common(12),
            "name_conflicts": sorted(set(conflict))[:20], "unmatched": sorted(unnamed)[:30]}
+    if study is not None:
+        return rep, pmap, whys, m, c
     print("FIVES " + json.dumps(rep, ensure_ascii=False), flush=True)
 
 

@@ -1,0 +1,34 @@
+name: Fives study (Ball Don't Lie, offline)
+
+# TEST ONLY, on its own branch: reads this branch's Actions cache, asks Ball Don't Lie nothing (no key),
+# commits nothing.
+on:
+  push:
+    branches: [claude/happy-brown-khcdem]
+    paths: [.github/workflows/fives-study.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        season: ['2025', '2026']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q pandas pyarrow
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/shots-cache
+          key: shots-past-fives-${{ matrix.season }}-none
+          restore-keys: shots-past-fives-${{ matrix.season }}-
+      - run: python bdl_fives_study.py ${{ matrix.season }}
