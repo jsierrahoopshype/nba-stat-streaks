@@ -54,6 +54,10 @@ def one(season):
         if not lost:
             x, y = plain(a, cols), plain(b, cols)
             r["same_order"] = len(x) == len(y) and bool((x == y).all(axis=None))
+            if len(x) == len(y) and not r["same_order"]:
+                d = {c: (x[c] != y[c]) for c in cols}
+                r["columns_that_differ"] = {c: int(v.sum()) for c, v in d.items() if v.any()}
+                r["examples"] = {c: sorted({"%s > %s" % t for t in zip(x[c][v], y[c][v])})[:12] for c, v in d.items() if v.any()}
             hx, hy = pd.util.hash_pandas_object(x, index=False), pd.util.hash_pandas_object(y, index=False)
             cx, cy = hx.value_counts(), hy.value_counts()
             r["only_today"] = int(cx.sub(cy, fill_value=0).clip(lower=0).sum())

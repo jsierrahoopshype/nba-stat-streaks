@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seasons: [1996 1998, 1999 2001, 2002 2005, 2006 2009, 2010 2013, 2014 2017, 2018 2021, 2022 2025]
+        seasons: [2018 2019, 2020 2021, 2024 2024, 2025 2025]
     steps:
       - uses: actions/checkout@v4
         with:
