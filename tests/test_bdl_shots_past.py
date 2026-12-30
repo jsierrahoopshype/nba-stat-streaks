@@ -67,6 +67,15 @@ class T(unittest.TestCase):
         self.assertEqual(n["union"] - n["identical"], 8)
         self.assertFalse(r["passes"])
 
+    def test_two_postponed_games_told_apart_by_their_shots(self):
+        df = season()
+        df["LOC_X"] += (df["GAME_ID"] % 10) * 7
+        games, c = as_bdl(df)
+        games[0]["date"], games[1]["date"] = "1997-02-20", "1997-02-10"   # in date order they are crossed
+        r = self.run_it(df, games, c)
+        self.assertEqual(sorted(r["told_apart_by_shots"]), ["0029600001", "0029600002"])
+        self.assertEqual((r["identical_pct"], r["missing"]), (100.0, []))
+
     def test_missing_game(self):
         df = season()
         games, c = as_bdl(df)

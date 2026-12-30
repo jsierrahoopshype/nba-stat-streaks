@@ -22,6 +22,7 @@ import argparse
 import collections
 import datetime as dt
 import gzip
+import itertools
 import json
 import math
 import os
@@ -301,8 +302,35 @@ def pair(a, b):
     return out, la, lb
 
 
+def settle(ours, m, c, by):
+    """Postponed games BDL keeps under another day can't be told apart by date when the same two
+    teams have more than one. Their shots can: each takes the BDL game that shares most shots
+    (period, clock, result, spot). Only games matched on another day are looked at."""
+    groups = collections.defaultdict(list)
+    for g in ours:
+        if g["id"] in m and m[g["id"]]["date"] != g["date"]:
+            groups[(g["teams"], g["post"])].append(g["id"])
+    swapped = []
+
+    def keys(shots):
+        return collections.Counter((s["p"], s["c"], s["m"], s["x"], s["y"]) for s in shots)
+    for ids in groups.values():
+        if not 1 < len(ids) <= 5:
+            continue
+        cand = [m[i] for i in ids]
+        a = [keys(our_shots(by[i])) for i in ids]
+        b = [keys(map(theirs_shot, c.get(str(x["id"]), []))) for x in cand]
+        best = max(itertools.permutations(range(len(ids))), key=lambda o: sum(sum((a[i] & b[j]).values()) for i, j in enumerate(o)))
+        for i, j in enumerate(best):
+            if i != j:
+                m[ids[i]] = cand[j]
+                swapped.append(ids[i])
+    return swapped
+
+
 def compare(season, df, ours, theirs, m, c):
     by = {str(k).zfill(10): g for k, g in df.groupby("GAME_ID")}
+    swapped = settle(ours, m, c, by)
     shots, missing, no_shots = {}, [], []
     for g in ours:
         rows = c.get(str(m[g["id"]]["id"]), []) if g["id"] in m else []
@@ -354,7 +382,7 @@ def compare(season, df, ours, theirs, m, c):
     extra = [b for b in theirs if b["id"] not in known and str(b["status"] or "").lower() == "final"]
     moved = {g["id"]: [g["date"], m[g["id"]]["date"], bad_games.get(g["id"], {}).get("off", 0)] for g in ours
              if g["id"] in m and m[g["id"]]["date"] != g["date"]}
-    rep = {"season": season, "games": len(ours), "other_date": moved, "missing": missing, "no_shots": no_shots, "identical_pct": round(pct, 4),
+    rep = {"season": season, "games": len(ours), "other_date": moved, "told_apart_by_shots": swapped, "missing": missing, "no_shots": no_shots, "identical_pct": round(pct, 4),
            "passes": gone == 0 and pct >= PASS_PCT, "counts": dict(n), "phases": {k: dict(v) for k, v in by_phase.items()},
            "bad_games": len(bad_games), "worst": sorted(bad_games.items(), key=lambda kv: -kv[1]["off"])[:12],
            "types": types.most_common(12), "zones": zones.most_common(8), "players": len(pmap), "split_votes": split,
