@@ -108,8 +108,12 @@ def season(job):
         v["played"] = bool(some or v["min"])
         v["home"] = r[3] == games[r[1]][5]
         theirs[r[1]][int(pid)] = v
-    score = {g["gameId"]: tuple(sorted((g["homeScore"], g["awayScore"])))
-             for g in ndjson(os.path.join(src, "data", str(end), "games.ndjson"))}
+    score = {}
+    for g in ndjson(os.path.join(src, "data", str(end), "games.ndjson")):
+        ls = [r for rs in ours.get(g["gameId"], {}).values() for r in rs]
+        score[g["gameId"]] = tuple(sorted(   # a few games have no score written down: add the players up
+            g[k] if g[k] is not None else sum(r["pts"] or 0 for r in ls if r["homeGame"] == h)
+            for k, h in (("homeScore", 1), ("awayScore", 0))))
     m = match_games({g: (next(iter(p.values()))[0]["date"], set(p), score.get(g)) for g, p in ours.items()},
                     {g: (games[g][1], {p for p, v in ps.items() if v["played"]}, tuple(sorted((games[g][7] or 0, games[g][8] or 0))))
                      for g, ps in theirs.items()})
