@@ -1,0 +1,42 @@
+name: Shots past seasons test (Ball Don't Lie)
+
+# TEST ONLY, on its own branch. Compares past seasons of shots at Ball Don't Lie with the archive
+# NBA Shot Charts uses (bdl_shots_past.py). Commits nothing and changes nothing on any site. Raw
+# answers live only in this branch's Actions cache; the log and artifact hold counts.
+on:
+  push:
+    branches: [claude/happy-brown-khcdem]
+    paths: [.github/workflows/shots-past-test.yml, bdl_shots_past.py]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shots-past-test
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q pandas pyarrow
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/shots-cache
+          key: shots-past-probe-${{ github.run_id }}
+          restore-keys: shots-past-probe-
+      - env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python bdl_shots_past.py probe
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: data/shots-cache
+          key: shots-past-probe-${{ github.run_id }}
