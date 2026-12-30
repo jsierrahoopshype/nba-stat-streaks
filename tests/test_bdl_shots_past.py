@@ -76,10 +76,16 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_it(df, games, c)["no_shots"], ["0029600003"])
 
     def test_a_day_off_only_when_alone(self):
-        ours = [{"id": "x", "date": "1996-11-02", "teams": frozenset((1610612737, 1610612738))}]
-        b = lambda i, d: {"id": i, "date": d, "h": 1, "v": 2}
+        ours = [{"id": "x", "post": False, "date": "1996-11-02", "teams": frozenset((1610612737, 1610612738))}]
+        b = lambda i, d: {"id": i, "date": d, "h": 1, "v": 2, "post": False, "status": "Final"}
         self.assertEqual(P.match_games(ours, [b(1, "1996-11-01")])["x"]["id"], 1)
         self.assertEqual(P.match_games(ours, [b(1, "1996-11-01"), b(2, "1996-11-03")]), {})
+
+    def test_postponed(self):
+        ours = [{"id": "x", "post": False, "date": "1996-12-20", "teams": frozenset((1610612737, 1610612738))}]
+        b = {"id": 7, "date": "1996-11-02", "h": 1, "v": 2, "post": False, "status": "Final"}
+        self.assertEqual(P.match_games(ours, [b])["x"]["id"], 7)
+        self.assertEqual(P.match_games(ours, [dict(b, status="Postponed")]), {})
 
 
 if __name__ == "__main__":

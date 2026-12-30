@@ -138,6 +138,17 @@ def match_games(ours, theirs):
             if len(c) == 1:
                 out[g["id"]] = c[0]
                 used.add(c[0]["id"])
+    # A postponed game can keep another day at BDL. What is left between two teams is paired in date
+    # order when both sides have the same number left; the shots then show whether that was right.
+    left = collections.defaultdict(list)
+    for g in ours:
+        if g["id"] not in out:
+            left[(g["teams"], g["post"])].append(g)
+    for (teams, post), gs in left.items():
+        c = [b for b in by[teams] if b["id"] not in used and b.get("post") == post and str(b.get("status") or "").lower() == "final"]
+        if len(c) == len(gs):
+            for g, b in zip(sorted(gs, key=lambda g: g["date"]), sorted(c, key=lambda b: b["date"])):
+                out[g["id"]] = b
     return out
 
 
@@ -341,7 +352,9 @@ def compare(season, df, ours, theirs, m, c):
     pct = 100 * n["identical"] / max(1, n["union"])
     known = {x["id"] for x in m.values()}
     extra = [b for b in theirs if b["id"] not in known and str(b["status"] or "").lower() == "final"]
-    rep = {"season": season, "games": len(ours), "missing": missing, "no_shots": no_shots, "identical_pct": round(pct, 4),
+    moved = {g["id"]: [g["date"], m[g["id"]]["date"], bad_games.get(g["id"], {}).get("off", 0)] for g in ours
+             if g["id"] in m and m[g["id"]]["date"] != g["date"]}
+    rep = {"season": season, "games": len(ours), "other_date": moved, "missing": missing, "no_shots": no_shots, "identical_pct": round(pct, 4),
            "passes": gone == 0 and pct >= PASS_PCT, "counts": dict(n), "phases": {k: dict(v) for k, v in by_phase.items()},
            "bad_games": len(bad_games), "worst": sorted(bad_games.items(), key=lambda kv: -kv[1]["off"])[:12],
            "types": types.most_common(12), "zones": zones.most_common(8), "players": len(pmap), "split_votes": split,

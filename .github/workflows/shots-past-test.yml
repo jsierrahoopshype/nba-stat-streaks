@@ -1,12 +1,14 @@
 name: Shots past seasons test (Ball Don't Lie)
 
 # TEST ONLY, on its own branch. Compares past seasons of shots at Ball Don't Lie with the archive
-# NBA Shot Charts uses (bdl_shots_past.py). Commits nothing and changes nothing on any site. Raw
-# answers live only in this branch's Actions cache; the log and artifact hold counts.
+# NBA Shot Charts uses (bdl_shots_past.py), and the fives its play-by-play gives with Ramiro
+# Bentes' (bdl_fives_past.py). Commits nothing and changes nothing on any site. Raw answers live
+# only in this branch's Actions cache; the log and artifacts hold counts. One season at a time, so
+# the 180 requests a minute hold for the whole run; a stopped run continues where it was.
 on:
   push:
     branches: [claude/happy-brown-khcdem]
-    paths: [.github/workflows/shots-past-test.yml, bdl_shots_past.py]
+    paths: [.github/workflows/shots-past-test.yml]
 
 permissions:
   contents: read
@@ -16,9 +18,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  probe:
+  season:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        what: ['2025', fives-2025, fives-2026, '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2017', '2016', '2015', '2014', '2013', '2012', '2011', '2010', '2009', '2008', '2007', '2006', '2005', '2004', '2003', '2002']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,13 +37,26 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: data/shots-cache
-          key: shots-past-probe-${{ github.run_id }}
-          restore-keys: shots-past-probe-
-      - env:
+          key: shots-past-${{ matrix.what }}-${{ github.run_id }}
+          restore-keys: shots-past-${{ matrix.what }}-
+      - name: Pull and compare
+        env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
-        run: python bdl_shots_past.py probe
+          WHAT: ${{ matrix.what }}
+        run: |
+          case "$WHAT" in
+            fives-*) python bdl_fives_past.py "${WHAT#fives-}" ;;
+            *) python bdl_shots_past.py season "$WHAT" ;;
+          esac
+      - name: Key guard
+        if: always()
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+      - run: rm -f data/shots-cache/archive.parquet
+        if: always()
       - uses: actions/cache/save@v4
         if: always()
         with:
           path: data/shots-cache
-          key: shots-past-probe-${{ github.run_id }}
+          key: shots-past-${{ matrix.what }}-${{ github.run_id }}
