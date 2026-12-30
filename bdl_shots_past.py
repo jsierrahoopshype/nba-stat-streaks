@@ -40,7 +40,7 @@ OUT = os.path.join(M.BASE, "data", "shots-past")
 ARCHIVE_URL = "https://huggingface.co/datasets/cdechoch/nba-data-archive/resolve/2cd21e4f8d11ed1d304589433eee51db204fe9c8/merged/shotdetail.parquet"
 FIRST, LAST = 1996, 2025
 PER_MIN = 180
-BATCH, WORKERS = 6, 5
+BATCH, WORKERS = 20, 5
 PASS_PCT = 99.9
 # BDL's current-franchise ids -> NBA.com's (Seattle is Oklahoma City's, Vancouver Memphis's...)
 TEAM = {i + 1: 1610612700 + n for i, n in enumerate(
@@ -190,8 +190,8 @@ def fetch_season(api, season, ours, m):
             c[str(k)] = v
     try:
         with ThreadPoolExecutor(WORKERS) as ex:
-            for i in range(0, len(todo), BATCH * 25):
-                part = todo[i:i + BATCH * 25]
+            for i in range(0, len(todo), BATCH * 10):
+                part = todo[i:i + BATCH * 10]
                 for got in ex.map(lambda b: pull(api, b), [part[j:j + BATCH] for j in range(0, len(part), BATCH)]):
                     keep(got)
                 save(name, c)
