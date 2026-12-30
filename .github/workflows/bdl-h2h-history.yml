@@ -1,8 +1,8 @@
 name: BDL history for Head to Head
 
-# Head to Head (hoopsmatic.com/head-to-head/) only. Reads the Ball Don't Lie history that
-# bdl-history.yml already pulled (Actions cache). Makes no Ball Don't Lie call, uses no key and
-# commits nothing. Runs only on this branch.
+# For hoopsmatic.com/head-to-head/ only. Runs when its own files change on this branch: no
+# schedule. Pulls Ball Don't Lie's past seasons once (continues where it stopped). Commits
+# nothing; the raw answers live only in the Actions cache.
 on:
   push:
     branches: [claude/trusting-darwin-q1cyri]
@@ -16,25 +16,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
+  pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 200
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
       - name: Restore the raw data (never committed)
-        id: raw
         uses: actions/cache/restore@v4
         with:
-          path: data/bdl-history/raw
-          key: bdl-history-v1-none
-          restore-keys: bdl-history-v1-
-      - name: What is there
+          path: data/bdl-history/raw-h2h
+          key: bdl-h2h-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: bdl-h2h-v1-
+      # Exit 3 = paused with progress saved: not a failure.
+      - name: Pull from Ball Don't Lie
+        id: fetch
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
         run: |
-          echo "restored: ${{ steps.raw.outputs.cache-matched-key }}"
-          ls data/bdl-history/raw | wc -l; du -sh data/bdl-history/raw
-          python3 - <<'PY'
-          import json
-          s = json.load(open('data/bdl-history/raw/state.json'))
-          print(len(s), 'jobs; not done:', [k for k, v in s.items() if not v.get('done')])
-          print('stat rows', sum(v['rows'] for k, v in s.items() if k.startswith('stats-')), 'pages', sum(v['pages'] for v in s.values()))
-          PY
+          rc=0; python data/bdl-history/h2h_pull.py || rc=$?
+          if [ "$rc" = 3 ]; then echo "::warning::Paused before the end; run again to continue."; exit 0; fi
+          exit "$rc"
+      - name: Key guard on the pulled data
+        id: rawguard
+        if: always() && steps.fetch.outcome != 'skipped'
+        env:
+          BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
+        run: python scripts/bdl_shadow_keyguard.py
+      - name: Save the raw data (never committed)
+        if: always() && steps.rawguard.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: data/bdl-history/raw-h2h
+          key: bdl-h2h-v1-${{ github.run_id }}-${{ github.run_attempt }}
