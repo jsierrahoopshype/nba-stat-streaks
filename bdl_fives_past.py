@@ -245,6 +245,7 @@ def run(season, offline, study=None):
            "games_with_a_different_five": sum(1 for v in off.values() if v), "worst": off.most_common(12),
            "name_conflicts": sorted(set(conflict))[:20], "unmatched": sorted(unnamed)[:30]}
     if study is not None:
+        run.shots, run.post = shots, {g["id"]: g["post"] for g in ours}
         return rep, pmap, whys, m, c
     print("FIVES " + json.dumps(rep, ensure_ascii=False), flush=True)
 

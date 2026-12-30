@@ -31,4 +31,12 @@ jobs:
           path: data/shots-cache
           key: shots-past-fives-${{ matrix.season }}-none
           restore-keys: shots-past-fives-${{ matrix.season }}-
-      - run: python bdl_fives_study.py ${{ matrix.season }}
+      - uses: actions/cache/restore@v4
+        if: matrix.season == '2025'
+        with:
+          path: data/shots-cache
+          key: shots-past-2025-none
+          restore-keys: shots-past-2025-
+      - run: python bdl_fives_safe.py ${{ matrix.season }} --offline --proxy
+      - run: python bdl_fives_safe.py ${{ matrix.season }} --offline
+        if: matrix.season == '2025'
