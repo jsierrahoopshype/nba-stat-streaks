@@ -6,12 +6,17 @@ name: Matchups past seasons (Ball Don't Lie)
 # uploaded. The artifact holds our own season totals per pair and the report.
 #
 # Once a week one season is pulled again. If its totals are not the ones last reviewed
-# (exports/matchups-past.json) the run fails, GitHub emails it, and nothing is applied.
+# (exports/matchups-past.json) an issue "DOWN: ..." says what changed, and nothing is applied.
+# The issue closes itself once that file holds the new totals, that is, once they were reviewed.
 on:
   pull_request:
     paths:
       - bdl_matchups_past.py
       - .github/workflows/matchups-past.yml
+  push:
+    branches: [main]
+    paths:
+      - exports/matchups-past.json      # a review: close its issue
   schedule:
     - cron: "43 5 * * 3"       # Wednesdays: one season again, a different one each week
   workflow_dispatch:
@@ -30,6 +35,7 @@ concurrency:
 
 jobs:
   pick:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -83,12 +89,15 @@ jobs:
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           SEASON: ${{ matrix.season }}
+          EVENT: ${{ github.event_name }}
           FULL: ${{ (inputs.full || github.event_name == 'schedule') && '--full' || '' }}
         run: |
           set -euo pipefail
           rc=0
           python bdl_matchups_past.py "$SEASON" --nba .site/data/totals --check $FULL || rc=$?
           cat data/matchups-past/*/report.md >> "$GITHUB_STEP_SUMMARY"
+          # 3 = not the totals last reviewed: the issue tells the owner; a pull request turns red.
+          if [ "$rc" = 3 ] && [ "$EVENT" != pull_request ]; then exit 0; fi
           exit "$rc"
 
       - name: Key guard
@@ -110,3 +119,33 @@ jobs:
           name: past-${{ matrix.season }}
           path: data/matchups-past
           retention-days: 14
+
+  # Opens, updates or closes the issue. Its own job: the only one that may write issues, and
+  # it never sees the key.
+  issue:
+    needs: season
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/download-artifact@v4
+        if: github.event_name != 'push'
+        with:
+          pattern: past-*
+          path: ${{ runner.temp }}/past
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/matchups_past_issue.py "$RUNNER_TEMP/past"

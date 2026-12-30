@@ -22,6 +22,7 @@ or matches two, by his numbers: the same points, shots, assists and turnovers as
 exports/matchups-past.json keeps the checksum of every season's totals as last reviewed. With
 --check a season whose totals are no longer the same ends in 3: Ball Don't Lie corrected it. Nothing
 is applied: the site keeps its numbers until the change is reviewed and the checksums are updated.
+scripts/matchups_past_issue.py tells the owner.
 """
 import argparse
 import collections
@@ -210,7 +211,9 @@ def run(season, c, nba_dir, known):
     n_rs, need = len(ids["RS"]), RS_GAMES.get(season, 1230)
     fit = not missing and not left and n_rs == need and all(r["pct"] >= PASS_PCT for r in res.values())
     rep = {"season": label, "rs_games": n_rs, "rs_games_expected": need, "po_games": len(ids["PO"]),
-           "games_missing": missing, "games_nowhere": nowhere, "left_out": out, "players": how, "unmatched": left, "fit": fit, "sha256": sums_now, "phases": res}
+           "games_missing": missing, "games_nowhere": nowhere, "left_out": out, "players": how, "unmatched": left, "fit": fit, "sha256": sums_now, "reviewed": sums_now == S.load_json(REVIEWED, {}).get(label),
+           "names": {str(i): (nba_names.get(str(i)) or [str(i)])[0]
+                     for r in res.values() for k, _, _ in r["different"][:20] for i in k}, "phases": res}
     M.write(os.path.join(d, "report.json"), json.dumps(rep, ensure_ascii=False, indent=1) + "\n")
     text = markdown(rep, nba_names)
     M.write(os.path.join(d, "report.md"), text)
@@ -267,7 +270,7 @@ def main(argv=None):
             raise SystemExit("BALLDONTLIE_API_KEY is not set")
         c = pull(M.Client(key), a.season, a.full)
     rep = run(a.season, c, a.nba, S.load_json(S.PLAYER_MAP, {}))
-    if a.check and rep["sha256"] != S.load_json(REVIEWED, {}).get(rep["season"]):
+    if a.check and not rep["reviewed"]:
         print("::error::%s changed at Ball Don't Lie since it was last reviewed. Nothing was applied; see the report."
               % rep["season"])
         return 3
