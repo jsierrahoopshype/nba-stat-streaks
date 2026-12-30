@@ -21,9 +21,9 @@ def main(season):
     by = {str(k).zfill(10): g for k, g in df.groupby("GAME_ID")}
     P.settle(ours, m, c, by)
     ram = F.ramiro(season)
-    ram = ram[ram.is_field_goal == 1]
-    his = collections.Counter((str(g).zfill(10), int(p), P.clock(k), F.num(w), int(r == "Made"))
-                              for g, p, k, w, r in zip(ram.game_id, ram.period, ram.clock, ram.player1_name, ram.shot_result))
+    ram = ram[ram.msg_type.isin([1, 2])]
+    his = collections.Counter((str(g).zfill(10), int(p), P.clock(k), F.num(w), int(r == 1))
+                              for g, p, k, w, r in zip(ram.game_id, ram.period, ram.clock, ram.player1_name, ram.msg_type))
     his_games = {k[0] for k in his}
     shots = {g["id"]: (P.our_shots(by[g["id"]]), [P.theirs_shot(r) for r in c.get(str(m[g["id"]]["id"]), [])]) for g in ours if g["id"] in m}
     pmap, _ = P.players_by_shots(shots.values())

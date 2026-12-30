@@ -32,3 +32,4 @@ jobs:
           key: shots-past-${{ matrix.season }}-none
           restore-keys: shots-past-${{ matrix.season }}-
       - run: python bdl_extra_shots.py ${{ matrix.season }}
+# field goals by message type: older seasons have no field-goal mark
