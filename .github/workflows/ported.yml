@@ -1,0 +1,35 @@
+name: Fives rule as Shot Charts has it (test, offline)
+on:
+  push:
+    branches: [claude/happy-brown-khcdem]
+    paths: [.github/workflows/ported.yml]
+permissions:
+  contents: read
+jobs:
+  ported:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        include:
+          - {season: '2026', a: fives-2026, b: safe-2026}
+          - {season: '2025', a: fives-2025, b: '2025'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q pandas pyarrow
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/shots-cache
+          key: shots-past-${{ matrix.a }}-none
+          restore-keys: shots-past-${{ matrix.a }}-
+      - uses: actions/cache/restore@v4
+        with:
+          path: data/shots-cache
+          key: shots-past-${{ matrix.b }}-none
+          restore-keys: shots-past-${{ matrix.b }}-
+      - run: python try_ported.py ${{ matrix.season }}
