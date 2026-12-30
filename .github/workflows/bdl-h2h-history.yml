@@ -1,0 +1,40 @@
+name: BDL history for Head to Head
+
+# Head to Head (hoopsmatic.com/head-to-head/) only. Reads the Ball Don't Lie history that
+# bdl-history.yml already pulled (Actions cache). Makes no Ball Don't Lie call, uses no key and
+# commits nothing. Runs only on this branch.
+on:
+  push:
+    branches: [claude/trusting-darwin-q1cyri]
+    paths: ['.github/workflows/bdl-h2h-history.yml', 'data/bdl-history/h2h_*.py']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bdl-h2h-history
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the raw data (never committed)
+        id: raw
+        uses: actions/cache/restore@v4
+        with:
+          path: data/bdl-history/raw
+          key: bdl-history-v1-none
+          restore-keys: bdl-history-v1-
+      - name: What is there
+        run: |
+          echo "restored: ${{ steps.raw.outputs.cache-matched-key }}"
+          ls data/bdl-history/raw | wc -l; du -sh data/bdl-history/raw
+          python3 - <<'PY'
+          import json
+          s = json.load(open('data/bdl-history/raw/state.json'))
+          print(len(s), 'jobs; not done:', [k for k, v in s.items() if not v.get('done')])
+          print('stat rows', sum(v['rows'] for k, v in s.items() if k.startswith('stats-')), 'pages', sum(v['pages'] for v in s.values()))
+          PY
