@@ -1,0 +1,28 @@
+name: Archive release files against today's shots (test)
+
+# TEST ONLY, on its own branch: no key, no Ball Don't Lie, commits nothing.
+on:
+  push:
+    branches: [claude/happy-brown-khcdem]
+    paths: [.github/workflows/archive-same.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  same:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seasons: [1996 1998, 1999 2001, 2002 2005, 2006 2009, 2010 2013, 2014 2017, 2018 2021, 2022 2025]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q pandas pyarrow
+      - run: python archive_same.py ${{ matrix.seasons }}
