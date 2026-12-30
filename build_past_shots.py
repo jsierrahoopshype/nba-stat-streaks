@@ -94,6 +94,10 @@ def build(season):
                 extra.append(["shot kept from nba_data", gid, a[i]["e"]])
             for i, j in pairs:
                 t, w = b[j], where[i]
+                if not t["zb"] or t["x"] is None:      # half a shot: today's stays whole
+                    n["kept, no zone at BDL"] += 1
+                    extra.append(["shot kept from nba_data", gid, a[i]["e"]])
+                    continue
                 val = {"PLAYER_ID": t["pid"], "TEAM_ID": t["tid"], "PERIOD": t["p"], "MINUTES_REMAINING": t["c"] // 60,
                        "SECONDS_REMAINING": t["c"] % 60, "ACTION_TYPE": say.get(t["act"].lower(), t["act"]),
                        "SHOT_TYPE": "3PT Field Goal" if t["3"] else "2PT Field Goal", "SHOT_ZONE_BASIC": t["zb"],
