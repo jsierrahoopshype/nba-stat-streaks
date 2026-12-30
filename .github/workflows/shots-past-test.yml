@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        what: ['2021']
+        what: ['2021', safe-2026]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,12 +39,19 @@ jobs:
           path: data/shots-cache
           key: shots-past-${{ matrix.what }}-${{ github.run_id }}
           restore-keys: shots-past-${{ matrix.what }}-
+      - uses: actions/cache/restore@v4
+        if: startsWith(matrix.what, 'safe-')
+        with:
+          path: data/shots-cache
+          key: shots-past-fives-2026-none
+          restore-keys: shots-past-fives-2026-
       - name: Pull and compare
         env:
           BALLDONTLIE_API_KEY: ${{ secrets.BALLDONTLIE_API_KEY }}
           WHAT: ${{ matrix.what }}
         run: |
           case "$WHAT" in
+            safe-*) python bdl_fives_safe.py "${WHAT#safe-}" ;;
             fives-*) python bdl_fives_past.py "${WHAT#fives-}" ;;
             *) python bdl_shots_past.py season "$WHAT" ;;
           esac
