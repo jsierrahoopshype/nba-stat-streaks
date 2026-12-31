@@ -7,7 +7,7 @@ public copy. No Ball Don't Lie call, no key. Prints a report; writes and commits
   python data/bdl-history/h2h_compare.py <nba-boxscores checkout> [first end year] [last end year]
 
 Games are matched by date and by who played (no team codes needed); lines by NBA.com player id.
-For every season it prints one TABLE line, then for seasons with 99.5% or more identical lines
+For every season it prints one TABLE line, then for seasons with 98% or more identical lines
 every difference as a tab-separated DIFF line, missing games and lines, and lines only BDL has.
 """
 import collections
@@ -25,7 +25,7 @@ RAW = os.path.join(HERE, "raw-h2h")
 PMAP = os.path.join(HERE, "player-map.json")
 # ours -> BDL column in the pulled rows ([stat id, game id, player id, team id, min, ...])
 BDL = ["min", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "tov", "pf", "pts", "pm"]
-LIST_FROM = 99.5      # print every difference from this share of identical lines up
+LIST_FROM = 98      # print every difference from this share of identical lines up
 PM_FROM = 1997        # Head to Head shows plus-minus from 1996-97
 
 
@@ -158,6 +158,9 @@ def season(job):
                 v = (b or {}).get(pid)
                 if v is None or len(rows) > 1:
                     missing += 1
+                    if len(rows) > 1 and v is not None:
+                        out.append(f"BOTH\t{lab}\t{g}\t{date}\t{pid}\t{r['name']}\t{r['team']}\t{'BDL has him here' if v['home'] == bool(r['homeGame']) else 'not here in BDL'}\t"
+                                   + " ".join(f"{k} {r[k]}/{v[k]}" for k in BDL))
                     if b is not None:
                         out.append(f"NOLINE\t{lab}\t{g}\t{date}\t{pid}\t{r['name']}\t{r['team']}\tmin {r['min']} pts {r['pts']}"
                                    + ("\ton both teams" if len(rows) > 1 else ""))
