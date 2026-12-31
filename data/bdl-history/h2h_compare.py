@@ -16,6 +16,8 @@ import gzip
 import json
 import os
 import sys
+import re
+import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,6 +27,11 @@ PMAP = os.path.join(HERE, "player-map.json")
 BDL = ["min", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "tov", "pf", "pts", "pm"]
 LIST_FROM = 99.5      # print every difference from this share of identical lines up
 PM_FROM = 1997        # Head to Head shows plus-minus from 1996-97
+
+
+def plain(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv)\b", "", s))
 
 
 def whole(v):
@@ -55,9 +62,9 @@ def ndjson(path):
 
 
 def match_games(ours, bdl):
-    """{our game id: BDL game id}, one to one. Each game is (date, players, {the two scores}). First the
-    same date and score, then a day either side, then any date (rescheduled games), then the same date
-    whatever the score. Always at least half the players in common."""
+    """{our game id: BDL game id}, one to one. Each game is (date, players, the points of each side's
+    players added up: written scores can be swapped between two games). First the same date and points, then a day either side, then any date (rescheduled games), then the same date
+    whatever the points. Always at least half the players in common."""
     by_date = collections.defaultdict(list)
     for g, v in bdl.items():
         by_date[v[0]].append(g)
@@ -78,8 +85,10 @@ def match_games(ours, bdl):
 
 def season(job):
     src, end = job
-    pmap = {int(k): v.get("nba_id") for k, v in json.load(open(PMAP, encoding="utf-8")).items()}
+    people = json.load(open(PMAP, encoding="utf-8"))
+    pmap = {int(k): v.get("nba_id") for k, v in people.items()}
     lab = f"{end - 1}-{end % 100:02d}"
+    print_later = []
     stats = {r[0]: r for r in read(f"stats-{end - 1}") + read(f"playin-{end - 1}")}
     games = {g[0]: g for g in read(f"games-{end - 1}")}
     lines = ndjson(os.path.join(src, "data", str(end), "boxscores.ndjson"))
@@ -92,6 +101,19 @@ def season(job):
             tracked[k] += r[k] is not None and not (k == "min" and end <= 1971 and r[k] == 0)
     shown = [k for k in BDL if tracked[k] >= .01 * len(lines) and (k != "pm" or end >= PM_FROM)
              and (k != "min" or end >= 1952)]
+    # the NBA has two ids for a few players (Loy Vaught, Ike Austin): same name, never both in our season
+    here = {r["personId"]: plain(r["name"]) for r in lines}
+    byname = collections.defaultdict(set)
+    for p, nm in here.items():
+        byname[nm].add(p)
+    seen = {pmap.get(r[2]) for r in stats.values()}
+    for k in {r[2] for r in stats.values()}:
+        p = pmap.get(k)
+        if p is not None and int(p) not in here:
+            c = byname[plain(people[str(k)]["bdl_name"])]
+            if len(c) == 1 and not c & seen:
+                pmap[k] = next(iter(c))
+                print_later.append(f"ALIAS\t{lab}\t{people[str(k)]['bdl_name']}\t{p}\t{pmap[k]}")
     theirs = collections.defaultdict(dict)
     unmapped = collections.Counter()
     for r in stats.values():
@@ -108,17 +130,16 @@ def season(job):
         v["played"] = bool(some or v["min"])
         v["home"] = r[3] == games[r[1]][5]
         theirs[r[1]][int(pid)] = v
-    score = {}
-    for g in ndjson(os.path.join(src, "data", str(end), "games.ndjson")):
-        ls = [r for rs in ours.get(g["gameId"], {}).values() for r in rs]
-        score[g["gameId"]] = tuple(sorted(   # a few games have no score written down: add the players up
-            g[k] if g[k] is not None else sum(r["pts"] or 0 for r in ls if r["homeGame"] == h)
-            for k, h in (("homeScore", 1), ("awayScore", 0))))
-    m = match_games({g: (next(iter(p.values()))[0]["date"], set(p), score.get(g)) for g, p in ours.items()},
-                    {g: (games[g][1], {p for p, v in ps.items() if v["played"]}, tuple(sorted((games[g][7] or 0, games[g][8] or 0))))
+    score = {g["gameId"]: (g["homeScore"], g["awayScore"]) for g in ndjson(os.path.join(src, "data", str(end), "games.ndjson"))}
+
+    def added(ls):
+        return tuple(sorted(sum(pts or 0 for h, pts in ls if h == side) for side in (True, False)))
+    m = match_games({g: (next(iter(p.values()))[0]["date"], set(p), added([(bool(r["homeGame"]), r["pts"]) for rs in p.values() for r in rs]))
+                     for g, p in ours.items()},
+                    {g: (games[g][1], {p for p, v in ps.items() if v["played"]}, added([(v["home"], v["pts"]) for v in ps.values()]))
                      for g, ps in theirs.items()})
     home, moved, same_nopm = set(), 0, 0
-    out, by_stat, same, n, missing, min1 = [], collections.Counter(), 0, 0, 0, 0
+    out, by_stat, same, n, missing, min1 = print_later, collections.Counter(), 0, 0, 0, 0
     for g, ps in sorted(ours.items()):
         date = next(iter(ps.values()))[0]["date"]
         b = theirs.get(m.get(g))
@@ -127,6 +148,10 @@ def season(job):
         elif games[m[g]][1] != date:
             moved += 1
             out.append(f"DATE\t{lab}\t{g}\t{date}\t{games[m[g]][1]}")
+        a = score.get(g)
+        if b is not None and a and None not in a and sorted(a) != sorted((games[m[g]][7] or 0, games[m[g]][8] or 0)):
+            pl = added([(bool(r["homeGame"]), r["pts"]) for rs in ps.values() for r in rs])
+            out.append(f"SCORE\t{lab}\t{g}\t{date}\tours {a[0]}-{a[1]}\tBDL {games[m[g]][7]}-{games[m[g]][8]}\tplayers add up to {pl[1]}-{pl[0]}")
         for pid, rows in ps.items():
             for r in rows:
                 n += 1
@@ -187,7 +212,7 @@ def main():
             print("TABLE", json.dumps(t), flush=True)
             # a blank plus-minus on every line is said once, in the table, not 27,000 times
             near = 100 * t["same_nopm"] / t["lines"] >= LIST_FROM
-            keep = [x for x in out if not (x.endswith("\tNone") and "\tpm\t" in x)] if near else [x for x in out if x[:5] in ("NOGAM", "EXTRA")]
+            keep = [x for x in out if not (x.endswith("\tNone") and "\tpm\t" in x)] if near else [x for x in out if x[:5] in ("NOGAM", "EXTRA", "SCORE", "ALIAS")]
             print("\n".join(keep), flush=True)
 
 
