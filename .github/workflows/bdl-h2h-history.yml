@@ -2,7 +2,7 @@ name: BDL history for Head to Head
 
 # For hoopsmatic.com/head-to-head/ only. Runs when its own files change on this branch: no
 # schedule. Pulls Ball Don't Lie's past seasons once (continues where it stopped). Commits
-# nothing; the raw answers live only in the Actions cache.
+# nothing; the raw answers live only in the Actions cache. Continued on 31 December 2026.
 on:
   push:
     branches: [claude/trusting-darwin-q1cyri]
