@@ -23,6 +23,7 @@ from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw-h2h")
 PMAP = os.path.join(HERE, "player-map.json")
+CHECK = os.path.join(HERE, "lines-to-check.tsv")   # season, game, player, teammate: did BDL have them play?
 # ours -> BDL column in the pulled rows ([stat id, game id, player id, team id, min, ...])
 BDL = ["min", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "oreb", "dreb", "reb", "ast", "stl", "blk", "tov", "pf", "pts", "pm"]
 LIST_FROM = 98      # print every difference from this share of identical lines up
@@ -188,6 +189,18 @@ def season(job):
         for pid, v in (b or {}).items():
             if pid not in ps and v["played"]:
                 out.append(f"EXTRA\t{lab}\t{g}\t{date}\t{pid}\tmin {v['min']} pts {v['pts']} reb {v['reb']} ast {v['ast']}")
+    if os.path.exists(CHECK):
+        for x in open(CHECK, encoding="utf-8"):
+            ses, g, *who = x.rstrip("\n").split("\t")
+            if ses != lab:
+                continue
+            b, say = theirs.get(m.get(int(g) if int(g) in ours else g)), []
+            for pid in who:
+                v = b.get(int(pid)) if b and pid else None
+                o = (ours.get(int(g)) or ours.get(g) or {}).get(int(pid)) if pid else None
+                say.append("" if not pid else "nogame" if b is None else "none" if v is None else "sat" if not v["played"]
+                           else "same" if o and o[0]["pts"] == v["pts"] else "played")
+            out.append("CHECK\t" + "\t".join([lab, g, *who, *say]))
     gone = set(theirs) - set(m.values())
     for b in sorted(gone, key=lambda x: games[x][1]):
         out.append(f"EXTRAGAME\t{lab}\t{b}\t{games[b][1]}\t{games[b][7]}-{games[b][8]}\tpostseason {games[b][4]}")
@@ -215,7 +228,7 @@ def main():
             print("TABLE", json.dumps(t), flush=True)
             # a blank plus-minus on every line is said once, in the table, not 27,000 times
             near = 100 * t["same_nopm"] / t["lines"] >= LIST_FROM
-            keep = [x for x in out if not (x.endswith("\tNone") and "\tpm\t" in x)] if near else [x for x in out if x[:5] in ("NOGAM", "EXTRA", "SCORE", "ALIAS")]
+            keep = [x for x in out if not (x.endswith("\tNone") and "\tpm\t" in x)] if near else [x for x in out if x[:5] in ("NOGAM", "EXTRA", "SCORE", "ALIAS", "CHECK")]
             print("\n".join(keep), flush=True)
 
 
