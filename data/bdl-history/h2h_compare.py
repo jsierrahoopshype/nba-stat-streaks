@@ -63,13 +63,13 @@ def ndjson(path):
 
 def match_games(ours, bdl):
     """{our game id: BDL game id}, one to one. Each game is (date, players, the points of each side's
-    players added up: written scores can be swapped between two games). First the same date and points, then a day either side, then any date (rescheduled games), then the same date
-    whatever the points. Always at least half the players in common."""
+    players added up: written scores can be swapped between two games). First the same date and points, then a day either side, then the same date whatever the points (a line can be missing), then any date
+    (rescheduled games). Always at least half the players in common."""
     by_date = collections.defaultdict(list)
     for g, v in bdl.items():
         by_date[v[0]].append(g)
     out, used = {}, set()
-    for shift, score in (((0,), True), ((-1, 1), True), (None, True), ((0, -1, 1), False)):
+    for shift, score in (((0,), True), ((-1, 1), True), ((0,), False), (None, True), ((-1, 1), False)):
         for g, (date, ps, pts) in sorted(ours.items()):
             if g in out:
                 continue
