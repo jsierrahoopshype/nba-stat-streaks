@@ -1,7 +1,6 @@
-/* Player pages on a phone: each table shows its best 3 runs, one line each, and
-   one tap opens the rest with the teams. Every row is in the page's HTML; this
-   only hides the later ones from view, so without this script all of them show.
-   Desktop keeps its tables. Which tables are open, the Streaks/Droughts tab and
+/* Player pages on a phone: inside a mark that was opened, one line per run with its
+   teams under it. Every row is in the page's HTML.
+   Desktop keeps its tables. Which marks are open, the Streaks/Droughts tab and
    the scroll are kept in the history entry, so Back returns to the same place. */
 (function () {
   "use strict";
@@ -43,58 +42,22 @@
     "}";
   document.head.appendChild(css);
 
-  var cards = [];
-  [].forEach.call(document.querySelectorAll(".table-card"), function (card) {
-    var cap = card.previousElementSibling;
-    if (!cap || !cap.classList.contains("tcap")) { card.classList.add("feats"); return; }
-    var left = card.querySelectorAll("tbody tr").length - 3;
-    var btn = document.createElement("button");
-    var name = document.createElement("span");
-    var more = document.createElement("span");
-    btn.type = "button";
-    more.className = "more";
-    more.textContent = left > 0 ? left + " more, teams" : "Teams";
-    while (cap.firstChild) name.appendChild(cap.firstChild);
-    btn.appendChild(name);
-    btn.appendChild(more);
-    cap.appendChild(btn);
-    cap.classList.add("tk");
-    card.classList.add("short");
-    var entry = {
-      set: function (open) {
-        card.classList.toggle("open", open);
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-      },
-      isOpen: function () { return card.classList.contains("open"); }
-    };
-    btn.addEventListener("click", function () { entry.set(!entry.isOpen()); });
-    entry.set(false);
-    cards.push(entry);
-  });
-
-  // the column headings are not shown on a phone, so say once what a line holds
-  ["view-streaks", "view-droughts"].forEach(function (id) {
-    var view = document.getElementById(id);
-    var first = view && view.querySelector("h2");
-    if (!first || !view.querySelector(".tcap")) return;
-    var note = document.createElement("p");
-    note.className = "subtitle";
-    note.textContent = "Each line: games in a row, dates, all-time rank.";
-    first.after(note);
-  });
+  // Every mark is a line that opens (details.sub): its table shows all its runs with their teams.
+  var cards = [].slice.call(document.querySelectorAll("details.sub,details.scope"));
+  [].forEach.call(document.querySelectorAll(".table-card"), function (card) { card.classList.add(card.closest("details.sub") ? "open" : "feats"); });
 
   var seg = document.getElementById("player-seg");
   var place = history.state && history.state.streaks;
   if (place) {
     var tab = seg && seg.querySelector('[data-view="' + (place.view === "droughts" ? "droughts" : "streaks") + '"]');
     if (tab) tab.click();
-    cards.forEach(function (c, i) { c.set(place.open.indexOf(i) !== -1); });
+    cards.forEach(function (c, i) { c.open = place.open.indexOf(i) !== -1; });
     requestAnimationFrame(function () { window.scrollTo(0, place.y); });
   }
   window.addEventListener("pagehide", function () {
     var on = seg && seg.querySelector(".tab.active");
     var open = [];
-    cards.forEach(function (c, i) { if (c.isOpen()) open.push(i); });
+    cards.forEach(function (c, i) { if (c.open) open.push(i); });
     history.replaceState({ streaks: { view: on ? on.dataset.view : "streaks", open: open, y: Math.round(window.scrollY) } },
       "", location.href);
   });

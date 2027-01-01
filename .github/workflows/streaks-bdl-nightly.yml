@@ -141,6 +141,8 @@ jobs:
           # Today, record, night and run pages and what they load (build_daily.py)
           git add -A -- '*.html' runs nights data/boards data/follow.json data/picks.json data/run-ids.json \
             data/schedule.json data/injuries.json data/headshots.json
+          # The finder and the box score pages (finder_data.py), read by the hoopsmatic.com Worker
+          git add -A -- data/clubs.json data/finder data/templates
           # BoxScoreLab export, only when the export step succeeded
           if [ "${{ steps.export.outcome }}" = "success" ] && [ -d exports/nba-boxscores ]; then
             git add -A -- exports/nba-boxscores
@@ -150,7 +152,7 @@ jobs:
           echo "Staged $(echo "$staged" | grep -c . || true) file(s)"
 
           # Hard guard: abort if anything outside the allowed set got staged.
-          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|[a-z0-9-]+\.html|runs/[a-z0-9-]+\.html|nights/[0-9-]+\.html|data/boards/[a-z0-9_]+\.json|data/(follow|picks|run-ids|schedule|injuries|headshots)\.json|data/bdl/(player-map|game-map|sub-minute-appearances)\.json|exports/nba-boxscores/manifest\.json|exports/nba-boxscores/data/20[0-9][0-9]/(boxscores|games)\.ndjson)$'; then
+          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|[a-z0-9-]+\.html|runs/[a-z0-9-]+\.html|nights/[0-9-]+\.html|data/boards/[a-z0-9_]+\.json|data/(follow|picks|run-ids|schedule|injuries|headshots)\.json|data/clubs\.json|data/templates/game\.html|data/finder/about\.json|data/finder/[hs]/[a-z]+\.(bin|json|csv)\.gz|data/bdl/(player-map|game-map|sub-minute-appearances)\.json|exports/nba-boxscores/manifest\.json|exports/nba-boxscores/data/20[0-9][0-9]/(boxscores|games)\.ndjson)$'; then
             echo "::error::Out-of-scope file staged; refusing to commit."
             git reset -q; exit 1
           fi

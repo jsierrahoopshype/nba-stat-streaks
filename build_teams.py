@@ -199,9 +199,10 @@ def _render_section(by_scope_type, columns, row_fn, empty):
     html = ""
     for scope_key, scope_label in BS.SCOPES:
         present = any(by_scope_type.get((scope_key, s["id"])) for s in E.STREAKS)
-        html += f'<h3 class="scopeh">{scope_label}</h3>\n'
+        fold = scope_key != "regular"
+        html += f'<details class="scope"><summary><h3>{scope_label}</h3></summary>\n' if fold else f'<h3 class="scopeh">{scope_label}</h3>\n'
         if not present:
-            html += f'<p class="subtitle">{empty}</p>\n'
+            html += f'<p class="subtitle">{empty}</p>\n' + ("</details>" if fold else "")
             continue
         cur_fam = None
         for s in E.STREAKS:
@@ -218,6 +219,7 @@ def _render_section(by_scope_type, columns, row_fn, empty):
             first = entries[0]
             html += (f'<details class="sub"><summary>{BS.esc(s["label"])}<small>{BS.esc(first["player"])}, {first["length"]:,}</small></summary>'
                      f'<div class="table-card"><table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></details>\n')
+        html += "</details>" if fold else ""
     return html
 
 
@@ -229,16 +231,17 @@ def _render_drought_section(by_scope_type, drought_ranks, players):
 
     def plink(e):
         if e["slug"] in players:
-            return (f'<a class="plink" href="../players/{e["slug"]}.html">{BS.esc(e["player"])}</a>'
-                    + flag(e["slug"]))
+            return (f'<span class="pl">{BS.face_img(e["slug"].rsplit("-", 1)[1], 28, True)}<a class="plink" href="../players/{e["slug"]}.html">{BS.esc(e["player"])}</a>'
+                    + flag(e["slug"]) + "</span>")
         return BS.esc(e["player"])          # no player page -> plain text (avoid 404)
 
     html = ""
     for scope_key, scope_label in BS.SCOPES:
         present = any(by_scope_type.get((scope_key, m["id"])) for m in D.DROUGHT_META)
-        html += f'<h3 class="scopeh">{scope_label}</h3>\n'
+        fold = scope_key != "regular"
+        html += f'<details class="scope"><summary><h3>{scope_label}</h3></summary>\n' if fold else f'<h3 class="scopeh">{scope_label}</h3>\n'
         if not present:
-            html += '<p class="subtitle">No qualifying droughts on this team.</p>\n'
+            html += '<p class="subtitle">No qualifying droughts on this team.</p>\n' + ("</details>" if fold else "")
             continue
         cur_fam = None
         for m in D.DROUGHT_META:
@@ -264,6 +267,7 @@ def _render_drought_section(by_scope_type, drought_ranks, players):
             first = entries[0]
             html += (f'<details class="sub"><summary>{BS.esc(m["label"])}<small>{BS.esc(first["player"])}, {first["length"]:,}</small></summary>'
                      f'<div class="table-card"><table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></details>\n')
+        html += "</details>" if fold else ""
     return html
 
 
@@ -275,13 +279,19 @@ def eras_line(eras):
     return " · ".join(parts)
 
 
+def team_logo(name, size=112):
+    from look import HS, logo_file
+    f = logo_file(name)
+    return f'<img class="l" src="{HS}teams/logos/{f}" alt="" width="{size}" height="{size}" style="--s:{size}px" decoding="async">' if f else ""
+
+
 def build_team_page(target, best, active, ranks, players, eras=None,
                     best_droughts=None, drought_ranks=None):
     flag = flagger(players)
 
     def plink(e):
-        return (f'<a class="plink" href="../players/{e["slug"]}.html">{BS.esc(e["player"])}</a>'
-                + flag(e["slug"]))
+        return (f'<span class="pl">{BS.face_img(e["slug"].rsplit("-", 1)[1], 28, True)}<a class="plink" href="../players/{e["slug"]}.html">{BS.esc(e["player"])}</a>'
+                + flag(e["slug"]) + "</span>")
 
     def best_row(i, e, ts):
         r = ranks.get(ts, {}).get(e["length"])
@@ -330,9 +340,8 @@ def build_team_page(target, best, active, ranks, players, eras=None,
     droughts_view = (
         f'<h2 class="sech">Droughts <span class="note">longest runs under each mark</span></h2>\n{drought_html}')
     body = (
-        f'<div class="wrap">\n<p class="bc"><a href="../index.html">Streaks &amp; Droughts</a><i aria-hidden="true">/</i><a href="../teams.html">Teams</a><i aria-hidden="true">/</i><span aria-current="page">{BS.esc(target)}</span></p>\n'
-        f'<header><h1>{BS.esc(target)}</h1>'
-        f'{eras_html}</header>\n'
+        f'<div class="wrap">\n<header class="ph">{team_logo(target)}<div><h1>{BS.esc(target)}</h1>'
+        f'{eras_html}</div><div class="pf">{BS.share_bar(f"{target}: the longest player streaks in franchise history, and who is on one now.", f"teams/{team_slug(target)}.html")}</div></header>\n'
         f'{seg}'
         f'<div id="view-streaks">{streaks_view}</div>\n'
         f'<div id="view-droughts">{droughts_view}</div>\n'
@@ -465,7 +474,7 @@ def main():
     active_all = all_teams_active(df, current_season)
 
     if a.all:
-        teams = sorted(set(best_all) | set(active_all))
+        teams = sorted((set(best_all) | set(active_all)) & set(FR.FRANCHISES))      # clubs that folded have no page
         for t in teams:
             html = build_team_page(t, best_all.get(t, {}), active_all.get(t, {}),
                                    ranks, players, eras_by_fr.get(t),

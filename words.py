@@ -113,7 +113,9 @@ def stat_short(mid, g):
 
 
 def nick(franchise):
-    return "Trail Blazers" if franchise.startswith("Portland ") else franchise.rsplit(" ", 1)[-1] if franchise else ""
+    if franchise.endswith((" Trail Blazers", " Red Skins")):
+        return " ".join(franchise.split(" ")[-2:])
+    return franchise.rsplit(" ", 1)[-1] if franchise else ""
 
 
 def rank_phrase(place, scope=REG, mid=None):

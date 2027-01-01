@@ -27,13 +27,14 @@ import sys
 import numpy as np
 
 import build_site as BS
+import finder_data
 import slates as S
 import streak_core as C
 import words as W
-from daily_site import BASE, INDEXED, PLAYOFF_PAGES, TOP_PAGES, P, Site, save, saved, write
+from daily_site import game_page, BASE, INDEXED, PLAYOFF_PAGES, TOP_PAGES, P, Site, save, saved, write
 from export_active_state import FLOORS
 from franchises import FRANCHISES, team_slug
-from look import esc, js, search, section
+from look import bar, esc, js, search, section
 from streak_core import ALL, MARK, PO, REG
 
 PREVIEW = ("pts30", "pts20", "tpm1", "dd", "td", "ast10", "reb10", "u_pts10")
@@ -49,9 +50,9 @@ RULES = '''<h2>What counts as a run</h2>
 <h2>Ranks and ties</h2>
 <p>All runs in NBA history are ranked by length before any list is cut. Equal runs share a rank and the next one skips ahead (1, 2, 2, 4). A player can appear several times with different runs; “One per player” keeps only his longest.</p>
 <h2>Missing box scores</h2>
-<p>Points are complete since 1946-47. The NBA has kept rebounds since 1950-51, steals and blocks since 1973-74 and made threes since 1979-80. Many older box scores on file lack rebounds, assists, steals or blocks. Those games are unknown, not zero: a run stops there on both sides and is marked “at least.” The real run may have been longer.</p>
+<p>Every NBA game since 1946-47 but one (Milwaukee and Baltimore, 1953-54) is on file, with points for everyone who played. Each season was checked line by line against a second source and the official season totals. The NBA has kept rebounds since 1950-51, steals and blocks since 1973-74 and made threes since 1979-80. Many older box scores on file lack rebounds, assists, steals or blocks. Those games are unknown, not zero: a run stops there on both sides and is marked “at least.” The real run may have been longer.</p>
 <h2>Droughts on the front page</h2>
-<p>A drought is featured when it is unusual for that player: he reached the mark in at least half of up to {prior} games before it (at least {minp} games), it has lasted {minl} games or more, and he still plays at least {minm}% of his earlier minutes. For threes, he also needs {att} attempts during it. Attempts are on file for this season only.</p>
+<p>A drought is featured when it is unusual for that player: he reached the mark in at least half of up to {prior} games before it (at least {minp} games), it has lasted {minl} games or more, and he still plays at least {minm}% of his earlier minutes. For threes, he also needs {att} attempts during it. Box scores before the mid-1980s often lack attempts; a drought there is never featured.</p>
 <p>A box score says how many shots a player missed, not in which order, so these pages count games without a made three and never “missed shots in a row.”</p>
 <h2>How stories are picked</h2>
 <p>In this order: an NBA record set, tied or one game away; a move in an all-time top 10; the end of a historically long run; a franchise record; a career-long run in the all-time top 100 or a career first; the end of an unusual drought; other career-long runs. Inside each group, the rarest run of its kind goes first. One story per player.</p>
@@ -136,7 +137,7 @@ def feat_line(site, log, i, pre="", size=40):
     pid = int(log.pid[i])
     five = f"{g['pts']} points, {g['reb']} rebounds, {g['ast']} assists" + (f", {g['stl']} steals" if g["stl"] >= 5 else "") + (f", {g['blk']} blocks" if g["blk"] >= 5 else "")
     return (f'<li>{site.look.face(pid, size)}<span class="who"><span class="nm">{site.look.player(pid, pre)}</span><span class="sub">{five} vs. {esc(site.opp(log, i))}</span></span>'
-            f'<span class="v" style="font-weight:400;font-size:.94rem">{W.date(log.date[i])}<small>{site.box(log, i)}</small></span></li>')
+            f'<span class="v" style="font-weight:400;font-size:.94rem">{W.date(log.date[i])}<small>{site.box(log, i, pre)}</small></span></li>')
 
 
 def records_table(site, marks, scope=REG, cls=""):
@@ -148,11 +149,12 @@ def records_table(site, marks, scope=REG, cls=""):
         top = [x for x in b if x["rank"] == 1]
         who = list(dict.fromkeys(x["pid"] for x in top))
         nm = " and ".join(site.look.player(p) for p in who) if len(who) < 3 else f"{W.number(len(who))} players"
+        pics = '<span class="fs sm">' + "".join(site.look.face(p, 32) for p in who[:2]) + "</span>"
         ld = site.leader(mid, scope)
-        act = (f'{site.look.player(ld[0]["pid"])}' if not ld[2] else f'{W.cap(W.number(len(ld[2]) + 1))} players') + f' <a class="num box" href="{site.ask_run(ld[0])}">{ld[0]["length"]:,}</a>' if ld and ld[0]["length"] > 1 else '<span class="dim">None now</span>'
+        act = (f'<span class="x in">{site.look.face(ld[0]["pid"], 28)}</span>{site.look.player(ld[0]["pid"])}' if not ld[2] else f'{W.cap(W.number(len(ld[2]) + 1))} players') + f' <a class="num box" href="{site.ask_run(ld[0])}">{ld[0]["length"]:,}</a>' if ld and ld[0]["length"] > 1 else '<span class="dim">None now</span>'
         u = site.ask(top[0]["pid"], mid, scope, top[0]["gid"])
         rows += (f'<tr><td class="p"><a href="{site.cat(mid, scope)}">{esc(W.cap(MARK[mid].title))}</a><span class="s only">{nm}</span></td><td class="a num v"><a class="box" href="{u}">{top[0]["length"]:,}</a></td>'
-                 f'<td class="x">{nm}</td><td class="x dim">{W.era_teams(top[0]["first"], top[0]["last"])}</td><td>{act}</td></tr>')
+                 f'<td class="x"><span class="pl">{pics}<span>{nm}</span></span></td><td class="x dim">{W.era_teams(top[0]["first"], top[0]["last"])}</td><td class="nw">{act}</td></tr>')
     return f'<table class="t"><thead><tr><th>Consecutive</th><th class="a">Record</th><th class="x">Held by</th><th class="x">When</th><th>Longest one now</th></tr></thead><tbody>{rows}</tbody></table>'
 
 
@@ -182,8 +184,36 @@ def card_line(s):
     return W.cap(W.rank_phrase(s["place"], s["scope"]))
 
 
+def pinned(site):
+    """The editor's story for today, or None (config/pins.json). A pin that is out of date, has no
+    headline or names a run that does not exist is left out and reported in the build's log."""
+    t = site.today.isoformat()
+    for p in saved("../config/pins.json", {"pins": []}).get("pins", []):
+        try:
+            if not W.iso(p["from"]) <= site.today <= W.iso(p["until"]):
+                continue
+            rid, head = p["run"].strip(), p["headline"].strip()
+        except (KeyError, ValueError, AttributeError, TypeError) as e:
+            print(f"  pin left out: {type(e).__name__} {e}")
+            continue
+        if rid not in site.ids or not head:
+            print(f"  pin left out: no run page called {rid!r}" if head else "  pin left out: no headline")
+            continue
+        site.ask(*site.ids[rid])
+        if rid in site.want:
+            return dict(p, run=rid, headline=head, text=(p.get("text") or "").strip(), pid=site.ids[rid][0])
+    return None
+
+
+def pin_html(site, p):
+    u = f"runs/{p['run']}.html"
+    return (f'<article class="lead pin" data-until="{p["until"]}"><div class="hd">{site.look.face(p["pid"], 72, False)}<div><h2><a href="{u}">{esc(p["headline"])}</a></h2>'
+            + (f'<p>{esc(p["text"])}</p>' if p["text"] else "") + f'<p class="acts"><a class="go" href="{u}">See every game</a></p></div></div></article>')
+
+
 def index(site, picks):
     L, nights = site.look, site.nights()
+    pin = pinned(site)
     day = next(iter(nights))
     st, night = nights[day], site.h.as_of(day)
     lead, side = (st[0] if st else None), st[1:3]
@@ -202,7 +232,7 @@ def index(site, picks):
             bar = (f'<span class="track" role="img" aria-label="{lead["length"]} games, {100 * lead["length"] / rec:.0f}% of the record">' + (f'<u style="left:{100 * nx / rec:.1f}%"></u>' if nx and nx < rec else "")
                    + f'<i style="width:{100 * lead["length"] / rec:.1f}%"></i></span><p class="of">{lead["length"]:,} of {rec:,}, the record</p>')
         lead_html = (f'<article class="lead"><div class="hd">{L.face(lead["pid"], 112, False)}<h2><a href="{rid}">{esc(h)}</a></h2></div><p>{t}</p>{bar}'
-                     f'<p class="acts"><a class="go" href="{rid}">See every game</a>{act}<a href="{links[-1][0]}">All-time list</a></p></article>')
+                     f'<p class="acts"><a class="go" href="{rid}">See every game</a>{act}<a href="{links[-1][0]}">All-time list</a></p><!--bar--></article>')
     elif chase:     # a quiet night: the closest run to a record leads, and says so by itself
         c = chase[0]
         used.add(c["pid"])
@@ -256,13 +286,13 @@ def index(site, picks):
     cold = f'<ol class="r">{"".join(drought_li(site, s) for s in dry)}</ol>' if dry else ""
     cols = (section("On a run", f'<ol class="r">{hot_html}</ol>', ("on-a-run.html", "Everyone on a run")) if hot_html else "") + section("Unusual droughts", cold, ("droughts.html", "All droughts"))
     cols2 = (section("Rare games this week", f'<ol class="r">{fl}</ol>', ("feats.html", "Who has the most")) if fl else "") + on_this_date(site)
-    body = (f'<div class="top"><div><h1>NBA Streaks &amp; Droughts</h1><p class="stamp">{site.coverage()} <a href="records.html">All-time records</a></p></div>{search()}</div>'
-            f'<div class="board">{lead_html}<div class="side">{side_html}</div></div>{kpi}'
+    body = (f'<div class="top"><div><h1>NBA Streaks &amp; Droughts</h1><p class="stamp">{site.coverage()} <a href="records.html">All-time records</a> <a href="finder.html">Streak finder</a></p></div>{search()}</div>'
+            f'{pin_html(site, pin) if pin else ""}<div class="board">{lead_html}<div class="side">{side_html}</div></div>{kpi}'
             f'<section id="since" hidden><h2>Since your last visit</h2><div class="list"></div><a class="more" href="following.html">Everything you follow</a></section>'
             f'{site.picks_html(picks)}{tn}{last}'
             + section("Chasing history", f'<ol class="race">{"".join(race_row(site, c) for c in chase)}</ol>', ("active-streaks.html", f"All {len(now)} active streaks"), "chasing", "The bar is the run so far. The far end is the record, the black mark the next run to catch. Regular season only.")
-            + f'<div class="cols">{cols}</div>' + (f'<div class="cols">{cols2}</div>' if cols2 else "")
-            + section("All-time records", records_table(site, PREVIEW), ("records.html", "All records"), "records")
+            + f'<div class="cols brief">{cols}</div>' + (f'<div class="cols brief">{cols2}</div>' if cols2 else "")
+            + section("All-time records", records_table(site, PREVIEW), ("records.html", "All records"), "records", cls="brief")
             + '<details class="how"><summary>How this is counted</summary><ul><li>Games a player missed change nothing. Any time on the floor is a game played.</li><li>Regular season and playoffs are counted apart.</li><li>Games whose box score lacks the stat end a run and mark it “at least.”</li></ul><p><a href="how-it-works.html">All the rules</a></p></details>')
     h0 = site.story(lead, night)[0] if lead else f"{chase[0]['name']} has {W.noun(chase[0]['mark'], chase[0]['length'])}"
     c = lead or chase[0]
@@ -270,7 +300,7 @@ def index(site, picks):
             "line": card_line(c), "day": W.date(day)} if lead else None
     share = (f"{W.date(day)}: {h0}.", f"nights/{day}.html")
     desc = f"Which NBA streaks ended, which grew and what is at stake next, with every game behind them. {h0}. Games through {W.date(site.through)}."
-    write("index.html", L.page("index.html", "NBA Streaks and Droughts Today | HoopsMatic", desc, body, "", share=share, card=card))
+    write("index.html", L.page("index.html", "NBA Streaks and Droughts Today | HoopsMatic", desc, body, "", share=share, card=card, again=False))
 
 
 def on_this_date(site):
@@ -290,7 +320,7 @@ def on_this_date(site):
     log = site.logs[REG]
     u = site.ask(x["pid"], mid, REG, x["gid"])
     return section("On this date", f'<div class="side" style="border-top:0"><article class="story">{site.look.face(x["pid"], 48)}<div><h3><a href="{u}">{W.date(log.date[a])}: {esc(W.own(site.h.names[x["pid"]]))} {esc(W.noun(mid, x["length"]))} end</a></h3>'
-                   f'<p>He finished with {W.value(mid, S.line_of(log, a))} against {esc(site.opp(log, a))}. It is still {W.rank_phrase({"rank": x["rank"], "tied": sum(1 for y in site.board(mid, REG)[0] if y["length"] == x["length"]) - 1}, REG)}.</p><p class="lk"><a href="{u}">See every game</a></p></div></article></div>')
+                   f'<p>He finished with {W.value(mid, S.line_of(log, a))} against the {esc(site.opp(log, a))}. It is still {W.rank_phrase({"rank": x["rank"], "tied": sum(1 for y in site.board(mid, REG)[0] if y["length"] == x["length"]) - 1}, REG)}.</p><p class="lk"><a href="{u}">See every game</a></p></div></article></div>')
 
 
 def night_pages(site):
@@ -319,7 +349,7 @@ def records(site):
         parts += section(fam, records_table(site, [m.id for m in C.STREAK_MARKS if m.family == fam]))
     parts += section("In the playoffs", records_table(site, [m.id for m in C.STREAK_MARKS if m.id in ("pts10", "pts20", "pts25", "pts30", "pts40", "dd", "td", "reb10", "ast10", "tpm1")], PO))
     body = (f'<div class="top"><div><h1>NBA streak records</h1><p class="sum">The longest runs in NBA history for every mark, and who is closest now. Regular season unless it says playoffs.</p><p class="stamp">{site.coverage()}</p></div>{search()}</div>{parts}'
-            '<p class="chips"><a href="droughts.html">Longest droughts</a><a href="feats.html">Rare games</a><a href="how-it-works.html">How this is counted</a></p>')
+            '<p class="chips"><a href="finder.html">Set your own mark</a><a href="compare.html">Compare two runs</a><a href="droughts.html">Longest droughts</a><a href="feats.html">Rare games</a><a href="how-it-works.html">How this is counted</a></p>')
     b = site.board("pts30", REG)[0][0]
     write("records.html", site.look.page("records.html", "NBA Streak Records: The Longest Runs in Every Stat | HoopsMatic",
           "The record for consecutive games with 10, 20, 30, 40 and 50 points, a made three, a double-double, a triple-double and more, with the longest active run next to each.",
@@ -356,13 +386,13 @@ def active(site):
                 sub = f"Since {W.date(s['first'])}"
                 nx = f"{W.date(g['date'], False)} vs. {W.nick(opp)}" if g else "—"
                 tr += (f'<tr data-run="{rid}" data-pid="{s["pid"]}" data-team="{team_slug(team)}" data-scope="{sc}" data-mark="{m.id}" data-fam="{m.family.lower()}" data-tonight="{int(team in plays and sc != PO)}">'
-                       f'<td class="num dim">{k}</td><td class="p">{L.player(s["pid"])} {mile}<span class="s only">{sub}</span></td><td class="a num v"><a class="box" href="{u}">{s["length"]:,}</a></td><td class="x">{sub} {mark}</td>'
-                       f'<td class="a num">{("#" + format(p["rank"], ",")) if p["rank"] <= 1000 else "—"}</td><td class="x">{nx}</td></tr>')
+                       f'<td class="num dim">{k}</td><td class="p"><span class="pl">{L.face(s["pid"], 32)}<span>{L.player(s["pid"])} {mile}<span class="s only">{sub}</span></span></span></td><td class="a num v"><a class="box" href="{u}">{s["length"]:,}</a></td><td class="x">{sub} {mark}</td>'
+                       f'<td class="a num">{("#" + format(p["rank"], ",")) if p["rank"] <= 1000 else "—"}</td><td class="x"><span class="cl"><span>{L.logo(opp) if g else ""}{nx}</span></span></td></tr>')
             big += (f'<section data-group id="{sc}-{m.id}"><h3><a href="{site.cat(m.id, sc)}">{esc(W.cap(m.title))}</a></h3><table class="t" style="margin-top:8px"><thead><tr><th>No.</th><th>Player</th><th class="a">Games</th><th class="x">Started</th><th class="a">All-time</th><th class="x">Next game</th></tr></thead><tbody>{tr}</tbody></table></section>')
             if sc == REG:
                 s = rows[0]
                 g = site.next_by_team.get(TEAM_NOW[s["pid"]])
-                over += (f'<tr><td class="p"><a href="#{sc}-{m.id}">{esc(W.cap(m.title))}</a><span class="s only">{esc(s["name"])}</span></td><td class="x p">{L.player(s["pid"])}</td><td class="a num v"><a class="box" href="{site.ask_run(s)}">{s["length"]:,}</a></td>'
+                over += (f'<tr><td class="p"><a href="#{sc}-{m.id}">{esc(W.cap(m.title))}</a><span class="s only">{esc(s["name"])}</span></td><td class="x p">{L.who(s["pid"])}</td><td class="a num v"><a class="box" href="{site.ask_run(s)}">{s["length"]:,}</a></td>'
                          f'<td>{"+1 on " + W.date(s["last"], False) if s["last"] == site.through else "Last played " + W.date(s["last"], False)}</td><td class="x">{W.date(g["date"], False) if g else "—"}</td></tr>')
         if big:
             groups += f'<div data-big><h2 style="margin-top:34px">{W.SCOPE_NAME[sc]}</h2>{big}</div>'
@@ -440,7 +470,7 @@ def feats(site, feat_data, players):
         i = last[0]
         pid, ago = int(log.pid[i]), (site.today - W.iso(log.date[i])).days
         said = f'The last one: {site.look.player(pid)}, {W.date(log.date[i])}, {"today" if ago == 0 else "yesterday" if ago == 1 else f"{ago:,} days ago"}. There have been {n:,} in the regular season' + (" since steals and blocks were first kept in 1973-74." if fid == "f5x5" else ".")
-        rows = "".join(f'<tr><td class="num dim">{r[0]}</td><td class="p"><a href="players/{r[1]}.html">{esc(players[r[1]][0])}</a><span class="s only">{r[3]} to {r[4]}</span></td><td class="a num v">{r[2]}</td><td class="x">{r[3]} to {r[4]}</td></tr>' for r in ranked(feat_data[fid])[:50])
+        rows = "".join(f'<tr><td class="num dim">{r[0]}</td><td class="p">{site.look.who(int(r[1].rsplit("-", 1)[1]), "", f"{r[3]} to {r[4]}")}</td><td class="a num v">{r[2]}</td><td class="x">{r[3]} to {r[4]}</td></tr>' for r in ranked(feat_data[fid])[:50])
         panes += (f'<div data-tab="{fid}"{" hidden" if k else ""}><p class="sum">{said}</p><div class="cols" style="margin-top:22px">'
                   + section(f"Latest {f['label'].lower()}" if fid != "f5x5" else "Latest 5×5 games", f'<ol class="r">{"".join(feat_line(site, log, j) for j in last)}</ol>')
                   + section("Most in a career", f'<table class="t"><thead><tr><th>Rank</th><th>Player</th><th class="a">Games</th><th class="x">From</th></tr></thead><tbody>{rows}</tbody></table>') + "</div></div>")
@@ -491,7 +521,7 @@ def teams_index(site, best_all):
             b = site.night.all(mid, REG, fr)
             top = S.holders(site.night, mid, REG, list(range(min(3, int((b.length == b.length[0]).sum())))), fr) if len(b) else []
             now = next((s for s in sorted(story[fr], key=lambda s: -s["length"]) if s["mark"] == mid), None)
-            rows += (f'<tr><td class="p">{L.logo(fr)} {L.team(fr)}<span class="s only">{esc(W.names([x["name"] for x in top])) if top else ""}</span></td><td class="a num v">{top[0]["length"] if top else "—"}</td><td class="x">{" and ".join(L.player(x["pid"]) for x in top) if len(top) < 3 else W.names([x["name"] for x in top])}</td></tr>')
+            rows += (f'<tr><td class="p"><span class="pl">{L.logo(fr, 28)}<span>{L.team(fr)}<span class="s only">{esc(W.names([x["name"] for x in top])) if top else ""}</span></span></span></td><td class="a num v">{top[0]["length"] if top else "—"}</td><td class="x"><span class="pl"><span class="fs sm">{"".join(L.face(x["pid"], 32) for x in top[:2])}</span><span>{" and ".join(L.player(x["pid"]) for x in top) if len(top) < 3 else W.names([x["name"] for x in top])}</span></span></td></tr>')
         panes += f'<div data-tab="{mid}"{" hidden" if k else ""}><table class="t" style="margin-top:14px"><thead><tr><th>Franchise</th><th class="a">Record</th><th class="x">Held by</th></tr></thead><tbody>{rows}</tbody></table></div>'
     cards = ""
     for fr in FRANCHISES:
@@ -512,11 +542,40 @@ def teams_index(site, best_all):
 
 
 def following(site):
-    body = ('<h1>Following</h1><p class="sum">The players, teams, records and runs you follow, and what happened to them.</p><div id="mine"><p class="note">Loading...</p></div>'
-            '<details class="how" open><summary>How following works</summary><ul><li>Your list stays in this browser. Nobody else sees it, and there is nothing to sign up for. Clearing the browser\'s data clears it.</li>'
+    body = ('<h1>Following</h1><p class="sum">The players, teams, records and runs you follow, and what happened to them.</p><!--bar--><div id="mine"><p class="note">Loading...</p></div>'
+            '<details class="how" open><summary>How following works</summary><ul><li><span id="where">Your list stays in this browser. Clearing the browser\'s data clears it.</span> Nobody else sees it, and there is nothing to sign up for.</li><li>With a free <a href="https://hoopsmatic.com/profile/">HoopsMatic profile</a> in this browser, the list is saved with it and follows you to your other devices.</li>'
             '<li>When a run ends, it moves to “Ended” for two weeks with the game that ended it. Its page stays for good.</li><li>If you follow the player, his next run shows up by itself once it is long enough to list.</li></ul></details>'
             '<noscript><p class="sum">Following needs JavaScript. Every run is on the <a href="active-streaks.html">active streaks</a> page.</p></noscript>')
-    write("following.html", site.look.page("following.html", "The NBA Streaks You Follow | HoopsMatic", "Your followed players, teams and NBA streaks.", body, "following", [("following.html", "Following")], noindex=True))
+    write("following.html", site.look.page("following.html", "The NBA Streaks You Follow | HoopsMatic", "Your followed players, teams and NBA streaks.", body, "following", [("following.html", "Following")], noindex=True,
+          share=("Follow any NBA streak and see when it ends:", "following.html")))
+
+
+FIND = [("pts", "points"), ("reb", "rebounds"), ("ast", "assists"), ("stl", "steals"), ("blk", "blocks"), ("min", "minutes"), ("tpa", "threes tried"), ("tpm", "threes")]
+TRY = [("35 points and 10 assists", "c=pts.ge.35,ast.ge.10"), ("40 points at home", "c=pts.ge.40&where=home"), ("20 rebounds since 2000", "c=reb.ge.20&from=2000"),
+       ("Five threes, still going", "c=tpm.ge.5&open=1"), ("30 points against the Celtics", "c=pts.ge.30&opp=boston-celtics")]
+
+
+def finder(site):
+    opt = lambda rows, pick="": "".join(f'<option value="{v}"{" selected" if v == pick else ""}>{esc(t)}</option>' for v, t in rows)
+    line = lambda k, first: (f'<div class="cnd"><label>{"Games with" if first else "and"}<select name="op{k}"><option value="ge">at least</option><option value="le">at most</option></select></label>'
+                             f'<label><span class="sr">How many</span><input name="n{k}" type="number" inputmode="numeric" min="0" max="120" value="{30 if first else ""}"{" required" if first else ""}></label>'
+                             f'<label><span class="sr">Stat</span><select name="s{k}">{"" if first else "<option value=>nothing else</option>"}{opt(FIND, "pts" if first else "")}</select></label></div>')
+    clubs = [(team_slug(t), t) for t in FRANCHISES]
+    years = [(str(y), C.season_label(y)) for y in range(site.h.season, 1945, -1)]
+    body = (f'<h1>NBA streak finder</h1><p class="sum">Set the mark yourself and get the longest runs since 1946-47. Games a player missed never count against him.</p><p class="stamp">{site.coverage()}</p><!--bar-->'
+            f'<form id="finder">{line(1, True)}{line(2, False)}{line(3, False)}'
+            f'<div class="filters"><label>Games<select name="games"><option value="rs">Regular season</option><option value="po">Playoffs</option><option value="all">Both together</option></select></label>'
+            f'<label>Playing for<select name="team"><option value="">Any team</option>{opt(clubs)}</select></label><label>Against<select name="opp"><option value="">Any team</option>{opt(clubs)}</select></label>'
+            f'<label>Where<select name="where"><option value="">Home and away</option><option value="home">Home only</option><option value="away">Away only</option></select></label>'
+            f'<label>From<select name="from"><option value="">First season</option>{opt(years)}</select></label><label>To<select name="to"><option value="">Now</option>{opt(years)}</select></label></div>'
+            '<p class="tog"><button type="button" data-t="one" aria-pressed="false">One per player</button><button type="button" data-t="open" aria-pressed="false">Still going</button></p>'
+            '<p class="acts"><button class="go" type="submit">Find the longest runs</button></p></form>'
+            f'<p class="chips" id="try">{"".join(f"<a href={chr(34)}?{esc(q)}{chr(34)} rel={chr(34)}nofollow{chr(34)}>{esc(t)}</a>" for t, q in TRY)}</p>'
+            '<section id="found" aria-live="polite" hidden></section><noscript><p class="sum">The finder needs JavaScript. The most asked marks have their own pages: <a href="records.html">all records</a>.</p></noscript>'
+            '<details class="how"><summary>How this is counted</summary><ul><li>Choosing home games, one opponent, one team or some seasons lines up only those games: “at home” is a run of home games in a row.</li>'
+            '<li>A game whose box score lacks the stat ends the run, and the run is marked “at least.”</li><li>Play-in games and the NBA Cup final are in neither count.</li></ul><p><a href="how-it-works.html">All the rules</a></p></details>')
+    write("finder.html", site.look.page("finder.html", "NBA Streak Finder: The Longest Runs at Any Mark | HoopsMatic", "Find the longest NBA streaks at any mark: points, rebounds, assists, threes, steals and blocks, alone or together, by season, team, opponent, home or away.",
+          body, "finder", [("finder.html", "Streak finder")], share=("Find the longest NBA streaks at any mark:", "finder.html")))
 
 
 def compare(site):
@@ -536,10 +595,11 @@ def compare(site):
     a, b = (C.run_id(site.look.slug(x["pid"]), "pts30", REG, x["gid"]) for x in (rows[1], rows[0]))
     sel = lambda i, lab, v: (f'<label>{lab}<select id="{i}"><optgroup label="Active now">{"".join(f"<option value={r}>{esc(t)}</option>" for r, t in opts[n_rec:])}</optgroup><optgroup label="Longest in history">'
                              f'{"".join(f"<option value={r}{' selected' if r == v else ''}>{esc(t)}</option>" for r, t in opts[:n_rec])}</optgroup></select></label>')
-    body = (f'<h1>Compare two streaks</h1><p class="sum">Both runs start at game one, so you see who was ahead at the same point.</p><div id="compare" data-a="{a}" data-b="{b}"><form id="cmp-form"><div class="vs">{sel("cmp-a", "First run", a)}{sel("cmp-b", "Second run", b)}</div>'
-            '<p class="acts"><button class="go" type="submit">Compare</button></p></form><section id="cmp-out" aria-live="polite"></section></div>'
+    body = (f'<h1>Compare two streaks</h1><div id="compare" data-a="{a}" data-b="{b}"><section id="cmp-out" aria-live="polite"><p class="note">Loading both runs...</p></section>'
+            f'<section><h2>Pick two runs</h2><form id="cmp-form"><div class="vs">{sel("cmp-a", "First run", a)}{sel("cmp-b", "Second run", b)}</div>'
+            '<p class="acts"><button class="go" type="submit">Compare</button></p></form><p class="note">Any run with a page can be compared: open it and tap Compare. Games without the stat on file are never filled in.</p></section></div>'
             f'<noscript><p class="sum">The comparison needs JavaScript. The two pages have every game: <a href="runs/{a}.html">{esc(site.h.names[rows[1]["pid"]])}</a> and <a href="runs/{b}.html">{esc(site.h.names[rows[0]["pid"]])}</a>.</p></noscript>'
-            '<p class="note">Any run with a page can be compared: open it and tap Compare. Games without the stat on file are never filled in.</p>')
+            f'<template id="cmp-bar">{bar("Two NBA streaks, game by game:", "compare.html", card={"vs": []}, v=site.look.v)}</template>')
     write("compare.html", site.look.page("compare.html", "Compare Two NBA Streaks Game by Game | HoopsMatic", "Put two NBA streaks side by side: length, averages through the same number of games, best and worst nights, and what ended each one.",
           body, "", [("compare.html", "Compare")], canonical="compare.html"))
 
@@ -549,7 +609,8 @@ def how_page(site):
     gaps = "".join(f'<tr><td class="p">{W.cap(W.STAT[MARK[k].stat][2])}</td><td class="a num">{g:,}</td><td>{C.season_label(a) + " to " + C.season_label(b) if g else "—"}</td></tr>' for k in ("pts10", "reb10", "ast5", "stl1", "blk1", "tpm1") for g, a, b in [site.gaps(k)])
     body = (f'<h1>How streaks and droughts are counted</h1><p class="stamp">{site.coverage()}</p><div class="read">{t}</div><section><h2>Games with a stat missing</h2><table class="t"><thead><tr><th>Stat</th><th class="a">Games</th><th>Seasons</th></tr></thead><tbody>{gaps}</tbody></table>'
             '<p class="note">Counted from the season the NBA began to keep each stat, regular season and playoffs.</p></section><p class="chips"><a href="records.html">Records</a><a href="active-streaks.html">Active streaks</a></p>')
-    write("how-it-works.html", site.look.page("how-it-works.html", "How NBA Streaks Are Counted: Rules and Missing Data | HoopsMatic", "What counts as a game, a run and a drought, how ties and trades work, and which old box scores are incomplete.", body, "", [("how-it-works.html", "How it works")]))
+    write("how-it-works.html", site.look.page("how-it-works.html", "How NBA Streaks Are Counted: Rules and Missing Data | HoopsMatic", "What counts as a game, a run and a drought, how ties and trades work, and which old box scores are incomplete.", body, "", [("how-it-works.html", "How it works")],
+          share=("How NBA streaks and droughts are counted:", "how-it-works.html")))
 
 
 def editors(site):
@@ -562,10 +623,11 @@ def editors(site):
             plain = re.sub(r"<[^>]+>", "", t)
             stat = f"{W.date(d)}: {h}. {plain}"
             tr += (f'<tr><td class="num dim">{"Lead" if not k else k + 1}</td><td class="p"><a href="{links[0][0]}">{esc(h)}</a><span class="s">{t}</span><span class="s">Why: {esc(s["why"])}{("; also " + ", ".join(MARK[a].title for a in s["also"])) if s["also"] else ""}</span>'
-                   f'<button type="button" data-copy="{esc(stat)} https://hoopsmatic.com/streaks-droughts/{links[0][0]}" style="margin:6px 0">Copy stat</button></td><td><a class="box" href="https://www.nba.com/game/{s["game"]["gid"].zfill(10)}/box-score" target="_blank" rel="noopener">Box score</a></td></tr>')
+                   f'<button type="button" data-copy="{esc(stat)} https://hoopsmatic.com/streaks-droughts/{links[0][0]}" style="margin:6px 0">Copy stat</button></td><td><a class="box" href="{game_page(s["game"]["gid"])}">Box score</a></td></tr>')
         out += section(f"{W.weekday(d)}, {W.date(d)}", f'<table class="t"><thead><tr><th>Order</th><th>Story</th><th>Source</th></tr></thead><tbody>{tr}</tbody></table>' if tr else '<p class="note">Nothing of note.</p>')
     body = f'<h1>The week in streaks, for editors</h1><p class="sum">Every story picked for the last {len(site.nights())} nights, in order, with the reason. Ranks are as of each night.</p><p class="stamp">{site.coverage()}</p>{out}'
-    write("editors.html", site.look.page("editors.html", "Streaks for Editors | HoopsMatic", "Verified streak facts for the last seven nights.", body, "", [("editors.html", "Editors")], noindex=True))
+    write("editors.html", site.look.page("editors.html", "Streaks for Editors | HoopsMatic", "Verified streak facts for the last seven nights.", body, "", [("editors.html", "Editors")], noindex=True,
+          share=("The week in NBA streaks, with every fact and its box score:", "editors.html")))
 
 
 # --------------------------------------------------------------------------- #
@@ -579,7 +641,7 @@ def follow_json(site):
         t = team.get(s["pid"]) or s["teams"][-1]
         g = site.next_by_team.get(t) if s["scope"] == REG else None
         u = site.ask_run(s)
-        rows.append({"id": u[5:-5], "url": u, "pid": s["pid"], "team": team_slug(t), "mark": s["mark"], "name": s["name"], "what": W.cap(MARK[s["mark"]].title) + (" (playoffs)" if s["scope"] == PO else ""), "len": s["length"], "last": s["last"],
+        rows.append({"id": u[5:-5], "url": u, "pid": s["pid"], "f": site.look.hs.get(s["pid"], ""), "team": team_slug(t), "mark": s["mark"], "name": s["name"], "what": W.cap(MARK[s["mark"]].title) + (" (playoffs)" if s["scope"] == PO else ""), "len": s["length"], "last": s["last"],
                      **({"next": f"{W.date(g['date'], False)} vs. {W.nick(g['away'] if g['home'] == t else g['home'])}"} if g else {})})
     since = (W.iso(site.through) - datetime.timedelta(days=14)).isoformat()
     for sc in (REG, PO):
@@ -591,7 +653,7 @@ def follow_json(site):
                 s = S.run_facts(site.night, m.id, sc, i)
                 ln = S.line_of(log, s["pos"][2])
                 u = site.ask_run(s)
-                rows.append({"id": u[5:-5], "url": u, "pid": s["pid"], "team": team_slug(s["team"]), "mark": m.id, "name": s["name"], "what": W.cap(m.title) + (" (playoffs)" if sc == PO else ""), "len": s["length"], "last": s["last"],
+                rows.append({"id": u[5:-5], "url": u, "pid": s["pid"], "f": site.look.hs.get(s["pid"], ""), "team": team_slug(s["team"]), "mark": m.id, "name": s["name"], "what": W.cap(m.title) + (" (playoffs)" if sc == PO else ""), "len": s["length"], "last": s["last"],
                              "ended": ln["date"], "when": W.date(ln["date"], False), "by": f"{W.value(m.id, ln)} vs. {W.nick(ln['opp'])}"})
     # runs already published that ended below today's floors stay out: their pages say how they ended
     rows.sort(key=lambda x: (x.get("ended", "9999"), x["len"]), reverse=True)
@@ -618,6 +680,19 @@ def best_run(site, pid):
     """A player's most significant run: the best all-time rank, in the regular season first;
     a longer but common run never beats a rarer one. None without a ranked run."""
     return site._best.get(pid)
+
+
+def more_links(site, pid):
+    """The player's pages in other sections (config/section-links.json)."""
+    if not hasattr(site, "_links"):
+        site._links = saved("../config/section-links.json", {"players": {}})["players"]
+    r = site._links.get(str(pid))
+    if not r:
+        return ""
+    last = esc(W.own(W.last_name(site.h.names[pid])))
+    to = [(f"/player/{r[0]}/", f"{last} career, all in one page") if r[0] else None, (f"/milestones/players/{r[1]}/", f"{last} milestones") if r[1] else None,
+          (f"/matchups/p/{r[2]}.html", f"Who guards {esc(W.last_name(site.h.names[pid]))}") if r[2] else None]
+    return '<p class="links">' + "".join(f'<a href="https://hoopsmatic.com{h}">{t}</a>' for h, t in filter(None, to)) + "</p>"
 
 
 def player_blocks(site):
@@ -670,7 +745,7 @@ def player_blocks(site):
         follow = f'<button type="button" data-follow="player:{pid}" data-name="{esc(name)}" data-say="Follow {esc(W.last_name(name))}">Follow {esc(W.last_name(name))}</button>' if pid in site.h.now else ""
         acts = f'<p class="acts">{follow}{cmp_}</p>' if follow or cmp_ else ""
         now = f'<section style="margin-top:22px"><h2>Right now</h2><table class="t"><thead><tr><th>Active run</th><th class="a">All-time</th><th class="x">Next step</th></tr></thead><tbody>{rows}</tbody></table></section>' if rows else ""
-        n += put_block(path, sig + acts + now, '<!--hm-anum-->')
+        n += put_block(path, sig + acts + more_links(site, pid) + now, '<!--hm-more-->')
     return n
 
 
@@ -752,6 +827,8 @@ def main(argv=None):
         if m.id in PLAYOFF_PAGES:
             site.category(m.id, PO)
     compare(site)
+    finder(site)
+    finder_data.write(site)
     n = run_pages(site)
     for m in C.MARKS:
         save(f"boards/{m.id}.json", site.board_json(m.id))

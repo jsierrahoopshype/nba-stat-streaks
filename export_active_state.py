@@ -16,6 +16,7 @@ import numpy as np
 
 import build_streaks as E
 import build_site as BS
+from franchises import city_label
 
 BASE = os.path.dirname(os.path.abspath(__file__))   # repo folder (works on Windows and in CI)
 
@@ -82,7 +83,7 @@ def trailing_active(sub, gkey, cond_col, floor, current_season, scope="regular",
             continue
         # the trailing run occupies contiguous positions i-length+1 .. i
         started = sub["gameDate"].iloc[i - length + 1].date().isoformat()
-        out.append((int(sub["personId"].iloc[i]), length, d.isoformat(), str(sub["team_disp"].iloc[i]), started))
+        out.append((int(sub["personId"].iloc[i]), length, d.isoformat(), city_label(str(sub["team_disp"].iloc[i])), started))
     return out
 
 

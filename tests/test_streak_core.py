@@ -309,6 +309,66 @@ class Slates(unittest.TestCase):
         self.assertEqual((s.complete, s.next_day), ("2026-12-23", "2026-12-25"))
 
 
+class History(unittest.TestCase):
+    """prepare_data.py on made-up files: what a box score lacks is unknown, names are of the time."""
+
+    def load(self, rows, season="1949-50"):
+        import gzip
+        import prepare_data as PD
+        head = "gid,date,team,opp,home,pid,name,min,fgm,fga,tpm,tpa,ftm,fta,oreb,dreb,reb,ast,stl,blk,tov,pf,pts,pm,ts,os"
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "games"))
+            with gzip.open(os.path.join(d, "games", season + ".csv.gz"), "wt", encoding="utf-8") as f:
+                f.write(head + "\n" + "\n".join(rows) + "\n")
+            with mock.patch.object(PD, "HIST", d):
+                out = PD.load_history({1: "Old Name"})
+            path = os.path.join(d, "P.csv")
+            out.to_csv(path, index=False)
+            with mock.patch.object(E, "PLAYERSTATS", path):
+                return C.load()
+
+    def test_old_game(self):
+        df = self.load(["0024900001,1949-11-01,WAS,SHE,1,1,New Name,0,10,,,,1,2,,,,3,,,,2,21,,80,70", "0024900001,1949-11-01,SHE,WAS,0,2,Someone,0,0,,,,0,0,,,,0,,,,0,0,,70,80",
+                        "0054900002,1949-11-02,WAS,SHE,1,1,New Name,0,1,,,,1,2,,,,3,,,,2,3,,81,70"])
+        self.assertEqual(len(df), 2)                                    # play-in out; a man with an empty line played
+        a = df[df["personId"] == 1].iloc[0]
+        self.assertEqual((a["name"], a["team_disp"], a["franchise"], a["team_disp_opp"]), ("Old Name", "Washington Capitols", "Washington Capitols", "Sheboygan Red Skins"))
+        self.assertEqual((a["own"], a["opp"], a["home"], a["tried"], a["mins"]), (80, 70, 1, -1, 0))
+        self.assertTrue(a["k_points"] and not a["k_reboundsTotal"] and not a["k_steals"])
+
+    def test_empty_cell_ends_a_run_and_zero_does_not_hide_it(self):
+        row = lambda g, reb, pid=1, t="BOS", o="LAL", h=1: f"00285{g:05d},1985-11-{g:02d},{t},{o},{h},{pid},N,30,1,1,0,,0,0,,,{reb},5,1,1,,2,12,,90,80"
+        rows = [x for g, reb in ((1, 12), (2, ""), (3, 11), (4, 10)) for x in (row(g, reb), row(g, 9, 2), row(g, 9, 3, "LAL", "BOS", 0))]
+        df = self.load(rows, "1985-86")
+        r = C.Log(df, C.REG).runs("reb10")
+        self.assertEqual([(int(n), bool(b)) for n, b, p in zip(r["length"], r["cut_before"], r["pid"]) if p == 1], [(1, False), (2, True)])
+
+    def test_names_of_the_time(self):
+        import franchises as FR
+        self.assertEqual(FR.team_then("SEA", 1996), ("Seattle SuperSonics", "Oklahoma City Thunder"))
+        self.assertEqual(FR.team_then("WAS", 1948)[1], "Washington Capitols")
+        self.assertEqual(FR.franchise_of("Baltimore Bullets", 1950), "Baltimore Bullets")
+        self.assertEqual(FR.franchise_of("Baltimore Bullets", 1970), "Washington Wizards")
+        self.assertEqual(FR.city_label("Portland Trail Blazers"), "Portland")
+
+
+class Pins(unittest.TestCase):
+    def pin(self, pins, today="2027-01-10"):
+        import build_daily as B
+        site = mock.Mock(today=datetime.date.fromisoformat(today), ids={"a-run": [1, "pts30", "regular", "2"]}, want={"a-run": 0})
+        with mock.patch.object(B, "saved", return_value={"pins": pins}), mock.patch("builtins.print"):
+            return B.pinned(site)
+
+    def test_dates_and_mistakes(self):
+        good = {"run": "a-run", "headline": "H", "from": "2027-01-09", "until": "2027-01-10"}
+        self.assertEqual(self.pin([good])["headline"], "H")
+        self.assertIsNone(self.pin([good], "2027-01-11"))
+        self.assertIsNone(self.pin([good], "2027-01-08"))
+        for bad in ({**good, "run": "nope"}, {**good, "headline": " "}, {**good, "until": "soon"}, {}, "x"):
+            self.assertIsNone(self.pin([bad]))
+            self.assertEqual(self.pin([bad, good])["headline"], "H")
+
+
 class Published(unittest.TestCase):
     """The committed box scores: results shown on run pages are added up from them."""
 

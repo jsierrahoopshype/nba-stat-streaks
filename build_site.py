@@ -96,7 +96,8 @@ def team_links_html(run, prefix="../"):
     links = run.get("team_links")
     if not links:
         return esc(run.get("teams") or "—")
-    return ", ".join(f'<a class="plink" href="{prefix}teams/{slug}.html">{esc(label)}</a>'
+    have = {FR.team_slug(t) for t in FR.FRANCHISES}          # a club that folded has no page
+    return ", ".join(f'<a class="plink" href="{prefix}teams/{slug}.html">{esc(label)}</a>' if slug in have else esc(label)
                      for label, slug in links)
 
 
@@ -511,6 +512,31 @@ def fmt_iso(s):
     return f"{MONTHS[int(m) - 1]} {int(d)}, {y}"
 
 
+_FACES = {}
+
+
+def FACES():
+    """{player id: photo file}, read once (look.py)."""
+    if not _FACES:
+        from look import faces
+        _FACES.update(faces())
+    return _FACES
+
+
+def face_img(pid, size=112, lazy=False):
+    from look import HS
+    f = FACES().get(int(pid))
+    if not f:
+        return "" if size > 64 else f'<span class="f" style="--s:{size}px"></span>'
+    return (f'<img class="f" src="{HS}players/headshots/{"face-fill" if size <= 64 else "face-fill-320"}/{esc(f)}.webp" alt="" width="{size}" height="{size}" style="--s:{size}px"'
+            f'{" loading=lazy" if lazy else ""} decoding="async">')
+
+
+def share_bar(text, path, card=None, pre="../"):
+    from look import bar, version
+    return bar(text, path, card=card, pre=pre, v=version())
+
+
 def build_player_page(pid, ctx):
     players = ctx["players"]; slug = ctx["slug_by_pid"][pid]
     name, iso, country = players[slug]
@@ -519,6 +545,9 @@ def build_player_page(pid, ctx):
     # one table per scope: every streak type where this player has a 2+ run in that
     # scope, sorted by length desc. (Scope column dropped — it's now the table header.)
     headline = None
+    # a player with no regular-season run at all keeps his other scope open
+    has = {k: any(r["length"] >= 2 for s in ctx["STREAK_META"] for r in ctx["player_top"].get((s["id"], k), {}).get(pid, [])) for k in ("regular", "playoffs", "combined")}
+    only = next((k for k, v in has.items() if v), "regular")
 
     def scope_table(scope_key, scope_label):
         # Same nesting as the team pages: family (h3) -> one sub-table per threshold
@@ -533,7 +562,7 @@ def build_player_page(pid, ctx):
                 continue
             runs = sorted(runs, key=lambda r: -r["length"])[:10]
             if s["family"] != cur_fam:
-                inner += f'<h3 class="famh">{s["family"]}</h3>\n'
+                inner += ("</div>" if inner else "") + f'<div><h3 class="famh">{s["family"]}</h3>\n'
                 cur_fam = s["family"]
             arank = ctx["alltime_rank"].get((sid, scope_key), {})
             positions = competition_positions([r["length"] for r in runs])
@@ -565,14 +594,16 @@ def build_player_page(pid, ctx):
                     f'<td class="col-team" data-label="Team(s)">{esc(act.get("team") or "—")}</td>'
                     f'<td data-label="All-time rank">'
                     f'{("#"+str(arank[act["length"]])) if act["length"] in arank else "—"}</td></tr>')
-            inner += (f'<div class="tcap">{esc(label_by_id[sid])}</div><div class="table-card">'
+            inner += (f'<details class="sub"><summary>{esc(label_by_id[sid])}<small>{runs[0]["length"]:,}{f" (now {act['length']:,})" if act and act["length"] != runs[0]["length"] else " and going" if act else ""}</small></summary><div class="table-card">'
                       '<table class="board"><thead><tr><th class="col-rank">#</th>'
                       '<th class="col-streak">Length</th><th class="col-date">Dates</th>'
                       '<th class="col-team">Team(s)</th><th>All-time rank</th>'
-                      f'</tr></thead><tbody>{body_rows}</tbody></table></div>\n')
+                      f'</tr></thead><tbody>{body_rows}</tbody></table></div></details>\n')
         if not inner:
             return ""
-        return f'<h2>{scope_label}</h2>\n{inner}'
+        if scope_key == "regular" or only == scope_key:
+            return f'<h2>{scope_label}</h2>\n<div class="fams">{inner}</div></div>'
+        return f'<details class="scope"><summary><h2>{scope_label}</h2></summary><div class="fams">{inner}</div></div></details>'
 
     # headline = his historically best regular-season run (best all-time rank, then the longest);
     # playoffs only for a player without one. Its scope is always in the sentence: a run that
@@ -612,7 +643,7 @@ def build_player_page(pid, ctx):
                 continue
             runs = sorted(runs, key=lambda r: -r["length"])[:10]
             if m["family"] != cur_fam:
-                inner += f'<h3 class="famh">{m["family"]}</h3>\n'
+                inner += ("</div>" if inner else "") + f'<div><h3 class="famh">{m["family"]}</h3>\n'
                 cur_fam = m["family"]
             arank = ctx["alltime_rank_drought"].get((did, scope_key), {})
             positions = competition_positions([r["length"] for r in runs])
@@ -624,14 +655,16 @@ def build_player_page(pid, ctx):
                 f'<td data-label="All-time rank">'
                 f'{("#"+str(arank[r["length"]])) if r["length"] in arank else "—"}</td></tr>'
                 for pos, r in zip(positions, runs))
-            inner += (f'<div class="tcap">{esc(m["label"])}</div><div class="table-card">'
+            inner += (f'<details class="sub"><summary>{esc(m["label"])}<small>{runs[0]["length"]:,}</small></summary><div class="table-card">'
                       '<table class="board"><thead><tr><th class="col-rank">#</th>'
                       '<th class="col-streak">Length</th><th class="col-date">Dates</th>'
                       '<th class="col-team">Team(s)</th><th>All-time rank</th>'
-                      f'</tr></thead><tbody>{body_rows}</tbody></table></div>\n')
+                      f'</tr></thead><tbody>{body_rows}</tbody></table></div></details>\n')
         if not inner:
             return ""
-        return f'<h2>{scope_label}</h2>\n{inner}'
+        if scope_key == "regular" or only == scope_key:
+            return f'<h2>{scope_label}</h2>\n<div class="fams">{inner}</div></div>'
+        return f'<details class="scope"><summary><h2>{scope_label}</h2></summary><div class="fams">{inner}</div></div></details>'
 
     drought_tbl = (drought_scope_table("regular", SCOPE_LABEL["regular"])
                    + drought_scope_table("playoffs", SCOPE_LABEL["playoffs"])
@@ -664,9 +697,9 @@ def build_player_page(pid, ctx):
     if sim:
         pm, hm = ctx["players"], ctx["headline"]
         cards = "".join(
-            f'<a class="simcard" href="{o}.html">'
+            f'<a class="simcard" href="{o}.html">{face_img(o.rsplit("-", 1)[1], 40, True)}<span>'
             f'<div class="sim-nm">{esc(pm[o][0])}{flag_html(pm[o][1], pm[o][2])}</div>'
-            f'<div class="sim-hl">{esc(hm.get(o, {}).get("text", ""))}</div></a>'
+            f'<div class="sim-hl">{esc(hm.get(o, {}).get("text", ""))}</div></span></a>'
             for o in sim)
         similar_html = ('<h2>Similar Players <span class="note">(share your all-time leaderboards)</span></h2>'
                         f'<div class="simgrid">{cards}</div>\n')
@@ -682,8 +715,10 @@ def build_player_page(pid, ctx):
     teams = ctx["player_teams"].get(pid, [])[:9]
     teams_line = ""
     if teams:
-        chips = "".join(f'<a class="tmlink" href="../teams/{ts}.html">{esc(t)}</a>' for t, ts in teams)
-        teams_line = f'<p class="teams-line"><span class="tl-label">Teams</span>{chips}</p>'
+        from look import HS, logo_file
+        pic = lambda t: f'<img class="l" src="{HS}teams/logos/{logo_file(t)}" alt="" width="20" height="20" loading="lazy">' if logo_file(t) else ""
+        chips = "".join(f'<a class="tmlink" href="../teams/{ts}.html">{pic(t)}{esc(t)}</a>' if t in FR.FRANCHISES else f'<span class="tmlink">{pic(t)}{esc(t)}</span>' for t, ts in teams)
+        teams_line = f'<p class="teams-line">{chips}</p>'
 
     # Streaks | Droughts toggle (client-side). Default = Streaks: the existing positive
     # view (streak tables + feats + similar) is rendered byte-for-byte as before, just
@@ -691,11 +726,13 @@ def build_player_page(pid, ctx):
     seg = ('<div class="seg" id="player-seg">'
            '<button class="tab active" data-view="streaks">Streaks</button>'
            '<button class="tab" data-view="droughts">Droughts</button></div>\n')
+    card = ({"name": name, "face": FACES().get(pid, ""), "big": f"{headline['len']:,}", "label": headline["label"],
+             "line": "His longest run, one game after another", "day": "All NBA seasons"} if headline else None)
     body = (
         f'<div class="wrap">\n'
-        f'<p class="bc"><a href="../index.html">Streaks &amp; Droughts</a><i aria-hidden="true">/</i><span aria-current="page">{esc(name)}</span></p>\n'
-        f'<header><h1>{esc(name)}{flag_html(iso, country, big=True)}</h1>'
-        f'<p class="subtitle">{esc(hl[0].upper() + hl[1:])}.</p>{teams_line}</header>\n'
+        f'<header class="ph">{face_img(pid)}<div><h1>{esc(name)}{flag_html(iso, country, big=True)}</h1>'
+        f'<p class="subtitle">{esc(hl[0].upper() + hl[1:])}.</p></div><div class="pf">{teams_line}'
+        f'{share_bar(f"{name}: {hl}.", f"players/{slug}.html", card)}</div></header>\n<!--hm-more-->\n'
         f'{seg}'
         f'<div id="view-streaks">{streak_tbl}{feat_tbl}{similar_html}</div>\n'
         f'<div id="view-droughts">{drought_tbl}</div>\n'
