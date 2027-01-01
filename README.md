@@ -65,7 +65,8 @@ Tests: `python -m unittest discover tests`, then, with a build in place, `python
 - **Pin a story to the top of Today**: edit `config/pins.json` on GitHub and run the nightly workflow (or wait for it). Example: `{"run": "james-harden-201935-30-point-games-21800416", "headline": "...", "text": "...", "from": "2027-01-10", "until": "2027-01-12"}` inside `"pins": [ ]`. `run` is the address of a run page between `runs/` and `.html`. After `until` it goes by itself. A wrong one is left out and named in the log.
 - **Follows** stay in the browser; with a HoopsMatic profile they are saved with it (hoopsmatic-accounts, `src/streaks.js`).
 - **Use counts**: https://hoopsmatic.com/api/streak-stats (follows, picks, readers who came back, finder, comparisons, images). Numbers per day only.
-- **Links to other sections** on player pages: `config/section-links.json`.
+- **Links to other sections** on player, run and compare pages: `config/section-links.json`.
+- **Where to go next**: run pages end with the next runs on the list (`Site.onward`), Compare with more runs to compare and both players' pages (`onward` in `assets/streaks.js`), the finder with ready-made questions. No page may end in the share buttons alone.
 
 ## Box-score export for BoxScoreLab
 

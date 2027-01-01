@@ -550,29 +550,35 @@ def following(site):
           share=("Follow any NBA streak and see when it ends:", "following.html")))
 
 
-FIND = [("pts", "points"), ("reb", "rebounds"), ("ast", "assists"), ("stl", "steals"), ("blk", "blocks"), ("min", "minutes"), ("tpa", "threes tried"), ("tpm", "threes")]
-TRY = [("35 points and 10 assists", "c=pts.ge.35,ast.ge.10"), ("40 points at home", "c=pts.ge.40&where=home"), ("20 rebounds since 2000", "c=reb.ge.20&from=2000"),
-       ("Five threes, still going", "c=tpm.ge.5&open=1"), ("30 points against the Celtics", "c=pts.ge.30&opp=boston-celtics")]
+FIND = [("pts", "Points"), ("reb", "Rebounds"), ("ast", "Assists"), ("stl", "Steals"), ("blk", "Blocks"), ("tpm", "Threes")]      # threes last, as everywhere
+FIND_MORE = [("min", "Minutes or more"), ("tpa", "Threes tried")]
+TRY = [("50 points", "c=pts.ge.50"), ("35 points and 10 assists", "c=pts.ge.35,ast.ge.10"), ("40 points at home", "c=pts.ge.40&where=home"), ("20 rebounds since 2000", "c=reb.ge.20&from=2000"),
+       ("Five threes, still going", "c=tpm.ge.5&open=1"), ("30 points against the Celtics", "c=pts.ge.30&opp=boston-celtics"), ("30 points in the playoffs", "c=pts.ge.30&games=po")]
 
 
 def finder(site):
-    opt = lambda rows, pick="": "".join(f'<option value="{v}"{" selected" if v == pick else ""}>{esc(t)}</option>' for v, t in rows)
-    line = lambda k, first: (f'<div class="cnd"><label>{"Games with" if first else "and"}<select name="op{k}"><option value="ge">at least</option><option value="le">at most</option></select></label>'
-                             f'<label><span class="sr">How many</span><input name="n{k}" type="number" inputmode="numeric" min="0" max="120" value="{30 if first else ""}"{" required" if first else ""}></label>'
-                             f'<label><span class="sr">Stat</span><select name="s{k}">{"" if first else "<option value=>nothing else</option>"}{opt(FIND, "pts" if first else "")}</select></label></div>')
+    """Filters beside the answer on a desktop, above it on a phone (like the Salary Finder). The form
+    opens filled in with 30 points, so the page starts with an answer. Every change asks again."""
+    opt = lambda rows: "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in rows)
+    box = lambda op, k, t, v="": f'<label>{t}<input name="{op}_{k}" type="number" inputmode="numeric" min="0" max="120" placeholder="Any" value="{v}"></label>'
     clubs = [(team_slug(t), t) for t in FRANCHISES]
     years = [(str(y), C.season_label(y)) for y in range(site.h.season, 1945, -1)]
-    body = (f'<h1>NBA streak finder</h1><p class="sum">Set the mark yourself and get the longest runs since 1946-47. Games a player missed never count against him.</p><p class="stamp">{site.coverage()}</p><!--bar-->'
-            f'<form id="finder">{line(1, True)}{line(2, False)}{line(3, False)}'
-            f'<div class="filters"><label>Games<select name="games"><option value="rs">Regular season</option><option value="po">Playoffs</option><option value="all">Both together</option></select></label>'
+    form = ('<form id="finder"><div class="fh"><h2>Games with at least</h2><button type="button" id="f-clear">Clear all</button></div>'
+            f'<div class="marks">{"".join(box("ge", k, t, 30 if k == "pts" else "") for k, t in FIND)}</div>'
+            '<details id="f-more"><summary>More filters<small id="f-say">Regular season</small></summary>'
+            '<div class="filters"><label class="all">Games<select name="games"><option value="rs">Regular season</option><option value="po">Playoffs</option><option value="all">Both together</option></select></label>'
+            '<label class="all">Where<select name="where"><option value="">Home and away</option><option value="home">Home only</option><option value="away">Away only</option></select></label>'
             f'<label>Playing for<select name="team"><option value="">Any team</option>{opt(clubs)}</select></label><label>Against<select name="opp"><option value="">Any team</option>{opt(clubs)}</select></label>'
-            f'<label>Where<select name="where"><option value="">Home and away</option><option value="home">Home only</option><option value="away">Away only</option></select></label>'
-            f'<label>From<select name="from"><option value="">First season</option>{opt(years)}</select></label><label>To<select name="to"><option value="">Now</option>{opt(years)}</select></label></div>'
-            '<p class="tog"><button type="button" data-t="one" aria-pressed="false">One per player</button><button type="button" data-t="open" aria-pressed="false">Still going</button></p>'
-            '<p class="acts"><button class="go" type="submit">Find the longest runs</button></p></form>'
-            f'<p class="chips" id="try">{"".join(f"<a href={chr(34)}?{esc(q)}{chr(34)} rel={chr(34)}nofollow{chr(34)}>{esc(t)}</a>" for t, q in TRY)}</p>'
-            '<section id="found" aria-live="polite" hidden></section><noscript><p class="sum">The finder needs JavaScript. The most asked marks have their own pages: <a href="records.html">all records</a>.</p></noscript>'
-            '<details class="how"><summary>How this is counted</summary><ul><li>Choosing home games, one opponent, one team or some seasons lines up only those games: “at home” is a run of home games in a row.</li>'
+            f'<label>From<select name="from"><option value="">The start</option>{opt(years)}</select></label><label>To<select name="to"><option value="">Now</option>{opt(years)}</select></label>'
+            f'{"".join(box("ge", k, t) for k, t in FIND_MORE)}</div>'
+            f'<h3>And at most</h3><div class="marks">{"".join(box("le", k, t) for k, t in FIND)}</div></details>'
+            '<p class="tog"><button type="button" data-t="one" aria-pressed="false">One per player</button><button type="button" data-t="open" aria-pressed="false">Still going</button><button class="go" type="submit">Find</button></p></form>')
+    body = (f'<h1>NBA streak finder</h1><p class="sum">Type a mark for the longest runs since 1946-47.</p><p class="stamp">{site.coverage()}</p>'
+            f'<div class="finder">{form}<div class="ans"><div id="f-head" aria-live="polite"><h2>The longest runs</h2></div><!--bar--><div id="found"></div></div></div>'
+            '<noscript><p class="sum">The finder needs JavaScript. The most asked marks have their own pages: <a href="records.html">all records</a>.</p></noscript>'
+            + section("Try one of these", f'<p class="chips" id="try">{"".join(f"<a href={chr(34)}?{esc(q)}{chr(34)} rel={chr(34)}nofollow{chr(34)}>{esc(t)}</a>" for t, q in TRY)}</p>')
+            + section("Marks with their own page", f'<p class="chips">{"".join(f"<a href={chr(34)}{site.cat(k)}{chr(34)}>{esc(W.cap(MARK[k].title))}</a>" for k in ("pts30", "pts20", "reb10", "ast10", "tpm1", "dd") if k in MARK)}<a href="records.html">All records</a><a href="active-streaks.html">Active streaks</a></p>')
+            + '<details class="how"><summary>How this is counted</summary><ul><li>Games a player missed never count against him.</li><li>Choosing home games, one opponent, one team or some seasons lines up only those games: “at home” is a run of home games in a row.</li>'
             '<li>A game whose box score lacks the stat ends the run, and the run is marked “at least.”</li><li>Play-in games and the NBA Cup final are in neither count.</li></ul><p><a href="how-it-works.html">All the rules</a></p></details>')
     write("finder.html", site.look.page("finder.html", "NBA Streak Finder: The Longest Runs at Any Mark | HoopsMatic", "Find the longest NBA streaks at any mark: points, rebounds, assists, threes, steals and blocks, alone or together, by season, team, opponent, home or away.",
           body, "finder", [("finder.html", "Streak finder")], share=("Find the longest NBA streaks at any mark:", "finder.html")))
@@ -597,7 +603,7 @@ def compare(site):
                              f'{"".join(f"<option value={r}{' selected' if r == v else ''}>{esc(t)}</option>" for r, t in opts[:n_rec])}</optgroup></select></label>')
     body = (f'<h1>Compare two streaks</h1><div id="compare" data-a="{a}" data-b="{b}"><section id="cmp-out" aria-live="polite"><p class="note">Loading both runs...</p></section>'
             f'<section><h2>Pick two runs</h2><form id="cmp-form"><div class="vs">{sel("cmp-a", "First run", a)}{sel("cmp-b", "Second run", b)}</div>'
-            '<p class="acts"><button class="go" type="submit">Compare</button></p></form><p class="note">Any run with a page can be compared: open it and tap Compare. Games without the stat on file are never filled in.</p></section></div>'
+            '<p class="acts"><button class="go" type="submit">Compare</button></p></form><p class="note">Any run with a page can be compared: open it and tap Compare. Games without the stat on file are never filled in.</p></section><div id="cmp-more"></div></div>'
             f'<noscript><p class="sum">The comparison needs JavaScript. The two pages have every game: <a href="runs/{a}.html">{esc(site.h.names[rows[1]["pid"]])}</a> and <a href="runs/{b}.html">{esc(site.h.names[rows[0]["pid"]])}</a>.</p></noscript>'
             f'<template id="cmp-bar">{bar("Two NBA streaks, game by game:", "compare.html", card={"vs": []}, v=site.look.v)}</template>')
     write("compare.html", site.look.page("compare.html", "Compare Two NBA Streaks Game by Game | HoopsMatic", "Put two NBA streaks side by side: length, averages through the same number of games, best and worst nights, and what ended each one.",
@@ -683,16 +689,8 @@ def best_run(site, pid):
 
 
 def more_links(site, pid):
-    """The player's pages in other sections (config/section-links.json)."""
-    if not hasattr(site, "_links"):
-        site._links = saved("../config/section-links.json", {"players": {}})["players"]
-    r = site._links.get(str(pid))
-    if not r:
-        return ""
-    last = esc(W.own(W.last_name(site.h.names[pid])))
-    to = [(f"/player/{r[0]}/", f"{last} career, all in one page") if r[0] else None, (f"/milestones/players/{r[1]}/", f"{last} milestones") if r[1] else None,
-          (f"/matchups/p/{r[2]}.html", f"Who guards {esc(W.last_name(site.h.names[pid]))}") if r[2] else None]
-    return '<p class="links">' + "".join(f'<a href="https://hoopsmatic.com{h}">{t}</a>' for h, t in filter(None, to)) + "</p>"
+    to = site.sections(pid)
+    return '<p class="links">' + "".join(f'<a href="{h}">{esc(t)}</a>' for h, t in to) + "</p>" if to else ""
 
 
 def player_blocks(site):

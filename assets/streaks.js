@@ -357,8 +357,32 @@
         if (same) kids.push(el('section', {}, [el('h2', { text: 'Game by game, from game one' }), fly(x, y)]));
         kids.push(el('section', {}, [el('h2', { text: 'Side by side' }), el('dl', { class: 'tape' }, rows)]));
         if (!same) kids.push(el('p', { class: 'note', text: 'These runs are about different stats, so the games and averages are not lined up.' }));
+        var next = el('div', {}); kids.push(next); onward(next, x, y, a, b);
         out.replaceChildren.apply(out, kids); document.title = x.name + ' vs. ' + y.name + ': streaks compared | HoopsMatic';
       }).catch(function () { out.replaceChildren(el('p', { class: 'sum', text: 'One of these runs has no page, or it did not load. Pick two from the lists below.' })); });
+    };
+    // Where to go from here: other runs to put next to these two, then both players' pages.
+    var onward = function (box, x, y, a, b) {
+      var last = function (n) { var p = n.split(' '); while (p.length > 2 && /^(Jr\.?|Sr\.?|II|III|IV|V)$/.test(p[p.length - 1])) p.pop(); return p.length > 1 ? p.slice(1).join(' ') : n; };
+      var own = function (n) { return n + (/s$/.test(n) ? "'" : "'s"); }, two = last(x.name) === last(y.name), sets = x.mark === y.mark && x.scope === y.scope ? [[x, [[x, a], [y, b]]]] : [[x, [[x, a]]], [y, [[y, b]]]];
+      Promise.all([getJSON('data/follow.json').catch(function () { return { runs: [] }; })].concat(sets.map(function (s) { return getJSON('data/boards/' + s[0].mark + '.json').catch(function () { return {}; }); }))).then(function (d) {
+        sets.forEach(function (s, k) {
+          var used = {}; used[a] = used[b] = 1;
+          var old = (((d[k + 1] || {})[s[0].scope || 'regular'] || {}).one || []).map(function (r) { return { id: r[6] ? r[6].slice(5, -5) : '', name: r[1], n: r[3], sub: r[4] + (r[7] ? ', still going' : ''), f: r[9] }; });
+          var now = d[0].runs.filter(function (r) { return r.mark === s[0].mark && !r.ended && /playoffs/.test(r.what) === (s[0].scope === 'playoffs'); }).sort(function (p, q) { return q.len - p.len; }).map(function (r) { return { id: r.id, name: r.name, n: r.len, sub: 'Still going', f: r.f }; });
+          var pick = function (list, n) { return list.filter(function (r) { if (n && r.id && !used[r.id] && r.name !== x.name && r.name !== y.name) { used[r.id] = 1; n--; return true; } return false; }); };
+          var rows = pick(now, 2).concat(pick(old, sets.length > 1 ? 2 : 4)).sort(function (p, q) { return q.n - p.n; });
+          if (rows.length) box.append(el('section', {}, [el('h2', { text: 'More ' + s[0].what.replace(/^straight /, '') + ' to compare' }), el('ol', { class: 'more-runs' }, rows.map(function (r) {
+            return el('li', {}, [face(r.f, 44), el('span', { class: 'who' }, [el('a', { class: 'nm', href: PRE + 'runs/' + r.id + '.html', text: r.name }), el('span', { class: 'sub', text: r.sub })]), el('span', { class: 'v num', text: r.n.toLocaleString('en-US') }),
+              el('span', { class: 'go3' }, s[1].map(function (o) { return el('a', { rel: 'nofollow', href: PRE + 'compare.html?a=' + o[1] + '&b=' + r.id, text: 'vs. ' + (two && s[1].length > 1 ? 'the ' + o[0].v.length : last(o[0].name)) }); }))]);
+          }))]));
+        });
+      });
+      var col = function (r, id) {
+        return el('div', {}, [el('h3', { text: r.name }), el('ul', { class: 'golist' }, [['runs/' + id + '.html', 'Every game of the ' + r.v.length]].concat(r.page ? [[r.page, 'All of ' + own(last(r.name)) + ' streaks and droughts']] : [], r.more || []).map(function (l) {
+          return el('li', {}, [el('a', { href: (/^https:/.test(l[0]) ? '' : PRE) + l[0], text: l[1] })]); }))]);
+      };
+      $('#cmp-more').replaceChildren(el('section', {}, [el('h2', { text: x.name === y.name ? 'More on ' + x.name : 'More on both players' }), el('div', { class: 'twos' }, x.name === y.name && x.page === y.page ? [col(x, a)] : [col(x, a), col(y, b)])]));
     };
     // Both runs on one line of games: the first above it, the second below, each with its line to clear.
     var fly = function (x, y) {
@@ -379,53 +403,81 @@
     addEventListener('popstate', run2); run2();
   }
 
-  // ---- the finder: the question goes to the site, the answer comes back (hoopsmatic-worker, streak-finder-src.js) ----
+  // ---- the finder: the question goes to the site, the answer comes back (hoopsmatic-worker, src/streaks-src.js) ----
   var ff = $('#finder');
   if (ff) {
     var NAMES = { pts: ['point', 'points'], reb: ['rebound', 'rebounds'], ast: ['assist', 'assists'], stl: ['steal', 'steals'], blk: ['block', 'blocks'], min: ['minute', 'minutes'], tpa: ['three tried', 'threes tried'], tpm: ['three', 'threes'] };
-    var found = $('#found'), tg = $$('button[data-t]', ff), last = 0;
+    var found = $('#found'), fh = $('#f-head'), tg = $$('button[data-t]', ff), last = 0, KEYS = ['games', 'where', 'team', 'opp', 'from', 'to'], SHOW = 15, FIRST = 'c=pts.ge.30';
+    var nums = $$('input', ff), optText = function (k) { return ff[k].options[ff[k].selectedIndex].textContent; };
     var ask = function () {   // the form as an address
-      var p = new URLSearchParams(), c = [1, 2, 3].map(function (k) { var s = ff['s' + k].value, n = ff['n' + k].value; return s && n !== '' ? s + '.' + ff['op' + k].value + '.' + n : ''; }).filter(Boolean);
+      var p = new URLSearchParams(), c = nums.filter(function (i) { return i.value !== ''; }).map(function (i) { return i.name.slice(3) + '.' + i.name.slice(0, 2) + '.' + i.value; });
       if (c.length) p.set('c', c.join(','));
-      ['games', 'team', 'opp', 'where', 'from', 'to'].forEach(function (k) { var v = ff[k].value; if (v && !(k === 'games' && v === 'rs')) p.set(k, v); });
+      KEYS.forEach(function (k) { var v = ff[k].value; if (v && !(k === 'games' && v === 'rs')) p.set(k, v); });
       tg.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') p.set(b.dataset.t, '1'); });
       return p;
     };
     var fill = function (p) {  // an address into the form
-      var c = (p.get('c') || '').split(',');
-      [1, 2, 3].forEach(function (k) { var m = /^([a-z]{3})\.(ge|le)\.(\d{1,3})$/.exec(c[k - 1] || ''); if (m && NAMES[m[1]]) { ff['s' + k].value = m[1]; ff['op' + k].value = m[2]; ff['n' + k].value = m[3]; } else if (k > 1) { ff['s' + k].value = ''; ff['n' + k].value = ''; } });
-      ['games', 'team', 'opp', 'where', 'from', 'to'].forEach(function (k) { var v = p.get(k) || (k === 'games' ? 'rs' : ''); if ($$('option', ff[k]).some(function (o) { return o.value === v; })) ff[k].value = v; });
+      nums.forEach(function (i) { i.value = ''; });
+      (p.get('c') || '').split(',').forEach(function (x) { var m = /^([a-z]{3})\.(ge|le)\.(\d{1,3})$/.exec(x), i = m && ff[m[2] + '_' + m[1]]; if (i) i.value = m[3]; });
+      KEYS.forEach(function (k) { var v = p.get(k) || (k === 'games' ? 'rs' : ''); if ($$('option', ff[k]).some(function (o) { return o.value === v; })) ff[k].value = v; });
       tg.forEach(function (b) { b.setAttribute('aria-pressed', p.get(b.dataset.t) === '1'); });
     };
+    var mark = function (x, short) { x = x.split('.'); return (short ? '' : 'at ' + (x[1] === 'ge' ? 'least ' : 'most ')) + x[2] + (short ? (x[1] === 'ge' ? '+ ' : ' or fewer ') : ' ') + NAMES[x[0]][!short && x[2] === '1' ? 0 : 1]; };
     var words = function (p) {
-      var c = p.get('c').split(',').map(function (x) { x = x.split('.'); return 'at ' + (x[1] === 'ge' ? 'least ' : 'most ') + x[2] + ' ' + NAMES[x[0]][x[2] === '1' ? 0 : 1]; });
-      var o = function (k) { return ff[k].options[ff[k].selectedIndex].textContent; }, g = p.get('games');
-      return (c.length > 1 ? c.slice(0, -1).join(', ') + ' and ' + c[c.length - 1] : c[0]) + (p.get('where') ? (p.get('where') === 'home' ? ' at home' : ' on the road') : '') + (p.get('team') ? ' for the ' + o('team') : '') + (p.get('opp') ? ' against the ' + o('opp') : '') +
-        (g === 'po' ? ', playoffs' : g === 'all' ? ', playoffs included' : '') + (p.get('from') && p.get('from') === p.get('to') ? ', ' + o('from') : (p.get('from') ? ', from ' + o('from') : '') + (p.get('to') ? ', through ' + o('to') : ''));
+      var c = p.get('c').split(',').map(function (x) { return mark(x); }), g = p.get('games');
+      return (c.length > 1 ? c.slice(0, -1).join(', ') + ' and ' + c[c.length - 1] : c[0]) + (p.get('where') ? (p.get('where') === 'home' ? ' at home' : ' on the road') : '') + (p.get('team') ? ' for the ' + optText('team') : '') + (p.get('opp') ? ' against the ' + optText('opp') : '') +
+        (g === 'po' ? ', playoffs' : g === 'all' ? ', playoffs included' : '') + (p.get('from') && p.get('from') === p.get('to') ? ', ' + optText('from') : (p.get('from') ? ', from ' + optText('from') : '') + (p.get('to') ? ', through ' + optText('to') : ''));
     };
+    // Everything in force, each with a tap to take it away: a mark left over from the last question must not hide.
+    var inForce = function (p) {
+      var c = (p.get('c') || '').split(',').filter(Boolean), all = c.map(function (x) { return [mark(x, true), function (q) { var r = c.filter(function (y) { return y !== x; }); if (r.length) q.set('c', r.join(',')); else q.delete('c'); }]; });
+      KEYS.forEach(function (k) { if (p.get(k)) all.push([{ team: 'For the ', opp: 'Against the ', from: 'From ', to: 'Through ' }[k] ? { team: 'For the ', opp: 'Against the ', from: 'From ', to: 'Through ' }[k] + optText(k) : optText(k), function (q) { q.delete(k); }]); });
+      tg.forEach(function (b) { if (p.get(b.dataset.t)) all.push([b.textContent, function (q) { q.delete(b.dataset.t); }]); });
+      if (all.length < 2) return null;
+      return el('p', { class: 'force' }, all.map(function (f) { var b = el('button', { type: 'button', 'aria-label': 'Take away: ' + f[0] }, [f[0], el('span', { 'aria-hidden': 'true', text: '\u00d7' })]); b.addEventListener('click', function () { var q = new URLSearchParams(p); f[1](q); start(q); }); return b; }));
+    };
+    var say = function (head, sum, p) { fh.replaceChildren.apply(fh, [el('h2', { text: head }), sum ? el('p', { class: 'sum', text: sum }) : null, p ? inForce(p) : null].filter(Boolean)); };
     var go = function () {
-      var p = new URLSearchParams(location.search); if (!p.get('c')) return;
-      fill(p); p = ask(); if (!p.get('c')) return;
-      var me = ++last; found.hidden = false; found.replaceChildren(el('p', { class: 'note', text: 'Going through every box score since 1946-47...' }));
+      var p = new URLSearchParams(location.search); if (!p.get('c')) p = new URLSearchParams(FIRST);
+      fill(p); run3(ask());
+    };
+    var run3 = function (p) {
+      var n = KEYS.filter(function (k) { return p.get(k) && k !== 'games'; }).length + nums.filter(function (i) { return i.value !== '' && i.closest('details'); }).length;
+      $('#f-say').textContent = optText('games') + (n ? ', ' + n + ' more' : '');
+      var me = ++last, c = (p.get('c') || '').split(',').filter(Boolean);
+      if (!c.length || c.length > 3) { say(c.length ? 'Three marks at most' : 'Type a mark to start', c.length ? 'Take one away.' : 'For example, 50 under Points.', c.length ? p : null); found.replaceChildren(); return; }
+      found.classList.add('wait');
+      if (!found.childElementCount) found.replaceChildren(el('p', { class: 'note', text: 'Going through every box score since 1946-47...' }));
       fetch('/api/streak-finder?' + p).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.rows) throw new Error(d.error || ''); return d; }); }).then(function (d) {
         if (me !== last) return;
-        var say = words(p), a = function (h, t, c) { return h ? el('a', { href: PRE + h, text: t, class: c || null }) : t; };
-        var rows = d.rows.map(function (r) {
+        found.classList.remove('wait');
+        var what = words(p), a = function (h, t, c) { return h ? el('a', { href: PRE + h, text: t, class: c || null }) : t; };
+        var rows = d.rows.map(function (r, i) {
           var dates = r.from + ' to ' + (r.open ? 'now' : r.to);
-          return el('tr', r.open ? { class: 'me' } : {}, [el('td', { class: 'num dim', text: r.rank }), el('td', { class: 'p' }, [el('span', { class: 'pl' }, [face(r.face, 32), el('span', {}, [a(r.page ? 'players/' + r.page + '.html' : '', r.name), el('span', { class: 's only', text: dates })])])]),
-            el('td', { class: 'a num v', text: (r.cut ? 'at least ' : '') + r.n }), el('td', { class: 'x', text: dates }), el('td', { class: 'x' }, [clubs(r.teams, 22)]), el('td', { class: 'nw' }, [a('games/' + r.first + '.html', 'First', 'box'), ' ', a('games/' + r.last + '.html', 'Last', 'box')])]);
+          return el('tr', { class: r.open ? 'me' : null, hidden: i >= SHOW ? '' : null }, [el('td', { class: 'num dim', text: r.rank }), el('td', { class: 'p' }, [el('span', { class: 'pl' }, [face(r.face, 32), el('span', {}, [a(r.page ? 'players/' + r.page + '.html' : '', r.name), el('span', { class: 's only', text: dates }), el('span', { class: 's only bx' }, ['Box scores: ', a('games/' + r.first + '.html', 'first', 'box'), ' ', a('games/' + r.last + '.html', 'last', 'box')])])])]),
+            el('td', { class: 'a num v', text: (r.cut ? 'at least ' : '') + r.n }), el('td', { class: 'x', text: dates }), el('td', { class: 'x' }, [clubs(r.teams, 22)]), el('td', { class: 'nw x' }, [a('games/' + r.first + '.html', 'First', 'box'), ' ', a('games/' + r.last + '.html', 'Last', 'box')])]);
         });
-        var top = d.rows[0], head = top ? (d.rows[1] && d.rows[1].n === top.n ? 'Longest: ' + top.n + ' games' : top.name + ', ' + top.n + ' in a row') : 'No run of two games or more';
-        found.replaceChildren(el('h2', { text: head }), el('p', { class: 'sum', text: 'Consecutive games with ' + say + '.' }),
-          rows.length ? el('table', { class: 't', style: 'margin-top:12px' }, [el('thead', {}, [el('tr', {}, [el('th', { text: 'Rank' }), el('th', { text: 'Player' }), el('th', { class: 'a', text: 'Games' }), el('th', { class: 'x', text: 'Dates' }), el('th', { class: 'x', text: 'Team' }), el('th', { text: 'Box scores' })])]), el('tbody', {}, rows)]) : el('p', { class: 'note', text: 'Lower one of the marks, or take away a filter.' }),
-          rows.length ? el('p', { class: 'note', text: (d.total > d.rows.length ? 'The first ' + d.rows.length + ' of ' + d.total.toLocaleString('en-US') + ' runs of two games or more. ' : '') + 'Blue rows are still going. Games through ' + d.through + '.' }) : null);
-        if (top) shareTo($('.sh'), 'Through ' + d.through + ': ' + (d.rows[1] && d.rows[1].n === top.n ? 'the longest NBA run of games with ' + say + ' is ' + top.n + '.' : top.name + ' has the longest NBA run of games with ' + say + ': ' + (top.cut ? 'at least ' : '') + top.n + '.'), 'https://hoopsmatic.com/streaks-droughts/finder.html?' + p);
-      }).catch(function (e) { if (me === last) found.replaceChildren(el('p', { class: 'sum', text: e.message || 'The finder did not answer. Try again in a minute.' })); });
+        var top = d.rows[0], tie = top && d.rows[1] && d.rows[1].n === top.n;
+        say(top ? (tie ? 'Longest: ' + top.n + ' games' : top.name + ', ' + top.n + ' in a row') : 'Nobody did it two games in a row', 'Consecutive games with ' + what + '.', p);
+        var more = rows.length > SHOW ? el('button', { type: 'button', text: 'Show ' + (rows.length - SHOW) + ' more' }) : null;
+        if (more) more.addEventListener('click', function () { rows.forEach(function (r) { r.hidden = false; }); more.remove(); });
+        found.replaceChildren.apply(found, rows.length ? [el('table', { class: 't' }, [el('thead', {}, [el('tr', {}, [el('th', { text: 'Rank' }), el('th', { text: 'Player' }), el('th', { class: 'a', text: 'Games' }), el('th', { class: 'x', text: 'Dates' }), el('th', { class: 'x', text: 'Team' }), el('th', { class: 'x', text: 'Box scores' })])]), el('tbody', {}, rows)]), more ? el('p', { class: 'acts' }, [more]) : null,
+          el('p', { class: 'note', text: (d.total > rows.length ? 'The first ' + rows.length + ' of ' + d.total.toLocaleString('en-US') + ' runs of two games or more. ' : '') + 'Blue rows are still going. Games through ' + d.through + '.' })].filter(Boolean)
+          : [el('p', { class: 'note', text: $('.force', fh) ? 'Take away one of the marks above, or lower a number.' : 'Lower the number.' })]);
+        var at = 'https://hoopsmatic.com/streaks-droughts/finder.html?' + p;
+        if (top) shareTo($('.sh'), 'Through ' + d.through + ': ' + (tie ? 'the longest NBA run of games with ' + what + ' is ' + top.n + '.' : top.name + ' has the longest NBA run of games with ' + what + ': ' + (top.cut ? 'at least ' : '') + top.n + '.'), at);
+        else shareTo($('.sh'), 'Through ' + d.through + ': no NBA player has had two games in a row with ' + what + '.', at);
+      }).catch(function (e) { if (me === last) { found.classList.remove('wait'); say('No answer yet'); found.replaceChildren(el('p', { class: 'sum', text: e.message || 'The finder did not answer. Try again in a minute.' })); } });
     };
-    tg.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
-    var start = function (q) { tally('finder'); history.pushState(null, '', location.pathname + '?' + q); go(); found.scrollIntoView({ block: 'nearest' }); };
-    ff.addEventListener('submit', function (e) { e.preventDefault(); start(ask()); });
-    $('#try').addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); start(a.search.slice(1)); } });
+    var cur = function () { return new URLSearchParams(location.search).toString() || new URLSearchParams(FIRST).toString(); };
+    var start = function (p) { var q = p.toString(); if (q === cur()) return; if (p.get('c')) tally('finder'); history.pushState(null, '', location.pathname + (q ? '?' + q : '')); fill(p); run3(ask()); };
+    var show = function () { if (fh.getBoundingClientRect().top > innerHeight * 0.6) fh.scrollIntoView({ block: 'start' }); };
+    tg.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); start(ask()); }); });
+    ff.addEventListener('change', function () { if (ff.checkValidity()) start(ask()); });
+    ff.addEventListener('submit', function (e) { e.preventDefault(); start(ask()); show(); });
+    $('#f-clear').addEventListener('click', function () { start(new URLSearchParams()); ff.ge_pts.focus(); });
+    $('#try').addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); start(new URLSearchParams(a.search)); $('.finder').scrollIntoView({ block: 'start' }); } });
+    if (matchMedia('(min-width:901px)').matches) $('#f-more').open = true;
     addEventListener('popstate', go); go();
   }
 })();
