@@ -365,7 +365,7 @@ def active(site):
     by = collections.defaultdict(list)
     for s in runs:
         by[(s["scope"], s["mark"])].append(s)
-    over, groups = "", ""
+    groups = ""
     for sc in C.SCOPES:
         big = ""
         for m in C.STREAK_MARKS:
@@ -388,14 +388,14 @@ def active(site):
                 tr += (f'<tr data-run="{rid}" data-pid="{s["pid"]}" data-team="{team_slug(team)}" data-scope="{sc}" data-mark="{m.id}" data-fam="{m.family.lower()}" data-tonight="{int(team in plays and sc != PO)}">'
                        f'<td class="num dim">{k}</td><td class="p"><span class="pl">{L.face(s["pid"], 32)}<span>{L.player(s["pid"])} {mile}<span class="s only">{sub}</span></span></span></td><td class="a num v"><a class="box" href="{u}">{s["length"]:,}</a></td><td class="x">{sub} {mark}</td>'
                        f'<td class="a num">{("#" + format(p["rank"], ",")) if p["rank"] <= 1000 else "—"}</td><td class="x"><span class="cl"><span>{L.logo(opp) if g else ""}{nx}</span></span></td></tr>')
-            big += (f'<section data-group id="{sc}-{m.id}"><h3><a href="{site.cat(m.id, sc)}">{esc(W.cap(m.title))}</a></h3><table class="t" style="margin-top:8px"><thead><tr><th>No.</th><th>Player</th><th class="a">Games</th><th class="x">Started</th><th class="a">All-time</th><th class="x">Next game</th></tr></thead><tbody>{tr}</tbody></table></section>')
-            if sc == REG:
-                s = rows[0]
-                g = site.next_by_team.get(TEAM_NOW[s["pid"]])
-                over += (f'<tr><td class="p"><a href="#{sc}-{m.id}">{esc(W.cap(m.title))}</a><span class="s only">{esc(s["name"])}</span></td><td class="x p">{L.who(s["pid"])}</td><td class="a num v"><a class="box" href="{site.ask_run(s)}">{s["length"]:,}</a></td>'
-                         f'<td>{"+1 on " + W.date(s["last"], False) if s["last"] == site.through else "Last played " + W.date(s["last"], False)}</td><td class="x">{W.date(g["date"], False) if g else "—"}</td></tr>')
+            s0 = rows[0]
+            now = ("+1 on " if s0["last"] == site.through else "last played ") + W.date(s0["last"], False)
+            big += (f'<details class="sub grp" data-group id="{sc}-{m.id}"><summary>{L.face(s0["pid"], 36)}<span class="gt"><b>{esc(W.cap(m.title))}</b><span class="lead1">{esc(s0["name"])}, {now}</span></span>'
+                    f'<span class="gr"><span class="num">{s0["length"]:,}</span><span class="gn">{W.count(len(rows), "run")}</span></span></summary>'
+                    f'<table class="t"><thead><tr><th>No.</th><th>Player</th><th class="a">Games</th><th class="x">Started</th><th class="a">All-time</th><th class="x">Next game</th></tr></thead><tbody>{tr}</tbody></table>'
+                    f'<p class="links"><a href="{site.cat(m.id, sc)}">{esc(W.cap(m.title))}: the all-time list</a></p></details>')
         if big:
-            groups += f'<div data-big><h2 style="margin-top:34px">{W.SCOPE_NAME[sc]}</h2>{big}</div>'
+            groups += f'<div data-big><h3>{W.SCOPE_NAME[sc]}</h3><div class="grps">{big}</div></div>'
     teams = sorted({TEAM_NOW[s["pid"]] for s in runs})
     opt = lambda name, lab, items: f'<label>{lab}<select name="{name}"><option value="">All</option>{"".join(f"<option value={v}{s}>{esc(t)}</option>" for v, t, s in items)}</select></label>'
     sel = (opt("mark", "Stat", [(m.id, W.cap(m.title), "") for m in C.STREAK_MARKS]) + opt("team", "Team", [(team_slug(t), t, "") for t in teams])
@@ -403,9 +403,9 @@ def active(site):
     n = sum(1 for s in runs if s["scope"] == REG)
     top = runs and max((s for s in runs if s["scope"] == REG), key=lambda s: s["length"])
     body = (f'<div class="top"><div><h1>Active NBA streaks</h1><p class="sum">{n} regular-season runs are still going. The longest: {L.player(top["pid"])}, {W.noun(top["mark"], top["length"])}.</p><p class="stamp">{site.coverage()}</p></div>{search()}</div>'
-            + section("The leader in each stat", f'<table class="t"><thead><tr><th>Consecutive</th><th class="x">Leader</th><th class="a">Games</th><th>Last change</th><th class="x">Next game</th></tr></thead><tbody>{over}</tbody></table>')
-            + f'<section id="all"><h2>Every active run</h2><div id="af" data-scope="{REG}"><div class="filters">{sel}</div><p class="tog"><button type="button" data-t="tonight" aria-pressed="false">Plays {W.date(site.next_day, False) if site.next_day else "next"}</button><button type="button" data-t="mine" aria-pressed="false">Following</button><button type="button" id="af-reset">Reset</button></p></div><p class="note" id="af-n" aria-live="polite"></p>{groups}</section>'
-            + f'<p class="note">Listed from these lengths up: ' + ", ".join(f"{MARK[k].title} {v}" for k, v in list(FLOORS.items())) + '. “All-time” is the rank among every run in NBA history.</p>')
+            + f'<section id="all"><h2>The leader in each stat</h2><p class="note">Tap a stat for every run still going.</p><div id="af" data-scope="{REG}"><div class="filters">{sel}</div><p class="tog"><button type="button" data-t="tonight" aria-pressed="false">Plays {W.date(site.next_day, False) if site.next_day else "next"}</button><button type="button" data-t="mine" aria-pressed="false">Following</button><button type="button" id="af-reset">Reset</button></p></div><p class="note" id="af-n" aria-live="polite"></p>{groups}</section>'
+            + '<p class="chips"><a href="on-a-run.html">Players on a run</a><a href="droughts.html">Droughts</a><a href="finder.html?c=pts.ge.25&amp;open=1" rel="nofollow">25 points, still going</a><a href="records.html">All-time records</a></p>'
+            + f'<details class="how"><summary>How long a run has to be to show here</summary><p>' + ", ".join(f"{MARK[k].title} {v}" for k, v in list(FLOORS.items())) + '. “All-time” is the rank among every run in NBA history.</p></details>')
     write("active-streaks.html", L.page("active-streaks.html", "Active NBA Streaks: Every Run Still Going | HoopsMatic",
           f"{n} active NBA streaks through {W.date(site.through)}: points, threes, double-doubles, rebounds, assists, steals and blocks, with all-time rank and next game.", body, "active",
           [("active-streaks.html", "Active streaks")], share=(f"Through {W.date(site.through)}, the longest active NBA streak: {W.sentence(top['name'], top['mark'], top['length'])}.", "active-streaks.html")))

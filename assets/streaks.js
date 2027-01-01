@@ -244,7 +244,12 @@
         var d = r.dataset, ok = (!want.scope || d.scope === want.scope) && (!want.fam || d.fam === want.fam) && (!want.team || d.team === want.team) && (!want.mark || d.mark === want.mark) && (!on.tonight || d.tonight === '1') && (!on.mine || isMine(f, { id: d.run, pid: d.pid, team: d.team, mark: d.mark }));
         r.hidden = !ok; if (ok) n++;
       });
-      $$('[data-group]').forEach(function (g) { g.hidden = !$$('tr[data-run]', g).some(function (r) { return !r.hidden; }); });
+      // One line per stat until the reader narrows it down; then the lists that match open by themselves.
+      var narrow = !!(want.fam || want.team || want.mark || on.tonight || on.mine);
+      $$('[data-group]').forEach(function (g) {
+        var k = $$('tr[data-run]', g).filter(function (r) { return !r.hidden; }).length;
+        g.hidden = !k; if (narrow || push) g.open = narrow; g.classList.toggle('narrow', narrow); $('.gn', g).textContent = k + (k === 1 ? ' run' : ' runs');
+      });
       $$('[data-big]').forEach(function (g) { g.hidden = !$$('[data-group]', g).some(function (r) { return !r.hidden; }); });
       count.textContent = n ? n + (n === 1 ? ' run' : ' runs') : 'No active run matches. ' + (on.mine ? 'Follow a player, a team or a run first, or reset.' : 'Try fewer filters.');
       if (push) { var p = new URLSearchParams(); sel.forEach(function (s) { if (s.value && !(s.name === 'scope' && s.value === af.dataset.scope)) p.set(s.name, s.value); }); tog.forEach(function (b) { if (on[b.dataset.t]) p.set(b.dataset.t, '1'); }); history.replaceState(null, '', location.pathname + (p.size || p.toString() ? '?' + p : '')); }
@@ -253,6 +258,8 @@
     tog.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); apply(true); }); });
     $('#af-reset').addEventListener('click', function () { sel.forEach(function (s) { s.value = s.name === 'scope' ? af.dataset.scope : ''; }); tog.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); apply(true); });
     apply(false);
+    var one = function () { var at = location.hash && document.getElementById(location.hash.slice(1)); if (at && at.matches('details')) { at.open = true; at.scrollIntoView(); } };
+    addEventListener('hashchange', one); one();
   }
 
   // ---- a record page's table: all 100, one per player, other scopes. The address always says which ----

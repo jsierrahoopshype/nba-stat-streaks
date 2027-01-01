@@ -434,17 +434,26 @@ def card_html(i, c, name, slug, meta):
     before = f'Before these 10: {c["bhits"]} of {len(c["bvals"])} {src} ({round(100 * c["bhits"] / len(c["bvals"]))}%)'
     attrs = (f'data-stat="{c["stat"]}" data-team="{esc(team_slug(c["team"]))}" '
              f'data-pos="{" ".join(pos_groups(pos))}"')
-    return (
-        f'<article class="ocard" {attrs}>'
-        f'<div class="ohd">{img}<div class="oid"><h2 class="onm">{name_html}{new}</h2>'
-        f'<p class="otm">{team_html}{pos_html}</p></div></div>'
-        f'<p class="ostat"><span class="olab">{esc(stl)}</span>'
-        f'<span class="ostreak">{esc(streak_txt)}</span></p><p class="obase">{before}</p>'
-        f'<div class="rates">{rates}</div>'
-        f'{bars_html(c, f"b{i}")}'
-        f'<p class="onote">{esc(c["note"])}</p>'
-        f'</article>')
+    top = (f'<div class="ohd">{img}<div class="oid"><h2 class="onm">{name_html}{new}</h2>'
+           f'<p class="otm">{team_html}{pos_html}</p></div></div>'
+           f'<p class="ostat"><span class="olab">{esc(stl)}</span>'
+           f'<span class="ostreak">{esc(streak_txt)}</span></p>')
+    rest = (f'<p class="obase">{before}</p><div class="rates">{rates}</div>'
+            f'{bars_html(c, f"b{i}")}'
+            f'<p class="onote">{esc(c["note"])}</p>')
+    if i < FULL_CARDS:
+        return f'<article class="ocard" {attrs}>{top}{rest}</article>'
+    # Everybody else is one row that opens into the same card, in place.
+    tall = max(max(c["vals10"]), c["n"] * 1.6, c["n"] + 2)
+    mini = "".join(f'<i class="{"hit" if v >= c["n"] else "miss"}" style="height:{max(12.0, 100 * v / tall):.0f}%"></i>' for v in c["vals10"])
+    face = img or '<span class="hs" style="background:none"></span>'
+    links = f'<p class="otm">{name_html} · {team_html}{pos_html}</p>'
+    return (f'<details class="ocard orow" {attrs}><summary>{face}<span class="oid"><span class="onm">{esc(name)}{new}</span>'
+            f'<span class="osub">{esc(stl)} · {f'{streak} straight' if streak else 'fell short last game'}</span></span>'
+            f'<span class="mini" role="img" aria-label="{c["rates"]["L10"]["hits"]} of his last 10">{mini}</span></summary>{links}{rest}</details>')
 
+
+FULL_CARDS = 3      # the first ones show their chart at once
 
 PAGE_CSS = r"""
 <style>
@@ -495,6 +504,12 @@ cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent
 .gdets{min-height:1.5em;margin:.4rem 0 0;font-size:.8rem;}
 .ghint{color:var(--muted);}
 .onote{margin:.5rem 0 0;font-size:.86rem;line-height:1.45;}
+.orow{padding:0;}.orow summary{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:.65rem;align-items:center;min-height:60px;padding:6px .85rem;cursor:pointer;}
+.orow>summary::before,.orow[open]>summary::before{content:none!important;}.orow summary .hs{width:44px;height:44px;}.orow .oid{line-height:1.3;}.orow .onm{display:block;font-weight:600!important;}.osub{display:block;font-weight:400;font-size:.875rem;color:var(--muted);}
+.mini{display:flex;align-items:flex-end;gap:2px;width:78px;height:30px;border-bottom:1px solid var(--border);}.mini i{flex:1;border-radius:1px 1px 0 0;}.mini .hit{background:#16a34a;}.mini .miss{background:#dc2626;}
+.orow[open]{padding-bottom:.75rem;}.orow[open]>:not(summary){margin-inline:.85rem;}.orow[open] .mini{visibility:hidden;}.orow summary:hover .onm{text-decoration:underline;text-underline-offset:3px;}
+.ogrid{align-items:start;}.onm a,.tmname{min-height:30px!important;}
+@media(max-width:640px){.ogrid{gap:.5rem;}.ogrid>.orow+.orow{margin-top:calc(-.5rem - 1px);border-radius:0;}.ogrid>.orow:last-child{border-radius:0 0 12px 12px;}.or-row{flex-wrap:nowrap;gap:5px;}.or-team .or-row{flex-wrap:wrap;}.or-row>.flabel{display:none;}.or-row>.or-btn{flex:1 1 auto;padding:0 .3rem;}}
 .or-empty{color:var(--muted);}
 .or-how{color:var(--muted);font-size:.8rem;max-width:60rem;margin:1.4rem 0 0;}
 </style>
@@ -586,7 +601,7 @@ def build_page(cards, names, slugs, metas, through):
         '<div class="wrap">\n'
         '<header class="or-hd"><h1>NBA players on a run</h1>'
         '<p class="subtitle">Players clearing a number in at least 8 of their last 10 games, '
-        'far more often than they usually do. Each card shows the highest number he is clearing. '
+        'far more often than they usually do. Each one shows the highest number he is clearing. Tap a row for his last 10 games. '
         'The opposite list: <a href="droughts.html#cold">gone cold</a>.</p>'
         f'<p class="stamp">Games through <b>{esc(fmt_full(through))}</b></p>'
         + BS.share_bar(f"{esc(fmt_full(through))}: {names[cards[0]['pid']]} has {cards[0]['n']}+ {STAT_PL[cards[0]['stat']]} in {cards[0]['rates']['L10']['hits']} of his last 10 games. Every NBA player on a run:" if cards else "NBA players on a run:", "on-a-run.html", pre="") + '</header>\n'
@@ -602,6 +617,7 @@ def build_page(cards, names, slugs, metas, through):
         'number of games in a row. The same cards are published as '
         f''
         f'<a href="data/on-a-run.json">JSON</a>.</p>\n'
+        '<p class="chips"><a href="droughts.html#cold">Who has gone cold</a><a href="active-streaks.html">Every active streak</a><a href="finder.html?c=tpm.ge.5&amp;open=1" rel="nofollow">Five threes a game, still going</a><a href="records.html">All-time records</a></p>\n'
         '</div>\n'
     )
     return hd + PAGE_CSS + BS.nav("onrun") + body + BS.scripts_for("", PAGE_JS)

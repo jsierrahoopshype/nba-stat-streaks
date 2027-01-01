@@ -205,7 +205,19 @@ def main():
         vis = pg.locator("tr[data-run]:visible")
         ok("active streaks opens on the stat in the address", vis.count() > 0 and all(vis.nth(i).get_attribute("data-mark") == "dd" for i in range(vis.count())))
         pg.locator("#af-reset").click()
-        ok("reset clears it", "mark" not in pg.url and pg.locator("tr[data-run]:visible").count() > vis.count() / 2)
+        ok("reset clears it: one closed line per stat", "mark" not in pg.url and pg.locator("details.grp:visible").count() > 8 and pg.locator("details.grp[open]").count() == 0)
+        pg.locator("details.grp:visible summary").first.click()
+        ok("a tap opens every run of a stat", pg.locator("tr[data-run]:visible").count() > 5)
+        pg.goto(base + "active-streaks.html#regular-dd")
+        ok("a link to one stat opens it", pg.locator("#regular-dd[open]").count() == 1)
+
+        # ---- on a run: three cards, then rows that open
+        pg.goto(base + "on-a-run.html")
+        row = pg.locator("details.orow").first
+        ok("three full cards, the rest closed", pg.locator("article.ocard").count() == 3 and pg.locator("details.orow").count() > 5 and pg.locator("details.orow[open]").count() == 0)
+        row.locator("summary").click()
+        row.locator(".bars").click()
+        ok("a row opens into the card and its bars answer", row.locator(".onote").is_visible() and row.locator(".gdet:visible").count() == 1 and row.locator("a[href^='players/']").count() >= 1)
 
         # ---- search
         pg.goto(base + "index.html")
