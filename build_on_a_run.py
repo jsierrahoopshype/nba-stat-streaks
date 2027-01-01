@@ -44,6 +44,7 @@ from html import escape as _esc
 
 import pandas as pd
 
+import availability as A
 import build_streaks as E
 import build_site as BS
 from franchises import franchise_of, team_slug
@@ -611,7 +612,7 @@ def build_page(cards, names, slugs, metas, through):
         f'<p class="or-empty" id="or-empty"{" hidden" if cards else ""}>No player runs match these filters.</p>\n'
         '<p class="or-how">How a run qualifies: 15+ minutes in each of his last 10 games this season, the number '
         'cleared in 8 or more of them, and a rate at least 30 percentage points above his earlier games this season '
-        '(or last season, when he has fewer than 10 earlier games). “Before these 10” counts every game he played '
+        '(or last season, when he has fewer than 10 earlier games). A player who has missed his team’s last three games, or is listed out for weeks, is left off until he plays again. “Before these 10” counts every game he played '
         'then, and no game is in both counts. To qualify, the gap also has to hold against only his 15+ minute games, '
         'and the number cannot be below his average in those. 8 of 10 is a rate, not a streak: “straight now” is the '
         'number of games in a row. The same cards are published as '
@@ -785,7 +786,13 @@ def main():
     slugs = page_slugs()
     names = df.drop_duplicates("personId", keep="last").set_index("personId")["name"].to_dict()
 
-    cards = find_cards(df, cur)[:MAX_CARDS]
+    from daily_site import load_injuries
+    gone, hurt = A.missed(df, cur, "gameDate"), load_injuries(not a.no_network, today)
+    out = lambda pid: A.is_out(gone.get(int(pid)), hurt.get(BS.normname(names[pid])))
+    found = find_cards(df, cur)
+    left = [names[c["pid"]] for c in found if out(c["pid"])]
+    cards = [c for c in found if not out(c["pid"])][:MAX_CARDS]
+    print(f"  not playing now, left out: {', '.join(left) or 'nobody'}")
     # "New": not on the list as it stood before the latest night.
     earlier = find_cards(df[df["gameDate"] < pd.Timestamp(through)], cur)[:MAX_CARDS]
     was = {(c["pid"], c["stat"]) for c in earlier}
@@ -809,19 +816,19 @@ def main():
 
     with open(OUT_HTML, "w", encoding="utf-8", newline="\n") as f:
         f.write(build_page(cards, names, slugs, metas, through))
-    out = {
+    payload = {
         "updated": through.isoformat(),
         "season": f"{cur}-{(cur + 1) % 100:02d}",
         "page": PAGE_URL,
         "count": len(cards),
         "rules": {"window": WINDOW, "min_hits": NEED_HITS, "min_gap_points": int(MIN_GAP * 100),
-                  "min_minutes": MIN_MINUTES, "min_baseline_games": MIN_BASE_GAMES,
+                  "min_minutes": MIN_MINUTES, "max_missed_team_games": A.MISSED - 1, "min_baseline_games": MIN_BASE_GAMES,
                   "ladder": LADDER, "stat_order": [k for k, *_ in STATS]},
         "cards": [card_json(c, names[c["pid"]], slugs.get(c["pid"]), metas.get(str(c["pid"]), {}))
                   for c in cards],
     }
     with open(OUT_JSON, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(out, f, indent=1, ensure_ascii=False)
+        json.dump(payload, f, indent=1, ensure_ascii=False)
         f.write("\n")
     print(f"  on-a-run: {len(cards)} cards -> on-a-run.html, data/on-a-run.json")
 

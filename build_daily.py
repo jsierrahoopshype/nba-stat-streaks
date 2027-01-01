@@ -94,7 +94,7 @@ def drought_rows(site, limit, pre=""):
             r = log.runs(m.id)
             for i in site.night.active(m.id, REG):
                 f, l = int(r["first"][i]), int(r["last"][i])
-                if log.date[l] < recent:
+                if log.date[l] < recent or site.out(int(log.pid[l])):
                     continue
                 b, ok = S.drought_ok(site.night, log, m.id, f, int(r["length"][i]), site.att, l)
                 if ok and int(r["length"][i]) * b["hits"] / b["games"] >= 3:
@@ -443,7 +443,7 @@ def cold_form(site):
     d = log.df
     mine = (d["season"] == site.h.season) & (d["mins"] >= 15)
     for pid, g in d[mine].groupby("personId", sort=False):
-        if len(g) < 20 or g["day"].iloc[-1] < (site.today - datetime.timedelta(days=14)).isoformat():
+        if len(g) < 20 or g["day"].iloc[-1] < (site.today - datetime.timedelta(days=14)).isoformat() or site.out(pid):
             continue
         last, early, best = g.iloc[-10:], g.iloc[:-10], None
         for m in C.STREAK_MARKS:
@@ -503,7 +503,7 @@ def team_runs(site, fr):
     runs.sort(key=lambda s: (s["team_place"]["rank"], -s["length"] / max(1, s["team_place"]["record"]), s["name"]))
     seen, out = set(), []
     for s in runs:
-        if s["pid"] not in seen:
+        if s["pid"] not in seen and not site.out(s["pid"]):
             seen.add(s["pid"])
             out.append(s)
     return out
