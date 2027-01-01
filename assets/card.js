@@ -9,6 +9,7 @@ const loadFonts = () => fonts ||= Promise.all([['500', 'latin'], ['700', 'latin'
 // c: {name, face, big, label, line, day}
 export async function draw(c, W, H) {
   await loadFonts().catch(() => {});
+  if (c.vs) return versus(c, W, H);
   const pic = c.face ? await load('/img/nba-headshots/players/headshots/face-fill-320/' + c.face + '.webp') : null;
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = canvas.getContext('2d');
   const font = (s, w = 700) => { x.font = `${w} ${s}px PoppinsCard, sans-serif`; };
@@ -28,5 +29,30 @@ export async function draw(c, W, H) {
   const g = x.createLinearGradient(0, y + 30, 0, y + 200); g.addColorStop(0, '#f9a8d4'); g.addColorStop(1, '#c4b5fd'); x.fillStyle = g; fit(c.big, R, y + 190, room, 220); y += 220;
   x.fillStyle = '#fff'; fit(c.label, R, y + 42, room, 46); y += 70;
   x.fillStyle = '#d6ccff'; font(36, 500); lines.forEach((l, i) => x.fillText(l, R, y + 44 + i * lh));
+  return new Promise((ok, no) => canvas.toBlob((b) => b ? ok(b) : no(new Error('no image')), 'image/png'));
+}
+
+// c: {vs: [{name, face, big}, {...}], label, line, day}: two runs side by side
+async function versus(c, W, H) {
+  const pics = await Promise.all(c.vs.map((p) => p.face ? load('/img/nba-headshots/players/headshots/face-fill-320/' + p.face + '.webp') : null));
+  const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H }), x = canvas.getContext('2d');
+  const font = (s, w = 700) => { x.font = `${w} ${s}px PoppinsCard, sans-serif`; };
+  const glow = (cx, cy, r, col) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, col + '00'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+  const fit = (t, cx, y, max, size, w = 700, min = 22) => { font(size, w); while (size > min && x.measureText(t).width > max) font(--size, w); x.fillText(t, cx, y); };
+  x.fillStyle = '#14102b'; x.fillRect(0, 0, W, H); glow(0, 0, W * 0.75, '#4c1d95'); glow(W, H, W * 0.7, '#9d174d');
+  const M = 60, foot = H - 52, h = foot - 56 - M, col = (W - 2 * M) / 2, d = Math.min(col * 0.66, h * 0.36);
+  x.fillStyle = '#fff'; x.textAlign = 'left'; font(32); x.fillText('hoopsmatic.com/streaks-droughts', M, foot);
+  x.textAlign = 'right'; x.fillStyle = '#d6ccff'; fit(c.day, W - M, foot, W - 2 * M - 600, 28, 500, 18); x.textAlign = 'center';
+  x.beginPath(); x.roundRect(M, M, W - 2 * M, h, 28); x.fillStyle = '#ffffff14'; x.fill(); x.lineWidth = 2; x.strokeStyle = '#ffffff2b'; x.stroke();
+  const big = Math.min(210, col * 0.5), need = d + 30 + 60 + big + 110, y0 = M + Math.max(24, (h - need) / 2);
+  c.vs.forEach((p, i) => {
+    const cx = M + col * (i + 0.5); let y = y0;
+    if (pics[i]) { x.save(); x.beginPath(); x.arc(cx, y + d / 2, d / 2, 0, 7); x.fillStyle = '#ececf1'; x.fill(); x.clip(); x.drawImage(pics[i], cx - d / 2, y, d, d); x.restore(); }
+    y += d + 30; x.fillStyle = '#fff'; fit(p.name, cx, y + 44, col - 50, 48); y += 60;
+    const g = x.createLinearGradient(0, y, 0, y + big); g.addColorStop(0, i ? '#fdba74' : '#f9a8d4'); g.addColorStop(1, i ? '#fb7185' : '#c4b5fd'); x.fillStyle = g; fit(p.big, cx, y + big * 0.86, col - 40, big);
+  });
+  x.fillStyle = '#d6ccff'; font(34, 600); x.fillText('vs.', W / 2, y0 + d / 2 + 12);
+  x.fillStyle = '#fff'; fit(c.label, W / 2, y0 + need - 62, W - 2 * M - 80, 42);
+  x.fillStyle = '#d6ccff'; fit(c.line, W / 2, y0 + need - 12, W - 2 * M - 80, 32, 500, 20);
   return new Promise((ok, no) => canvas.toBlob((b) => b ? ok(b) : no(new Error('no image')), 'image/png'));
 }

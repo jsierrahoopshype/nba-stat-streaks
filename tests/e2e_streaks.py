@@ -115,16 +115,16 @@ def main():
         pg.locator("#board tr", has_text="James Harden").first.locator("a.box").click()
         ok("Harden's row opens that exact run", "/runs/james-harden-201935-30-point-games-21800416.html" in pg.url and "30 points in 32 straight regular-season games" in pg.locator("h1").inner_text(), pg.url)
         ok("the log has the 32 games, the one before and the one after", pg.locator("#log tbody tr").count() == 34)
-        ok("every game links to its box score", pg.locator("#log a.box[href^='https://www.nba.com/game/00218']").count() == 34)
+        ok("every game links to its box score", pg.locator("#log a.box[href^='../games/00218']").count() == 34)
         pg.locator("a", has_text="Compare with Wilt Chamberlain").first.click()
-        pg.wait_for_selector("#cmp-out table")
+        pg.wait_for_selector("#cmp-out .tape")
         t, url = pg.locator("#cmp-out").inner_text(), pg.url
         ok("compare: 32 and 65, first-32 averages and full averages apart", all(x in t for x in ("first 32 games of each", "whole run", "32", "65")), t[:300])
         c2 = ctx()
         q = c2.new_page()
         q.goto(url)
-        q.wait_for_selector("#cmp-out table")
-        ok("the shared address gives the same comparison in a new session", q.locator("#cmp-out table").inner_text() == pg.locator("#cmp-out table").inner_text())
+        q.wait_for_selector("#cmp-out .tape")
+        ok("the shared address gives the same comparison in a new session", q.locator("#cmp-out .tape").inner_text() == pg.locator("#cmp-out .tape").inner_text())
         pg.go_back()
         ok("Back returns to the run", "/runs/james-harden" in pg.url)
 
@@ -142,6 +142,37 @@ def main():
         ok("Back undoes one step", pg.locator("#board tbody").inner_text() == po)
         pg.goto(base + "30-point-games.html?scope=%3Cscript%3E&all=9")
         ok("a made-up filter falls back to the page itself", pg.locator("#board tbody tr").count() == 25)
+
+        # ---- finder: the form, the address and the answer
+        seen = []
+        answer = {"through": "Dec. 31, 2026", "total": 2, "rows": [{"rank": 1, "name": "A <b>Tester</b>", "page": "", "face": "", "n": 9, "from": "Nov. 1, 1961", "to": "Dec. 1, 1961", "first": "0026100001", "last": "0026100009", "open": False, "cut": True,
+                                                                     "teams": [["Philadelphia Warriors", "golden-state-warriors", "historical/web/philadelphia-warriors.webp"]]}]}
+        c.route("**/api/streak-finder*", lambda r: (seen.append(r.request.url), r.fulfill(json=answer)))
+        pg.goto(base + "finder.html")
+        pg.locator("[name=n1]").fill("25")
+        pg.locator("[name=s2]").select_option("ast")
+        pg.locator("[name=n2]").fill("10")
+        pg.locator("[name=where]").select_option("home")
+        pg.locator("#finder button[type=submit]").click()
+        pg.wait_for_selector("#found table")
+        ok("the finder asks for what the form says", "c=pts.ge.25%2Cast.ge.10" in seen[-1] and "where=home" in seen[-1] and "c=pts.ge.25" in pg.url, seen)
+        t = pg.locator("#found").inner_text()
+        ok("the answer is in words, marked “at least”, names as text", "at least 25 points and at least 10 assists at home" in t and "at least 9" in t and "<b>Tester" in t, t)
+        ok("the share links carry the question", "finder.html%3Fc%3Dpts" in pg.locator(".sh a.x").first.get_attribute("href"))
+        c.route("**/api/streak-finder*", lambda r: r.fulfill(status=503, json={"error": "The finder is being updated. Try again in a minute."}))
+        pg.reload()
+        pg.wait_for_function("document.querySelector('#found').textContent.includes('being updated')")
+        ok("a failure says so", True)
+
+        # ---- share buttons on every kind of page
+        no = []
+        for x in ("index.html", "records.html", "30-point-games.html", "active-streaks.html", "droughts.html", "on-a-run.html", "feats.html", "teams.html", "following.html", "finder.html", "how-it-works.html", "teams/boston-celtics.html", "players/james-harden-201935.html", run["url"]):
+            pg.goto(base + x)
+            b0 = pg.locator(".sh .soc").first
+            if pg.locator(".sh").first.locator(".soc").count() != 7 or b0.bounding_box()["y"] > 844 and x != "index.html":
+                no.append(x)
+        ok("every page has the share buttons, on the first phone screen", not no, no)
+        ok("no second trail under the section row", pg.evaluate("1") and not [x for x in ("droughts.html", "30-point-games.html", "teams.html") if '<p class="bc">' in open(os.path.join(ROOT, x), encoding="utf-8").read()])
 
         # ---- active filters
         pg.goto(base + "active-streaks.html?mark=dd")
@@ -173,13 +204,13 @@ def main():
         # ---- raw HTML
         c4 = ctx(java_script_enabled=False)
         q = c4.new_page()
-        for path, want in (("index.html", "Games through"), ("30-point-games.html", "65 straight regular-season games"), ("records.html", "LeBron James"), ("droughts.html", "318"),
+        for path, want in (("index.html", "Games through"), ("30-point-games.html", "65 straight regular-season games"), ("records.html", "LeBron James"), ("droughts.html", "under 10 points"),
                            ("runs/james-harden-201935-30-point-games-21800416.html", "Feb. 25, 2019"), ("feats.html", "The last one")):
             q.goto(base + path)
             ok(f"{path} answers without scripts", want in q.locator("main").inner_text())
 
         # ---- widths, tap size, names
-        pages = ["index.html", "30-point-games.html", "records.html", "active-streaks.html", "droughts.html", "on-a-run.html", "feats.html", "teams.html", "following.html", "compare.html", "how-it-works.html", "editors.html",
+        pages = ["index.html", "30-point-games.html", "records.html", "finder.html", "active-streaks.html", "droughts.html", "on-a-run.html", "feats.html", "teams.html", "following.html", "compare.html", "how-it-works.html", "editors.html",
                  "teams/boston-celtics.html", "players/james-harden-201935.html", "runs/james-harden-201935-30-point-games-21800416.html"]
         q = ctx().new_page()
         for w in (360, 390, 768, 1440):
@@ -188,7 +219,7 @@ def main():
             for x in pages:
                 q.goto(base + x)
                 if x == "compare.html":
-                    q.wait_for_selector("#cmp-out table")
+                    q.wait_for_selector("#cmp-out .tape")
                 if q.evaluate("document.documentElement.scrollWidth") > w:
                     wide.append(x)
             ok(f"nothing wider than the screen at {w}", not wide, wide)

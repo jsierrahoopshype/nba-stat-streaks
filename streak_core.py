@@ -81,6 +81,9 @@ def known_masks(df):
     gap = (tot("steals", who) == 0) & ((mins.groupby(who, sort=False).transform("sum").to_numpy() >= 500) | (played >= 41)) & (season < 1990)
     out["steals"] &= ~gap
     out["blocks"] &= ~gap
+    for c in STAT_COLS:                      # an empty cell in the box score
+        if "na_" + c in df:
+            out[c] = out[c] & ~df["na_" + c].fillna(False).to_numpy(dtype=bool)
     for c in STAT_COLS:                      # a number above 0 was clearly recorded
         out[c] = out[c] | (df[c].to_numpy() > 0)
     return out
@@ -251,7 +254,7 @@ class Log:
         return MARK[mid].evaluate(self.v, self.known)
 
 
-KEEP = (["personId", "name", "gameId", "day", "gameType", "season", "playerteamId", "franchise", "franchise_opp", "team_disp", "team_disp_opp", "mins"]
+KEEP = (["personId", "name", "gameId", "day", "gameType", "season", "playerteamId", "franchise", "franchise_opp", "team_disp", "team_disp_opp", "mins", "home", "own", "opp", "tried"]
         + list(STAT_COLS) + ["k_" + c for c in STAT_COLS])
 
 
@@ -273,6 +276,10 @@ def prepare(df):
     df["franchise_opp"] = df["franchise_opp"].fillna("")
     df["team_disp_opp"] = df["team_disp_opp"].fillna("")
     df["mins"] = pd.to_numeric(df["numMinutes"], errors="coerce").fillna(0.0).astype("float32")
+    # home: 1, 0 or -1 (not known). own, opp: the final score, 0 when it is not on file. tried: threes
+    # attempted, -1 when that box score has no attempts.
+    for name, col, none in (("home", "home", -1), ("own", "teamScore", 0), ("opp", "oppScore", 0), ("tried", "threePointersAttempted", -1)):
+        df[name] = (pd.to_numeric(df[col], errors="coerce") if col in df else pd.Series(np.nan, index=df.index)).fillna(none).astype("int16")
     # Only what the pages use, each text stored once: the whole history has to fit in memory
     # several times over (one sorted copy per scope and per night).
     df = df[KEEP].copy()

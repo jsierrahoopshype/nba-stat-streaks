@@ -4,7 +4,7 @@ build_on_a_run.py — the daily "On a run" page + the per-player "against a numb
 Runs inside nightly_build.py after the site pages are written (same data, same run):
 
   reads   NBA_STREAKS_DATA/PlayerStatistics.csv   (prepare_data.py output: Kaggle history
-                                                   + this season's cdn.nba.com box lines)
+                                                   + this season from Ball Don't Lie)
   writes  on-a-run.html                            the page (one URL, filters are in-page)
           data/on-a-run.json                       the same cards as public JSON (README)
           data/player-meta-cache.json              position + headshot file per player
@@ -33,15 +33,13 @@ image at all when there is none. A failed fetch never fails the build.
   python build_on_a_run.py                # normal (nightly_build runs this)
   python build_on_a_run.py --no-network   # use the cache only, fetch nothing
 """
+import glob
 import os
 import re
 import sys
 import json
-import time
 import argparse
 import datetime
-import urllib.error
-import urllib.request
 from html import escape as _esc
 
 import pandas as pd
@@ -85,10 +83,6 @@ CHART_GAMES = 20
 
 # HoopsMatic headshots (nba-headshots repo, served on hoopsmatic.com): face-fill/<id>-<name slug>.webp
 HEADSHOT = "https://hoopsmatic.com/img/nba-headshots/players/headshots/face-fill/{stem}.webp"
-NBA_PLAYER = "https://www.nba.com/player/{pid}"
-UA = {"User-Agent": "Mozilla/5.0 (compatible; hoopsmatic-streaks/1.0)"}
-POS_SHORT = {"Guard": "G", "Forward": "F", "Center": "C", "Guard-Forward": "G-F",
-             "Forward-Guard": "F-G", "Forward-Center": "F-C", "Center-Forward": "C-F"}
 POS_GROUPS = [("G", "Guards"), ("F", "Forwards"), ("C", "Centers")]
 MONTHS = BS.MONTHS
 
@@ -248,75 +242,27 @@ def find_cards(df, cur):
 
 
 # --------------------------------------------------------------------------- #
-# Player metadata (NBA.com position, HoopsMatic headshot file) — cached, fail-soft
+# Player metadata (position and photo), kept in data/player-meta-cache.json
 # --------------------------------------------------------------------------- #
-def _get(url, timeout=20):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
-
-
-def headshot_stems(pid, name):
-    """Candidate file stems: <id>-<name slug> (apostrophes dropped, as the set names them),
-    then the same with apostrophes as hyphens."""
-    out = []
-    for nm in (str(name).replace("'", ""), str(name).replace("'", " ")):
-        stem = f"{pid}-" + BS.slugify(nm, pid)[: -len(f"-{pid}")]
-        if stem not in out:
-            out.append(stem)
-    return out
-
-
 def refresh_meta(pids, cache, today, names=None, network=True):
-    """Fill cache[pid] = {"pos": "G-F"|"", "hs": "<file stem>"|"" (none), "hs_checked": date}."""
-    for ent in cache.values():                      # drop the old cdn.nba.com keys
-        ent.pop("headshot", None)
-        ent.pop("checked", None)
-    if not network:
-        return cache
-    fetched = 0
+    """Fill cache[pid] = {"pos": "G-F"|"", "hs": "<photo file>"|""}. Nothing is fetched: positions
+    are Ball Don't Lie's, from the newest exports/matchups/<season>/players.json (written daily by
+    bdl_matchups.py), and photos are the list build_daily.py keeps (data/headshots.json)."""
+    files = sorted(glob.glob(os.path.join(BASE, "exports", "matchups", "*", "players.json")))
+    pos = {}
+    for path in files:
+        with open(path, encoding="utf-8") as f:
+            pos.update({k: v[2] for k, v in json.load(f).items() if isinstance(v, list) and len(v) > 2 and v[2]})
+    photos = {str(k): v for k, v in BS.FACES().items()}
     for pid in pids:
         k = str(pid)
         ent = cache.get(k, {})
-        # positions: fetched once per player (they don't change); headshots: re-checked
-        # while missing, since new players get one a few weeks in.
-        if not ent.get("pos"):
-            try:
-                html = _get(NBA_PLAYER.format(pid=pid)).decode("utf-8", "replace")
-                m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
-                pp = json.loads(m.group(1))["props"]["pageProps"]["player"]
-                pos = (pp.get("info") or {}).get("POSITION") or ""
-                ent["pos"] = POS_SHORT.get(pos, pos)
-                # the page lists his whole roster: cache the teammates too (fewer fetches)
-                for r in pp.get("roster") or []:
-                    tk = str(r.get("PLAYER_ID"))
-                    if r.get("POSITION") and not cache.get(tk, {}).get("pos"):
-                        cache.setdefault(tk, {})["pos"] = r["POSITION"]
-                fetched += 1
-                time.sleep(0.4)
-            except Exception as e:
-                print(f"  position for {pid}: fetch failed ({type(e).__name__})")
-        # headshot: found once = kept; missing = re-checked (new files get added)
-        if not ent.get("hs") and names and pid in names:
-            found, failed = "", False
-            for stem in headshot_stems(pid, names[pid]):
-                try:
-                    req = urllib.request.Request(HEADSHOT.format(stem=stem), headers=UA, method="HEAD")
-                    with urllib.request.urlopen(req, timeout=20) as r:
-                        if r.status == 200 and "image" in (r.headers.get("Content-Type") or ""):
-                            found = stem
-                            break
-                except urllib.error.HTTPError as e:
-                    if e.code != 404:
-                        failed = True
-                except Exception:
-                    failed = True
-            if found or not failed:                 # a network failure leaves the cache as it was
-                if ent.get("hs") != found or "hs_checked" not in ent:
-                    ent["hs_checked"] = today.isoformat()
-                ent["hs"] = found
-        cache[k] = {**cache.get(k, {}), **ent}
-    print(f"  player metadata: {fetched} NBA.com page(s) fetched")
+        if pos.get(k):
+            ent["pos"] = pos[k]
+        ent["hs"] = photos.get(k, "")
+        ent.pop("hs_checked", None)
+        cache[k] = ent
+    print(f"  player metadata: {sum(1 for p in pids if cache[str(p)].get('pos'))} of {len(pids)} positions")
     return cache
 
 
@@ -642,7 +588,8 @@ def build_page(cards, names, slugs, metas, through):
         '<p class="subtitle">Players clearing a number in at least 8 of their last 10 games, '
         'far more often than they usually do. Each card shows the highest number he is clearing. '
         'The opposite list: <a href="droughts.html#cold">gone cold</a>.</p>'
-        f'<p class="stamp">Games through <b>{esc(fmt_full(through))}</b></p></header>\n'
+        f'<p class="stamp">Games through <b>{esc(fmt_full(through))}</b></p>'
+        + BS.share_bar(f"{esc(fmt_full(through))}: {names[cards[0]['pid']]} has {cards[0]['n']}+ {STAT_PL[cards[0]['stat']]} in {cards[0]['rates']['L10']['hits']} of his last 10 games. Every NBA player on a run:" if cards else "NBA players on a run:", "on-a-run.html", pre="") + '</header>\n'
         f'{filters}\n'
         '<p class="or-count" id="or-count" aria-live="polite"></p>\n'
         f'<div class="ogrid">{grid}</div>\n'

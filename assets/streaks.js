@@ -19,6 +19,17 @@
   var eastern = function (d) { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(d || new Date()); } catch (e) { return ''; } };
   var dayBefore = function (iso) { var d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); };
 
+  var IMG = 'https://hoopsmatic.com/img/nba-headshots/';
+  // The same photo, or an empty space of the same size, as look.py draws.
+  function face(f, size) { return f ? el('img', { class: 'f', src: IMG + 'players/headshots/' + (size <= 64 ? 'face-fill/' : 'face-fill-320/') + f + '.webp', alt: '', width: size, height: size, style: '--s:' + size + 'px', decoding: 'async' }) : el('span', { class: 'f', style: '--s:' + size + 'px' }); }
+  function logo(f, size) { return f ? el('img', { class: 'l', src: IMG + 'teams/logos/' + f, alt: '', width: size, height: size, style: '--s:' + size + 'px', decoding: 'async' }) : null; }
+  // [[name, page or "", logo]]: the clubs of a run
+  function clubs(t, size) { return el('span', { class: 'cl' }, t.slice(0, 9).map(function (x) { return el('span', {}, [logo(x[2], size), x[1] ? el('a', { href: PRE + 'teams/' + x[1] + '.html', text: x[0] }) : x[0]]); })); }
+  function shareTo(box, text, url) {
+    var e = encodeURIComponent, to = { x: 'https://twitter.com/intent/tweet?text=' + e(text) + '&url=' + e(url), bsky: 'https://bsky.app/intent/compose?text=' + e(text + ' ' + url), fb: 'https://www.facebook.com/sharer/sharer.php?u=' + e(url), wa: 'https://wa.me/?text=' + e(text + ' ' + url), reddit: 'https://www.reddit.com/submit?url=' + e(url) + '&title=' + e(text), telegram: 'https://t.me/share/url?url=' + e(url) + '&text=' + e(text) };
+    $$('a.soc', box).forEach(function (a) { a.href = to[a.className.replace('soc ', '')]; }); $('button.copy', box).dataset.copy = text + ' ' + url;
+  }
+
   // ---- search: the index loads when someone starts to type ----
   var q = $('#q'), hits = $('#hits'), index = null, asked = null;
   function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
@@ -48,8 +59,10 @@
   // ---- copy and share pictures ----
   // The site's own share counter (a number per network and day, nothing about the reader).
   function count(net) { try { navigator.sendBeacon('/api/share-click', JSON.stringify({ page: 'streaks', net: net })); } catch (e) {} }
-  $$('.socs a').forEach(function (a) { a.addEventListener('click', function () { count(a.className.replace('soc ', '')); }); });
-  function said(b, t) { var was = b.dataset.was || (b.dataset.was = b.textContent); b.textContent = t; setTimeout(function () { b.textContent = was; }, 2000); }
+  document.addEventListener('click', function (e) { var a = e.target.closest('.socs a'); if (a) count(a.className.replace('soc ', '')); });
+  // How often a part of the section is used: one more for a word and a day, nothing about the reader.
+  function tally(what) { try { navigator.sendBeacon('/api/streak-count', JSON.stringify({ e: what })); } catch (e) {} }
+  function said(b, t) { var s = $('span', b) || b, was = b.dataset.was || (b.dataset.was = s.textContent); s.textContent = t; setTimeout(function () { s.textContent = was; }, 2000); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.copy) {
@@ -58,7 +71,7 @@
       else said(b, 'Could not copy');
     } else if (b.dataset.follow) toggleFollow(b);
     else if (b.dataset.size) {
-      var box = b.closest('.make'), out = $('.made', box), wh = b.dataset.size.split('x').map(Number);
+      tally('image'); var box = b.closest('.make'), out = $('.made', box), wh = b.dataset.size.split('x').map(Number);
       out.textContent = 'Making the picture...';
       import(new URL(box.dataset.js, document.baseURI).href).then(function (m) { return m.draw(JSON.parse(box.dataset.card), wh[0], wh[1]); }).then(function (blob) {
         var u = URL.createObjectURL(blob);
@@ -73,15 +86,45 @@
   function paint() { var f = marks(); $$('button[data-follow]').forEach(function (b) { var on = Object.prototype.hasOwnProperty.call(f, b.dataset.follow); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Following' : (b.dataset.say || 'Follow'); }); }
   function toggleFollow(b) {
     var k = b.dataset.follow;
-    change(function (v) { v.f = v.f || {}; if (v.f[k]) delete v.f[k]; else v.f[k] = b.dataset.name; });
+    change(function (v) { v.f = v.f || {}; if (v.f[k]) delete v.f[k]; else { v.f[k] = b.dataset.name; tally('follow'); } });
     if (!canSave) { b.disabled = true; b.textContent = 'Not saved'; b.title = 'This browser does not let the page save anything'; return; }
     paint(); if ($('#mine')) following();
+    if (read().synced) send();
   }
   paint();
 
+  // ---- the list on a HoopsMatic profile, for a reader who has one (hoopsmatic-accounts, src/streaks.js) ----
+  // No profile in this browser: the answer is empty and nothing leaves it. The first time the two lists
+  // are joined; from then on the profile's list is the list, and a change that could not be sent goes later.
+  var API = '/profile/api/streaks';
+  function send() {
+    change(function (v) { v.dirty = 1; });
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: marks() }) }).then(function (r) { if (r.ok) change(function (v) { delete v.dirty; }); }).catch(function () {});
+  }
+  function sync() {
+    return fetch(API, { headers: { Accept: 'application/json' } }).then(function (r) { return r.status === 200 ? r.json() : null; }).then(function (d) {
+      if (!d || !d.profile) { if (read().synced) change(function (v) { delete v.synced; }); return false; }
+      var v = read(), here = v.f || {}, there = d.items || {}, all = v.dirty ? here : v.synced ? there : Object.assign({}, there, here), same = JSON.stringify(all) === JSON.stringify(there);
+      change(function (v) { v.f = all; v.synced = 1; });
+      paint(); return same ? true : send().then(function () { return true; });
+    }).catch(function () { return false; });
+  }
+  if (/hoopsmatic\.com$/.test(location.hostname)) {
+    if ($('#mine')) sync().then(function (on) { if (on) { $('#where').textContent = 'Your list is saved with your HoopsMatic profile, so it is the same on every device with that profile.'; following(); } });
+    else if (read().synced) sync();
+  }
+
+  // ---- do people who follow or pick come back? Counted once a day, only for a browser that already keeps a list or a pick ----
+  (function () {
+    var v = read(), t = eastern(); if (!t || !(Object.keys(v.f || {}).length || Object.keys(v.picks || {}).length) || v.day === t) return;
+    if (v.day) { var gap = Math.round((Date.parse(t) - Date.parse(v.day)) / 864e5); tally(gap === 1 ? 'back-1' : gap <= 7 ? 'back-7' : 'back-later'); }
+    change(function (v) { v.day = t; });
+  })();
+  var pin = $('.pin'); if (pin && eastern() > pin.dataset.until) pin.remove();
+
   function isMine(f, r) { return f['run:' + r.id] || f['player:' + r.pid] || f['team:' + r.team] || f['mark:' + r.mark]; }
   function runRow(r, note) {
-    return el('li', {}, [el('span', { class: 'f', style: '--s:0px' }), el('span', { class: 'who' }, [el('a', { class: 'nm', href: PRE + r.url, text: r.name }), el('span', { class: 'sub', text: r.what + (note ? '. ' + note : '') })]), el('span', { class: 'v num', text: r.ended ? 'Over' : r.len }, r.ended ? [el('small', { text: 'at ' + r.len })] : [])]);
+    return el('li', {}, [face(r.f, 40), el('span', { class: 'who' }, [el('a', { class: 'nm', href: PRE + r.url, text: r.name }), el('span', { class: 'sub', text: r.what + (note ? '. ' + note : '') })]), el('span', { class: 'v num', text: r.ended ? 'Over' : r.len }, r.ended ? [el('small', { text: 'at ' + r.len })] : [])]);
   }
   var feed = null;
   function loadFeed() { return feed = feed || getJSON('data/follow.json'); }
@@ -170,6 +213,7 @@
     };
     pk.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-v]'), c = b && b.closest('.pick'); if (!c || Date.now() >= Date.parse(c.dataset.lock)) { draw(); return; }
+      if (!(read().picks || {})[c.dataset.id]) tally('pick');
       change(function (v) { v.picks = v.picks || {}; v.picks[c.dataset.id] = b.dataset.v; });
       draw(); if (!canSave) $('.say', c).textContent = 'This browser does not let the page save your pick.';
     });
@@ -228,8 +272,8 @@
         var b = d[s.scope] || { rows: [], one: [] }, list = s.one ? b.one : b.rows;
         if (!s.all) list = list.slice(0, 25);
         body.replaceChildren.apply(body, list.map(function (r) {
-          // [rank, name, player page, length, dates, teams, run page, still going, may be longer]
-          return el('tr', {}, [el('td', { class: 'num dim', text: r[0] }), el('td', { class: 'p' }, [link(r[2], r[1]), el('span', { class: 's only', text: r[4] })]), el('td', { class: 'a num v' }, [link(r[6], (r[8] ? 'at least ' : '') + r[3])]), el('td', { class: 'x', text: r[4] + (r[7] ? ', still going' : '') }), el('td', { class: 'x', text: r[5] })]);
+          // [rank, name, player page, length, dates, clubs, run page, still going, may be longer, photo]
+          return el('tr', r[7] ? { class: 'me' } : {}, [el('td', { class: 'num dim', text: r[0] }), el('td', { class: 'p' }, [el('span', { class: 'pl' }, [face(r[9], 32), el('span', {}, [link(r[2], r[1]), el('span', { class: 's only', text: r[4] })])])]), el('td', { class: 'a num v' }, [link(r[6], (r[8] ? 'at least ' : '') + r[3])]), el('td', { class: 'x', text: r[4] + (r[7] ? ', still going' : '') }), el('td', { class: 'x' }, [clubs(r[5], 22)])]);
         }));
         say.textContent = list.length ? '' : 'No runs on file here.';
       }).catch(function () { say.textContent = 'The table did not load. Reload the page to try again.'; });
@@ -272,8 +316,9 @@
     }
   }
   function gameRow(run, i) {
-    var g = run.g[i];  // [game id, day, date in words, opponent, result, minutes, stat line, the stat, box score?]
-    return el('tr', {}, [el('td', { class: 'num dim', text: i + 1 }), el('td', {}, [g[2], el('span', { class: 's only', text: g[3] + (g[4] ? ', ' + g[4] : '') })]), el('td', { class: 'x', text: g[3] }), el('td', { class: 'x num', text: g[4] || '\u2014' }), el('td', { class: 'a num x', text: g[5] || '\u2014' }), el('td', { class: 'a num hit', text: g[7] }), el('td', { class: 'x num', text: g[6] }), el('td', {}, g[8] ? [el('a', { class: 'box', href: 'https://www.nba.com/game/' + g[0] + '/box-score', target: '_blank', rel: 'noopener', text: 'Box score' })] : [])]);
+    var g = run.g[i];  // [game id, day, date in words, opponent, result, minutes, stat line, the stat, opponent's logo]
+    return el('tr', {}, [el('td', { class: 'num dim', text: i + 1 }), el('td', {}, [el('span', { class: 'cl' }, [el('span', {}, [logo(g[8], 22), el('span', {}, [g[2], el('span', { class: 's only', text: g[3] + (g[4] ? ', ' + g[4] : '') })])])])]), el('td', { class: 'x', text: g[3] }),
+      el('td', { class: 'x num' }, [g[4] ? el('span', { class: g[4][0] === 'W' ? 'up' : 'down', text: g[4] }) : '\u2014']), el('td', { class: 'a num x', text: g[5] === '' ? '\u2014' : g[5] }), el('td', { class: 'a num hit', text: g[7], style: run.unit && run.t > 1 ? '--b:' + Math.round(100 * g[7] / run.peak) + '%' : null }), el('td', { class: 'x num', text: g[6] }), el('td', {}, [el('a', { class: 'box', href: PRE + 'games/' + g[0] + '.html', text: 'Box score' })])]);
   }
 
   // ---- compare two runs ----
@@ -282,8 +327,11 @@
     var ID = /^[a-z0-9-]{5,160}$/, get = function (id) {
       return fetch(PRE + 'runs/' + id + '.html').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { var d = new DOMParser().parseFromString(t, 'text/html').getElementById('run-data'); return JSON.parse(d.textContent); });
     };
-    var avg = function (v) { return (v.reduce(function (a, b) { return a + b; }, 0) / v.length).toFixed(1); };
+    var mean = function (v) { return v.reduce(function (a, b) { return a + b; }, 0) / v.length; };
     var out = $('#cmp-out'), A = $('#cmp-a'), B = $('#cmp-b');
+    var side = function (r, id, c) {
+      return el('div', { class: 'sd ' + c }, [face(r.face, 128), el('div', { class: 'tx' }, [el('p', { class: 'nm' }, [el('a', { href: PRE + (r.page || 'runs/' + id + '.html'), text: r.name })]), el('p', { class: 'sub', text: r.what + ', ' + r.era }), el('span', { class: 'cl' }, r.teams.slice(0, 3).map(function (t) { return el('span', {}, [logo(t[1], 22), t[0]]); }))]), el('a', { class: 'n num', href: PRE + 'runs/' + id + '.html', 'aria-label': r.v.length + ' games: see every one', text: r.v.length.toLocaleString('en-US') })]);
+    };
     var run2 = function () {
       var p = new URLSearchParams(location.search), a = p.get('a'), b = p.get('b');
       if (!ID.test(a || '') || !ID.test(b || '')) { a = cmp.dataset.a; b = cmp.dataset.b; }
@@ -291,34 +339,93 @@
       out.replaceChildren(el('p', { class: 'note', text: 'Loading both runs...' }));
       Promise.all([get(a), get(b)]).then(function (r) {
         [A, B].forEach(function (s, i) { var o = s.options[s.selectedIndex]; if (o.textContent === 'Selected run') o.textContent = r[i].title; });
-        var x = r[0], y = r[1], n = Math.min(x.v.length, y.v.length), same = x.mark === y.mark && x.v[0] != null, big = Math.max(x.v.length, y.v.length);
-        var tell = function (r) { return r.name + ', ' + r.v.length + (r.open ? ' games and counting' : ' games'); }, head = tell(x) + ' vs. ' + tell(y);
-        var link = 'https://hoopsmatic.com/streaks-droughts/compare.html?a=' + a + '&b=' + b, kids = [el('h2', { text: head })];
-        kids.push(chart(x, y, big));
-        var row = function (h, u, w) { return el('tr', {}, [el('td', { class: 'p', text: h }), el('td', { class: 'a num', text: u }), el('td', { class: 'a num', text: w })]); };
-        var tb = el('tbody', {}, [row('Games in the run', x.v.length, y.v.length)]);
-        if (same) tb.append(row('Average ' + x.unit + ', first ' + n + ' games of each', avg(x.v.slice(0, n)), avg(y.v.slice(0, n))), row('Average ' + x.unit + ', whole run', avg(x.v), avg(y.v)), row('Best game', Math.max.apply(null, x.v), Math.max.apply(null, y.v)), row('Lowest game in the run', Math.min.apply(null, x.v), Math.min.apply(null, y.v)));
-        tb.append(row('From', x.from, y.from), row('To', x.open ? 'Still going' : x.to, y.open ? 'Still going' : y.to), row('What ended it', x.end || '\u2014', y.end || '\u2014'));
-        kids.push(el('section', {}, [el('table', { class: 't cmp' }, [el('thead', {}, [el('tr', {}, [el('th', { text: '' }), el('th', { class: 'a' }, [el('a', { href: PRE + 'runs/' + a + '.html', text: x.name })]), el('th', { class: 'a' }, [el('a', { href: PRE + 'runs/' + b + '.html', text: y.name })])])]), tb])]));
-        if (!same) kids.push(el('p', { class: 'note', text: 'These runs are about different stats, so averages are left out.' }));
-        kids.push(el('p', { class: 'acts' }, [el('button', { type: 'button', 'data-copy': (x.open || y.open ? 'Through ' + x.asof + ': ' : '') + x.title + '. ' + y.title + '. ' + link, text: 'Copy comparison' }), el('button', { type: 'button', 'data-copy': link, text: 'Copy link' })]));
+        var x = r[0], y = r[1], n = Math.min(x.v.length, y.v.length), same = x.mark === y.mark && x.v[0] != null;
+        var link = 'https://hoopsmatic.com/streaks-droughts/compare.html?a=' + a + '&b=' + b;
+        var text = (x.open || y.open ? 'Through ' + x.asof + ': ' : '') + x.title + '. ' + y.title + '.';
+        var bar = $('#cmp-bar').content.firstElementChild.cloneNode(true); shareTo(bar, text, link);
+        $('.make', bar).dataset.card = JSON.stringify({ vs: [x, y].map(function (r) { return { name: r.name, face: r.face, big: r.v.length.toLocaleString('en-US') }; }), label: x.mark === y.mark ? x.what : 'straight games', line: same ? 'First ' + n + ' games: ' + mean(x.v.slice(0, n)).toFixed(1) + ' and ' + mean(y.v.slice(0, n)).toFixed(1) + ' ' + x.unit + ' a game' : x.title + '. ' + y.title, day: x.open || y.open ? 'Through ' + x.asof : x.era + ' and ' + y.era });
+        // one line of the tape: the better side is the darker bar; no bars for dates and text
+        var tape = function (h, u, w, f) {
+          if (typeof u !== 'number') return el('div', {}, [el('dd', { class: 'l say', text: u }), el('dt', { text: h }), el('dd', { class: 'r say', text: w })]);
+          var m = Math.max(u, w) || 1, one = function (v, o, c) { return el('dd', { class: c + (v > o ? ' win' : v === o ? ' t2' : '') }, [el('b', { text: f ? v.toFixed(f) : v.toLocaleString('en-US') }), el('i', { style: '--b:' + Math.round(100 * v / m) + '%' })]); };
+          return el('div', {}, [one(u, w, 'l'), el('dt', { text: h }), one(w, u, 'r')]);
+        };
+        var rows = [tape('Games in a row', x.v.length, y.v.length)];
+        if (same) rows.push(tape('Average ' + x.unit + ', first ' + n + ' games of each', mean(x.v.slice(0, n)), mean(y.v.slice(0, n)), 1), tape('Average ' + x.unit + ', whole run', mean(x.v), mean(y.v), 1), tape('Best game', Math.max.apply(null, x.v), Math.max.apply(null, y.v)), tape('Closest call', Math.min.apply(null, x.v), Math.min.apply(null, y.v)));
+        rows.push(tape('All-time', x.rank || 'Outside the top 1,000', y.rank || 'Outside the top 1,000'), tape('From', x.from, y.from), tape('To', x.open ? 'Still going' : x.to, y.open ? 'Still going' : y.to), tape('What ended it', x.end || (x.open ? 'Nothing yet' : 'His last game on file'), y.end || (y.open ? 'Nothing yet' : 'His last game on file')));
+        var kids = [el('h2', { class: 'sr', text: x.name + ', ' + x.v.length + ' games, and ' + y.name + ', ' + y.v.length + ' games' }), el('div', { class: 'duel' }, [side(x, a, 'a'), el('span', { class: 'vsw', text: 'vs.' }), side(y, b, 'b')]), bar];
+        if (same) kids.push(el('section', {}, [el('h2', { text: 'Game by game, from game one' }), fly(x, y)]));
+        kids.push(el('section', {}, [el('h2', { text: 'Side by side' }), el('dl', { class: 'tape' }, rows)]));
+        if (!same) kids.push(el('p', { class: 'note', text: 'These runs are about different stats, so the games and averages are not lined up.' }));
         out.replaceChildren.apply(out, kids); document.title = x.name + ' vs. ' + y.name + ': streaks compared | HoopsMatic';
-      }).catch(function () { out.replaceChildren(el('p', { class: 'sum', text: 'One of these runs has no page, or it did not load. Pick two from the lists above.' })); });
+      }).catch(function () { out.replaceChildren(el('p', { class: 'sum', text: 'One of these runs has no page, or it did not load. Pick two from the lists below.' })); });
     };
-    var chart = function (x, y, big) {
-      var NS = 'http://www.w3.org/2000/svg', W = 1000, H = 220, s = document.createElementNS(NS, 'svg'), top = Math.max.apply(null, x.v.concat(y.v, [x.t || 0])) * 1.05 || 1, same = x.mark === y.mark && x.v[0] != null;
+    // Both runs on one line of games: the first above it, the second below, each with its line to clear.
+    var fly = function (x, y) {
+      var NS = 'http://www.w3.org/2000/svg', W = 1000, H = 400, mid = H / 2, big = Math.max(x.v.length, y.v.length), top = Math.max.apply(null, x.v.concat(y.v, [x.t || 0])) * 1.04 || 1, s = document.createElementNS(NS, 'svg'), w = W / big, gap = Math.min(5, w * 0.16);
       s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('role', 'img');
-      s.setAttribute('aria-label', x.name + ' ' + x.v.length + ' games, ' + y.name + ' ' + y.v.length + ' games, lined up by game number');
-      var add = function (d, c, w) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', c); p.setAttribute('stroke-width', w); p.setAttribute('vector-effect', 'non-scaling-stroke'); s.append(p); };
-      [[y, '#c2410c', 0.72], [x, '#2563eb', 0.28]].forEach(function (z) {
-        var v = z[0].v, px = function (i) { return (big < 2 ? 0 : i / (big - 1)) * W; };
-        if (same) { add(v.map(function (k, i) { return (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + (H - k / top * H).toFixed(1); }).join(''), z[1], 2.5); add('M' + px(v.length - 1) + ' 0V' + H, z[1], 1); }
-        else add('M0 ' + H * z[2] + 'H' + Math.max(2, px(v.length - 1)), z[1], 26);
+      s.setAttribute('aria-label', x.name + ', ' + x.v.length + ' games, above the line and ' + y.name + ', ' + y.v.length + ' games, below it, lined up by game number. The averages are in the table below.');
+      var add = function (d, at) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); for (var k in at) p.setAttribute(k, at[k]); s.append(p); };
+      [[x, '#2563eb', -1], [y, '#c2410c', 1]].forEach(function (z) {
+        add(z[0].v.map(function (v, i) { return 'M' + (i * w + gap / 2).toFixed(1) + ' ' + mid + 'V' + (mid + z[2] * Math.max(2, v / top * mid)).toFixed(1) + 'H' + ((i + 1) * w - gap / 2).toFixed(1) + 'V' + mid + 'Z'; }).join(''), { fill: z[1] });
       });
-      if (same && x.t) add('M0 ' + (H - x.t / top * H) + 'H' + W, '#1d1d1f', 1);
-      return el('figure', { class: 'chart' }, [s, el('figcaption', {}, [el('span', {}, [el('i', { class: 'key' }), x.name + ', ended after game ' + x.v.length + (x.open ? ' (still going)' : '')]), el('span', {}, [el('i', { class: 'key c1' }), y.name + ', ended after game ' + y.v.length + (y.open ? ' (still going)' : '')])])]);
+      var t = x.t / top * mid;
+      if (x.t > 1) add('M0 ' + (mid - t) + 'H' + W + 'M0 ' + (mid + t) + 'H' + W, { stroke: '#1d1d1f', 'stroke-width': 1.3, 'stroke-dasharray': '6 4', 'vector-effect': 'non-scaling-stroke', fill: 'none' });
+      add('M0 ' + mid + 'H' + W, { stroke: '#fff', 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke' });
+      var n = Math.min(x.v.length, y.v.length), short = x.v.length < y.v.length ? x : y;
+      return el('figure', { class: 'chart fly' }, [el('div', { class: 'plot' }, [s]), el('figcaption', {}, [el('span', { class: 'lg' }, [el('span', {}, [el('i', { class: 'key' }), x.name]), el('span', {}, [el('i', { class: 'key c1' }), y.name]), x.t > 1 ? el('span', { text: 'Dashed line: ' + x.t + ' ' + x.unit }) : null]), el('span', { text: x.v.length === y.v.length ? 'Both are ' + n + ' games long' : short.name + ' stops at game ' + n + (short.open ? ', still going' : '') })])]);
     };
-    $('#cmp-form').addEventListener('submit', function (e) { e.preventDefault(); history.pushState(null, '', location.pathname + '?a=' + A.value + '&b=' + B.value); run2(); });
+    $('#cmp-form').addEventListener('submit', function (e) { e.preventDefault(); tally('compare'); history.pushState(null, '', location.pathname + '?a=' + A.value + '&b=' + B.value); run2(); out.scrollIntoView({ block: 'start' }); });
     addEventListener('popstate', run2); run2();
+  }
+
+  // ---- the finder: the question goes to the site, the answer comes back (hoopsmatic-worker, streak-finder-src.js) ----
+  var ff = $('#finder');
+  if (ff) {
+    var NAMES = { pts: ['point', 'points'], reb: ['rebound', 'rebounds'], ast: ['assist', 'assists'], stl: ['steal', 'steals'], blk: ['block', 'blocks'], min: ['minute', 'minutes'], tpa: ['three tried', 'threes tried'], tpm: ['three', 'threes'] };
+    var found = $('#found'), tg = $$('button[data-t]', ff), last = 0;
+    var ask = function () {   // the form as an address
+      var p = new URLSearchParams(), c = [1, 2, 3].map(function (k) { var s = ff['s' + k].value, n = ff['n' + k].value; return s && n !== '' ? s + '.' + ff['op' + k].value + '.' + n : ''; }).filter(Boolean);
+      if (c.length) p.set('c', c.join(','));
+      ['games', 'team', 'opp', 'where', 'from', 'to'].forEach(function (k) { var v = ff[k].value; if (v && !(k === 'games' && v === 'rs')) p.set(k, v); });
+      tg.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') p.set(b.dataset.t, '1'); });
+      return p;
+    };
+    var fill = function (p) {  // an address into the form
+      var c = (p.get('c') || '').split(',');
+      [1, 2, 3].forEach(function (k) { var m = /^([a-z]{3})\.(ge|le)\.(\d{1,3})$/.exec(c[k - 1] || ''); if (m && NAMES[m[1]]) { ff['s' + k].value = m[1]; ff['op' + k].value = m[2]; ff['n' + k].value = m[3]; } else if (k > 1) { ff['s' + k].value = ''; ff['n' + k].value = ''; } });
+      ['games', 'team', 'opp', 'where', 'from', 'to'].forEach(function (k) { var v = p.get(k) || (k === 'games' ? 'rs' : ''); if ($$('option', ff[k]).some(function (o) { return o.value === v; })) ff[k].value = v; });
+      tg.forEach(function (b) { b.setAttribute('aria-pressed', p.get(b.dataset.t) === '1'); });
+    };
+    var words = function (p) {
+      var c = p.get('c').split(',').map(function (x) { x = x.split('.'); return 'at ' + (x[1] === 'ge' ? 'least ' : 'most ') + x[2] + ' ' + NAMES[x[0]][x[2] === '1' ? 0 : 1]; });
+      var o = function (k) { return ff[k].options[ff[k].selectedIndex].textContent; }, g = p.get('games');
+      return (c.length > 1 ? c.slice(0, -1).join(', ') + ' and ' + c[c.length - 1] : c[0]) + (p.get('where') ? (p.get('where') === 'home' ? ' at home' : ' on the road') : '') + (p.get('team') ? ' for the ' + o('team') : '') + (p.get('opp') ? ' against the ' + o('opp') : '') +
+        (g === 'po' ? ', playoffs' : g === 'all' ? ', playoffs included' : '') + (p.get('from') && p.get('from') === p.get('to') ? ', ' + o('from') : (p.get('from') ? ', from ' + o('from') : '') + (p.get('to') ? ', through ' + o('to') : ''));
+    };
+    var go = function () {
+      var p = new URLSearchParams(location.search); if (!p.get('c')) return;
+      fill(p); p = ask(); if (!p.get('c')) return;
+      var me = ++last; found.hidden = false; found.replaceChildren(el('p', { class: 'note', text: 'Going through every box score since 1946-47...' }));
+      fetch('/api/streak-finder?' + p).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.rows) throw new Error(d.error || ''); return d; }); }).then(function (d) {
+        if (me !== last) return;
+        var say = words(p), a = function (h, t, c) { return h ? el('a', { href: PRE + h, text: t, class: c || null }) : t; };
+        var rows = d.rows.map(function (r) {
+          var dates = r.from + ' to ' + (r.open ? 'now' : r.to);
+          return el('tr', r.open ? { class: 'me' } : {}, [el('td', { class: 'num dim', text: r.rank }), el('td', { class: 'p' }, [el('span', { class: 'pl' }, [face(r.face, 32), el('span', {}, [a(r.page ? 'players/' + r.page + '.html' : '', r.name), el('span', { class: 's only', text: dates })])])]),
+            el('td', { class: 'a num v', text: (r.cut ? 'at least ' : '') + r.n }), el('td', { class: 'x', text: dates }), el('td', { class: 'x' }, [clubs(r.teams, 22)]), el('td', { class: 'nw' }, [a('games/' + r.first + '.html', 'First', 'box'), ' ', a('games/' + r.last + '.html', 'Last', 'box')])]);
+        });
+        var top = d.rows[0], head = top ? (d.rows[1] && d.rows[1].n === top.n ? 'Longest: ' + top.n + ' games' : top.name + ', ' + top.n + ' in a row') : 'No run of two games or more';
+        found.replaceChildren(el('h2', { text: head }), el('p', { class: 'sum', text: 'Consecutive games with ' + say + '.' }),
+          rows.length ? el('table', { class: 't', style: 'margin-top:12px' }, [el('thead', {}, [el('tr', {}, [el('th', { text: 'Rank' }), el('th', { text: 'Player' }), el('th', { class: 'a', text: 'Games' }), el('th', { class: 'x', text: 'Dates' }), el('th', { class: 'x', text: 'Team' }), el('th', { text: 'Box scores' })])]), el('tbody', {}, rows)]) : el('p', { class: 'note', text: 'Lower one of the marks, or take away a filter.' }),
+          rows.length ? el('p', { class: 'note', text: (d.total > d.rows.length ? 'The first ' + d.rows.length + ' of ' + d.total.toLocaleString('en-US') + ' runs of two games or more. ' : '') + 'Blue rows are still going. Games through ' + d.through + '.' }) : null);
+        if (top) shareTo($('.sh'), 'Through ' + d.through + ': ' + (d.rows[1] && d.rows[1].n === top.n ? 'the longest NBA run of games with ' + say + ' is ' + top.n + '.' : top.name + ' has the longest NBA run of games with ' + say + ': ' + (top.cut ? 'at least ' : '') + top.n + '.'), 'https://hoopsmatic.com/streaks-droughts/finder.html?' + p);
+      }).catch(function (e) { if (me === last) found.replaceChildren(el('p', { class: 'sum', text: e.message || 'The finder did not answer. Try again in a minute.' })); });
+    };
+    tg.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }); });
+    var start = function (q) { tally('finder'); history.pushState(null, '', location.pathname + '?' + q); go(); found.scrollIntoView({ block: 'nearest' }); };
+    ff.addEventListener('submit', function (e) { e.preventDefault(); start(ask()); });
+    $('#try').addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); start(a.search.slice(1)); } });
+    addEventListener('popstate', go); go();
   }
 })();

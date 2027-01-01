@@ -11,6 +11,10 @@ data/*
 !data/schedule.json
 !data/injuries.json
 !data/headshots.json
+# What the hoopsmatic.com Worker reads for the finder and the box scores (finder_data.py)
+!data/clubs.json
+!data/finder/
+!data/templates/
 # Ball Don't Lie id maps (ids and names only). data/bdl-cache/ (raw BDL data) stays ignored.
 !data/bdl/
 *.csv

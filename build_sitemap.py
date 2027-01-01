@@ -36,6 +36,8 @@ LAYOUT_TAGS = (b'<script src="../player-tables.js"></script>\n',)
 VOLATILE = [re.compile(p, re.S) for p in (
     rb"<style>.*?</style>", rb"\?v=[0-9a-f]{8}", rb'<p class="stamp">.*?</p>', rb'<nav class="nav".*?</nav>',
     rb'<section class="share".*?</section>', rb',"asof":"[^"]*"')]
+SCRIPT_RE = re.compile(rb"<(script|template|svg)\b.*?</\1>", re.S)
+TITLE_RE = re.compile(rb'<title>.*?</title>|<meta name="description"[^>]*>', re.S)
 CANON_RE = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', re.I)
 
 
@@ -74,13 +76,16 @@ def public_pages():
             for rx in VOLATILE:
                 raw = rx.sub(b"", raw)
             text = raw.decode("utf-8", errors="replace")
+            # What is left is hashed as the reader sees it: the title, the description and the
+            # words. New photos, buttons or a new layout do not move a page's date.
+            words = TITLE_RE.findall(raw) + [re.sub(rb"\s+", b" ", re.sub(rb"<[^>]+>", b" ", SCRIPT_RE.sub(b"", raw)))]
             if NOINDEX_RE.search(text):
                 continue
             url = page_url(rel)
             m = CANON_RE.search(text)
             if m and m.group(1).strip() != url:
                 continue   # canonicalises elsewhere -> not its own public URL
-            yield url, hashlib.sha256(raw).hexdigest()
+            yield url, hashlib.sha256(b"\n".join(words)).hexdigest()
 
 
 def main():

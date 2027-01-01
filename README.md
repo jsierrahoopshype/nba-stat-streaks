@@ -59,6 +59,14 @@ Tests: `python -m unittest discover tests`, then, with a build in place, `python
 | `lastgame.html` and the old city pages in `teams/` | redirects | Same redirects |
 | `runs/`, `nights/`, `compare.html`, `following.html`, `how-it-works.html`, `editors.html` | none | New. Google is offered the top-10 runs and How it works; the rest carry noindex |
 
+## Finder, box scores, pins and follows (January 2027)
+
+- **Finder** (`finder.html`) and **box scores** (`games/<game id>.html`, every game since 1946-47): the hoopsmatic.com Worker answers and draws them (`src/streaks-src.js` there) from files `finder_data.py` writes here. On github.io both are missing. NBA.com is not linked from this section any more.
+- **Pin a story to the top of Today**: edit `config/pins.json` on GitHub and run the nightly workflow (or wait for it). Example: `{"run": "james-harden-201935-30-point-games-21800416", "headline": "...", "text": "...", "from": "2027-01-10", "until": "2027-01-12"}` inside `"pins": [ ]`. `run` is the address of a run page between `runs/` and `.html`. After `until` it goes by itself. A wrong one is left out and named in the log.
+- **Follows** stay in the browser; with a HoopsMatic profile they are saved with it (hoopsmatic-accounts, `src/streaks.js`).
+- **Use counts**: https://hoopsmatic.com/api/streak-stats (follows, picks, readers who came back, finder, comparisons, images). Numbers per day only.
+- **Links to other sections** on player pages: `config/section-links.json`.
+
 ## Box-score export for BoxScoreLab
 
 Each nightly run, right after the Ball Don't Lie pull and its key guard, `scripts/export_nba_boxscores.py` writes the 2026-27 regular season in the row format of [aderoa/nba-boxscores](https://github.com/aderoa/nba-boxscores) for Alberto's BoxScoreLab games (73-9, Beat the 1992 Dream Team, Daily Dream Team). Same layout as that repo (`data/<season end year>/`), NBA.com game and person ids from the same maps Stat Streaks uses, names spelled as nba-boxscores already spells them (`data/bdl/nba-boxscores-names.json`), NBA Cup Championship, play-in and playoffs left out:

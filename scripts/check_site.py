@@ -6,7 +6,9 @@ missing from it, pages from different nights, and leftover placeholders.
 
   python scripts/check_site.py"""
 import collections
+import gzip
 import html
+import json
 import os
 import re
 import sys
@@ -25,6 +27,10 @@ def pages():
 
 
 def main():
+    games = set()
+    for part in ("h", "s"):
+        with gzip.open(os.path.join(ROOT, "data", "finder", part, "games.json.gz")) as f:
+            games |= set(json.loads(f.read())["gid"])
     have, bad, titles, through, indexed = set(pages()), [], collections.defaultdict(list), collections.defaultdict(list), set()
     for rel in sorted(have):
         with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
@@ -53,6 +59,10 @@ def main():
             if h.startswith(("http", "mailto:", "#", "?", "/")):
                 continue
             to = os.path.normpath(os.path.join(os.path.dirname(rel), h.split("#")[0].split("?")[0])).replace(os.sep, "/")
+            if re.fullmatch(r"games/\d{10}\.html", to):        # drawn by the hoopsmatic.com Worker: the game has to be on file
+                if int(to[6:16]) not in games:
+                    bad.append(f"{rel}: link to {h}, a game that is not on file")
+                continue
             if to not in have and not os.path.isfile(os.path.join(ROOT, to)):
                 bad.append(f"{rel}: link to {h}, which is not there")
         s = re.search(r'Games through <b>\w+, ([^<]+)</b>', t)

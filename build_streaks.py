@@ -97,7 +97,13 @@ def load_appearances():
             "numMinutes", "points", "assists", "blocks", "steals", "threePointersMade",
             "reboundsTotal", "fieldGoalsAttempted", "freeThrowsAttempted",
             "playerteamId", "playerteamName", "playerteamCity", "comment"]
-    df = pd.read_csv(PLAYERSTATS, usecols=cols, low_memory=False)
+    # what prepare_data.py adds: names of the time, the score, threes tried, and "played" (the file
+    # lists only men who played, so a line without a single stat is an appearance too)
+    more = ["teamFull", "oppFull", "home", "teamScore", "oppScore", "threePointersAttempted", "played"]
+    df = pd.read_csv(PLAYERSTATS, usecols=lambda c: c in cols or c in more, low_memory=False)
+    for c in ("playerteamName", "playerteamCity", "comment"):
+        if c not in df:
+            df[c] = ""
     df = df[df["gameType"].isin([REGULAR, PLAYOFFS])].copy()
     df["gameDate"] = pd.to_datetime(df["gameDate"], errors="coerce")
     df = df.dropna(subset=["gameDate", "personId", "gameId"])
@@ -120,10 +126,14 @@ def load_appearances():
                 | (df["steals"] > 0) | (df["blocks"] > 0)
                 | (df["fieldGoalsAttempted"] > 0) | (df["freeThrowsAttempted"] > 0))
     appeared = (mins > 0) | (statline & ~dnp_comment)
+    if "played" in df:
+        appeared |= df["played"] == 1
     df = df[appeared].copy()
 
     # fill stat NaNs (e.g. steals/blocks pre-1974, threes pre-1980) with 0 for conditions
     for c in ("points", "assists", "blocks", "steals", "threePointersMade", "reboundsTotal"):
+        if df[c].isna().any():
+            df["na_" + c] = df[c].isna()          # not kept in that box score: unknown, never zero
         df[c] = df[c].fillna(0.0)
     df["playerteamId"] = pd.to_numeric(df["playerteamId"], errors="coerce").fillna(-1).astype(int)
     df["playerteamName"] = df["playerteamName"].fillna("").astype(str)
@@ -148,7 +158,7 @@ def load_appearances():
     la = city.isin(["Los Angeles", "LA"])
     disp = disp.mask(la & nm.str.contains("Laker", case=False), "LA Lakers")
     disp = disp.mask(la & nm.str.contains("Clipper", case=False), "LA Clippers")
-    df["team_disp"] = disp
+    df["team_disp"] = df["teamFull"] if "teamFull" in df else disp
     df = condition_columns(df)
     return df
 
