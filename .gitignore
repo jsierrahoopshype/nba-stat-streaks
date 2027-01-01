@@ -3,6 +3,14 @@ data/*
 !data/daily/
 !data/on-a-run.json
 !data/player-meta-cache.json
+# Streaks & Droughts: what the pages load, and the last good copy of the outside files (build_daily.py)
+!data/boards/
+!data/follow.json
+!data/picks.json
+!data/run-ids.json
+!data/schedule.json
+!data/injuries.json
+!data/headshots.json
 # Ball Don't Lie id maps (ids and names only). data/bdl-cache/ (raw BDL data) stays ignored.
 !data/bdl/
 *.csv

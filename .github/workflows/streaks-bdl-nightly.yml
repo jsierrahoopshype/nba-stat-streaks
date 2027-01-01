@@ -116,7 +116,12 @@ jobs:
       - name: Rebuild the section
         env:
           NBA_STREAKS_SEASON_CSV_DIR: data/bdl-cache
+          GH_TOKEN: ${{ github.token }}     # reads the public photo list (nba-headshots)
         run: python nightly_build.py --no-ready-check
+
+      # Nothing is published unless these pass: the live pages then stay as they were.
+      - name: Check the built pages
+        run: python scripts/check_site.py
 
       - name: Commit ONLY build outputs and the id maps (key-guarded)
         id: commit
@@ -133,6 +138,9 @@ jobs:
             droughts-data.js droughts-leaderboard-data.js sitemap.xml sitemap-lastmod.json \
             on-a-run.html data/on-a-run.json data/player-meta-cache.json \
             data/bdl/player-map.json data/bdl/game-map.json data/bdl/sub-minute-appearances.json
+          # Today, record, night and run pages and what they load (build_daily.py)
+          git add -A -- '*.html' runs nights data/boards data/follow.json data/picks.json data/run-ids.json \
+            data/schedule.json data/injuries.json data/headshots.json
           # BoxScoreLab export, only when the export step succeeded
           if [ "${{ steps.export.outcome }}" = "success" ] && [ -d exports/nba-boxscores ]; then
             git add -A -- exports/nba-boxscores
@@ -142,7 +150,7 @@ jobs:
           echo "Staged $(echo "$staged" | grep -c . || true) file(s)"
 
           # Hard guard: abort if anything outside the allowed set got staged.
-          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|data/bdl/(player-map|game-map|sub-minute-appearances)\.json|exports/nba-boxscores/manifest\.json|exports/nba-boxscores/data/20[0-9][0-9]/(boxscores|games)\.ndjson)$'; then
+          if echo "$staged" | grep -v '^$' | grep -qvE '^(active-state\.json|active-streaks\.html|lastgame\.html|index\.html|feats\.html|droughts\.html|teams\.html|players/[^/]+\.html|teams/[^/]+\.html|streaks-data\.js|feats-data\.js|search-index\.js|droughts-data\.js|droughts-leaderboard-data\.js|sitemap\.xml|sitemap-lastmod\.json|on-a-run\.html|data/on-a-run\.json|data/player-meta-cache\.json|[a-z0-9-]+\.html|runs/[a-z0-9-]+\.html|nights/[0-9-]+\.html|data/boards/[a-z0-9_]+\.json|data/(follow|picks|run-ids|schedule|injuries|headshots)\.json|data/bdl/(player-map|game-map|sub-minute-appearances)\.json|exports/nba-boxscores/manifest\.json|exports/nba-boxscores/data/20[0-9][0-9]/(boxscores|games)\.ndjson)$'; then
             echo "::error::Out-of-scope file staged; refusing to commit."
             git reset -q; exit 1
           fi

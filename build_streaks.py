@@ -39,23 +39,29 @@ REGULAR, PLAYOFFS = "Regular Season", "Playoffs"
 STREAKS = [
     {"id": "pts10", "stat": "points", "op": ">=", "threshold": 10, "label": "10+ points", "family": "Scoring"},
     {"id": "pts20", "stat": "points", "op": ">=", "threshold": 20, "label": "20+ points", "family": "Scoring"},
+    {"id": "pts25", "stat": "points", "op": ">=", "threshold": 25, "label": "25+ points", "family": "Scoring"},
     {"id": "pts30", "stat": "points", "op": ">=", "threshold": 30, "label": "30+ points", "family": "Scoring"},
     {"id": "pts40", "stat": "points", "op": ">=", "threshold": 40, "label": "40+ points", "family": "Scoring"},
+    {"id": "pts50", "stat": "points", "op": ">=", "threshold": 50, "label": "50+ points", "family": "Scoring"},
     {"id": "reb10", "stat": "reboundsTotal", "op": ">=", "threshold": 10, "label": "10+ rebounds", "family": "Rebounding"},
     {"id": "reb15", "stat": "reboundsTotal", "op": ">=", "threshold": 15, "label": "15+ rebounds", "family": "Rebounding"},
     {"id": "reb20", "stat": "reboundsTotal", "op": ">=", "threshold": 20, "label": "20+ rebounds", "family": "Rebounding"},
     {"id": "ast5", "stat": "assists", "op": ">=", "threshold": 5, "label": "5+ assists", "family": "Playmaking"},
     {"id": "ast10", "stat": "assists", "op": ">=", "threshold": 10, "label": "10+ assists", "family": "Playmaking"},
     {"id": "ast15", "stat": "assists", "op": ">=", "threshold": 15, "label": "15+ assists", "family": "Playmaking"},
+    {"id": "stl1", "stat": "steals", "op": ">=", "threshold": 1, "label": "1+ steal", "family": "Defense"},
     {"id": "stl2", "stat": "steals", "op": ">=", "threshold": 2, "label": "2+ steals", "family": "Defense"},
     {"id": "stl3", "stat": "steals", "op": ">=", "threshold": 3, "label": "3+ steals", "family": "Defense"},
+    {"id": "blk1", "stat": "blocks", "op": ">=", "threshold": 1, "label": "1+ block", "family": "Defense"},
     {"id": "blk2", "stat": "blocks", "op": ">=", "threshold": 2, "label": "2+ blocks", "family": "Defense"},
     {"id": "blk3", "stat": "blocks", "op": ">=", "threshold": 3, "label": "3+ blocks", "family": "Defense"},
+    {"id": "tpm1", "stat": "threePointersMade", "op": ">=", "threshold": 1, "label": "1+ made three", "family": "Shooting"},
     {"id": "tpm3", "stat": "threePointersMade", "op": ">=", "threshold": 3, "label": "3+ threes", "family": "Shooting"},
     {"id": "tpm5", "stat": "threePointersMade", "op": ">=", "threshold": 5, "label": "5+ threes", "family": "Shooting"},
     # combos (computed via a custom predicate)
     {"id": "dd", "combo": "double_double", "label": "Double-double", "family": "Combo"},
     {"id": "td", "combo": "triple_double", "label": "Triple-double", "family": "Combo"},
+    {"id": "p10a10", "combo": "p10a10", "label": "10+ pts & 10+ ast", "family": "Combo"},
     {"id": "p20r10", "combo": "p20r10", "label": "20+ pts & 10+ reb", "family": "Combo"},
     {"id": "p30r5a5", "combo": "p30r5a5", "label": "30+ pts, 5+ reb, 5+ ast", "family": "Combo"},
 ]
@@ -77,6 +83,8 @@ def condition_columns(df):
             elif c == "triple_double":
                 df[s["id"]] = ((pts >= 10).astype(int) + (reb >= 10).astype(int) + (ast >= 10).astype(int)
                                + (stl >= 10).astype(int) + (blk >= 10).astype(int)) >= 3
+            elif c == "p10a10":
+                df[s["id"]] = (pts >= 10) & (ast >= 10)
             elif c == "p20r10":
                 df[s["id"]] = (pts >= 20) & (reb >= 10)
             elif c == "p30r5a5":
