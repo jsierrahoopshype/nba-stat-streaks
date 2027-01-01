@@ -63,7 +63,7 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "combined",
-   "length": 297,
+   "length": 296,
    "last_date": "2026-12-31",
    "started": "2023-10-30",
    "team": "Oklahoma City"
@@ -87,7 +87,7 @@
    "type": "pts10",
    "label": "10+ points",
    "scope": "regular",
-   "length": 249,
+   "length": 248,
    "last_date": "2026-12-31",
    "started": "2023-10-30",
    "team": "Oklahoma City"
@@ -273,18 +273,6 @@
    "team": "Philadelphia"
   },
   {
-   "personId": 203081,
-   "player": "Damian Lillard",
-   "slug": "damian-lillard-203081",
-   "type": "tpm1",
-   "label": "1+ made three",
-   "scope": "regular",
-   "length": 67,
-   "last_date": "2026-12-29",
-   "started": "2024-11-20",
-   "team": "Portland"
-  },
-  {
    "personId": 1628973,
    "player": "Jalen Brunson",
    "slug": "jalen-brunson-1628973",
@@ -295,6 +283,18 @@
    "last_date": "2026-12-31",
    "started": "2026-03-08",
    "team": "New York"
+  },
+  {
+   "personId": 203081,
+   "player": "Damian Lillard",
+   "slug": "damian-lillard-203081",
+   "type": "tpm1",
+   "label": "1+ made three",
+   "scope": "regular",
+   "length": 66,
+   "last_date": "2026-12-29",
+   "started": "2024-11-20",
+   "team": "Portland"
   },
   {
    "personId": 1626157,
