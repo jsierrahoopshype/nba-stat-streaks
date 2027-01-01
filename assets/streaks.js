@@ -131,6 +131,12 @@
   }
   if ($('#mine')) following();
 
+  // ---- links inside the page: the site adds a <base> to the front page, which would reload it ----
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.getAttribute('href').slice(1));
+    if (to) { e.preventDefault(); to.scrollIntoView(); }
+  });
+
   // ---- dates: "Last night" and "Tonight" only when they are true where the games are played ----
   var today = eastern();
   $$('[data-slate]').forEach(function (e) { if (today && e.dataset.slate === dayBefore(today)) e.textContent = 'Last night, ' + e.dataset.day; });

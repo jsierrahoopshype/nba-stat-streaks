@@ -31,8 +31,7 @@ STATE_FILE = os.path.join(ROOT, "sitemap-lastmod.json")
 SKIP_DIRS = {".git", ".github", "data", "assets", "tests", "node_modules", "__pycache__"}
 NOINDEX_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', re.I)
 PAGE_TAIL = b"</body></html>\n"
-# The scripts that shorten tables on a phone (build_site.PLAYER_TABLES_TAG on player pages,
-# ): layout, not content.
+# The script that shortens tables on a phone (build_site.PLAYER_TABLES_TAG): layout, not content.
 LAYOUT_TAGS = (b'<script src="../player-tables.js"></script>\n',)
 VOLATILE = [re.compile(p, re.S) for p in (
     rb"<style>.*?</style>", rb"\?v=[0-9a-f]{8}", rb'<p class="stamp">.*?</p>', rb'<nav class="nav".*?</nav>',
