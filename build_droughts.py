@@ -91,12 +91,17 @@ DROUGHT_META = [{"id": d["id"], "label": d["label"], "family": d["family"],
 
 def drought_condition_columns(df):
     """Add one boolean column per drought id: True when the appearance is UNDER the
-    threshold (i.e. the drought continues on this game)."""
+    threshold (i.e. the drought continues on this game). A game whose stat is missing from the
+    box score file (written there as 0) is unknown, not "under": it ends the drought on both
+    sides (streak_core.known_masks)."""
+    from streak_core import MARK, STAT_COLS, known_masks      # local: streak_core reads DROUGHTS
+    known = known_masks(df)
+    values = {c: df[c].to_numpy() for c in STAT_COLS}
     for d in DROUGHTS:
         if "stat" in d:
-            df[d["id"]] = df[d["stat"]] < d["threshold"]      # strictly under
+            df[d["id"]] = MARK[d["id"]].evaluate(values, known)[0]      # strictly under, and recorded
         elif d["combo"] == "no_double_double":
-            df[d["id"]] = ~df["dd"]                            # dd column from build_streaks
+            df[d["id"]] = MARK[d["id"]].evaluate(values, known)[0]
     return df
 
 

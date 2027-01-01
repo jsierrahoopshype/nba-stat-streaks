@@ -528,6 +528,10 @@ def write_active_streaks(html):
     """Write the active-streaks page and keep a redirect stub at the old lastgame.html URL."""
     with open(os.path.join(BASE, ACTIVE_STREAKS_FILE), "w", encoding="utf-8") as f:
         f.write(html)
+    write_redirect()
+
+
+def write_redirect():
     url = ACTIVE_STREAKS_FILE
     stub = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
@@ -542,17 +546,10 @@ def write_active_streaks(html):
 
 
 def active_page():
-    """active-streaks.html from the full dataset: every current active streak (same
-    runs the player and team pages show), labelled with the last date played."""
-    print("Building Active Streaks page from the full dataset…", flush=True)
-    df = E.load_appearances()
-    last = df["gameDate"].max().date()
-    cur = nba_season(last)
-    extended, _ended = season_end_status(df, cur)
-    html = render_lastgame(f"end of play on {BS.fmt_iso(last.isoformat())}", extended)
-    write_active_streaks(html)
-    print(f"  active={len(extended)}  milestones={sum(1 for e in extended if e['milestone'])}"
-          f"  through {last.isoformat()} -> wrote {ACTIVE_STREAKS_FILE} (+ lastgame.html redirect)")
+    """The redirect at lastgame.html, the page's first address. active-streaks.html itself is
+    written by build_daily.py from the same runs."""
+    write_redirect()
+    print("  lastgame.html -> active-streaks.html")
 
 
 def season_end_demo():

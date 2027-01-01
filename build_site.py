@@ -297,6 +297,8 @@ def build_all():
     # ----- assemble per-player page payloads -----
     page_pids = set()
     for (sid, scope), best in player_best.items():
+        if sid in ("stl1", "blk1", "tpm1"):
+            continue       # two straight games with a steal is no reason for a page of its own
         for pid, de in best.items():
             if de["length"] >= 2:
                 page_pids.add(pid)
@@ -431,16 +433,14 @@ def build_all():
 # --------------------------------------------------------------------------- #
 # Shared HTML scaffolding
 # --------------------------------------------------------------------------- #
-def css():
-    return CSS
-
-
 # Production home of the site; every page declares an absolute canonical under it.
 SITE_URL = "https://hoopsmatic.com/streaks-droughts/"
 
 
 def head(title, desc, prefix="", path=""):
     """path = page location relative to SITE_URL ("" = homepage)."""
+    from look import version             # local: look.py reads SITE_URL from here
+    og = "https://hoopsmatic.com/og-images/sections/streaks-droughts.jpg"
     return (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
@@ -448,142 +448,44 @@ def head(title, desc, prefix="", path=""):
         f"<meta name=\"description\" content=\"{esc(desc)}\">\n"
         f"<meta property=\"og:title\" content=\"{esc(title)}\">\n"
         f"<meta property=\"og:description\" content=\"{esc(desc)}\">\n"
+        + (f"<meta property=\"og:image\" content=\"{og}\">\n" if not path.startswith("players/") else "") +
         f"<link rel=\"canonical\" href=\"{SITE_URL}{path}\">\n"
         "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n"
         "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n"
         "<link href=\"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">\n"
-        f"<style>{CSS}</style>\n</head>\n<body>\n"
+        f"<link rel=\"stylesheet\" href=\"{prefix}assets/streaks.css?v={version()}\">\n</head>\n<body data-pre=\"{prefix}\">\n"
     )
 
 
 def nav(active, prefix=""):
-    def a(href, label, key):
-        cls = ' class="active"' if key == active else ''
-        return f'<a href="{prefix}{href}"{cls}>{label}</a>'
-    return (f'<nav class="nav">{a("index.html","Leaderboards","lb")}'
-            f'{a("feats.html","Rarest Feats","feats")}'
-            f'{a("active-streaks.html","Active Streaks","lastgame")}'
-            f'{a("droughts.html","Droughts","droughts")}'
-            f'{a("teams.html","Teams","teams")}</nav>\n')
+    """The section row. The hoopsmatic.com Worker swaps it for the site-wide one."""
+    from look import NAV
+    key = {"lb": "", "lastgame": "active"}.get(active, active)
+    links = "".join(f'<a href="{prefix}{h}"{" class=active aria-current=page" if k == key else ""}>{n.replace("&", "&amp;")}</a>' for k, h, n in NAV)
+    return f'<nav class="nav" aria-label="Streaks and droughts">{links}</nav>\n'
 
 
 def search_box():
-    return ('<div class="psearch-wrap"><input class="psearch" type="search" '
-            'placeholder="Search any player by name…" autocomplete="off" spellcheck="false">'
-            '<div class="ac" role="listbox"></div></div>')
+    """One per page (streaks.js): called again for the bottom of a page, it adds nothing."""
+    return ""
+
+
+def page_search(prefix=""):
+    from look import search
+    return search(prefix)
 
 
 # player-tables.js shortens a player page's tables on a phone. build_sitemap.py leaves this
 # exact line out of the content hash, so adding it moved no page's lastmod: keep both the same.
 PLAYER_TABLES_TAG = '<script src="../player-tables.js"></script>\n'
-# board-list.js: the same for the leaderboards (index, droughts, feats), two lines per row.
-BOARD_LIST_TAG = '<script src="board-list.js"></script>\n'
 
 
 def scripts_for(prefix, extra=""):
-    return (f'<script>var PLAYER_PREFIX="{prefix}players/";</script>\n'
-            f'<script src="{prefix}search-index.js"></script>\n{extra}{GLOBAL_SEARCH_JS}\n'
-            '</body></html>\n')
+    from look import FOOT, version
+    return f'{FOOT}\n{extra}<script src="{prefix}assets/streaks.js?v={version()}" defer></script>\n</body></html>\n'
 
 
-# --------------------------------------------------------------------------- #
-# index.html (leaderboards)
-# --------------------------------------------------------------------------- #
-def family_chips_html(meta):
-    blocks = []
-    for fam in FAMILIES:
-        chips = "".join(f'<button class="chip" data-streak="{m["id"]}">{esc(m["label"])}</button>'
-                        for m in meta if m["family"] == fam)
-        if chips:
-            blocks.append(f'<div class="fam"><span class="flabel">{fam}</span>{chips}</div>')
-    return f'<div class="fams">{"".join(blocks)}</div>'
-
-
-def build_index_html(meta):
-    tabs = "".join(f'<button class="tab" data-scope="{k}">{lbl}</button>' for k, lbl in SCOPES)
-    body = (
-        f'<div class="wrap">\n'
-        f'<header class="home-hd"><h1>NBA <span class="accent">Statistical Streaks</span></h1></header>\n'
-        f'{search_box()}\n'
-        # link to the daily On a run page (inline style: the shared CSS stays untouched so
-        # no other page's content hash moves)
-        f'<p style="margin:.3rem 0 .2rem;"><a href="on-a-run.html" style="display:inline-flex;align-items:center;'
-        f'min-height:44px;font-weight:600;">Who is on a run right now: players clearing a number far more '
-        f'often than usual →</a></p>\n'
-        f'<div class="controls"><div class="tabs">{tabs}</div></div>\n'
-        f'{family_chips_html(meta)}\n'
-        f'<h2 id="active-label">10+ points</h2>\n'
-        f'<div class="table-card"><table class="board"><thead><tr>'
-        f'<th class="col-rank">Rank</th><th>Player</th><th class="col-streak">Streak</th>'
-        f'<th class="col-date">Start</th><th class="col-date">End</th><th class="col-team">Team(s)</th>'
-        f'</tr></thead><tbody id="tbody"></tbody></table></div>\n'
-        f'{search_box()}\n'
-        f'</div>\n'
-    )
-    desc = ("All-time NBA consecutive-game statistical streak leaderboards: 10+/20+/30+ points, double-doubles, "
-            "rebounds, assists, steals, blocks and threes in a row — regular season, playoffs and combined.")
-    return (head("NBA Statistical Streaks: every consecutive-game streak | HoopsMatic", desc)
-            + nav("lb") + body
-            + scripts_for("", '<script src="streaks-data.js"></script>\n' + RENDER_JS + "\n" + BOARD_LIST_TAG))
-
-
-# --------------------------------------------------------------------------- #
-# droughts.html — public negative-streak leaderboard (UNGATED). Same structure as
-# index.html, but ranks the longest sub-threshold runs with no 100-game player gate.
-# --------------------------------------------------------------------------- #
-def build_droughts_html(meta):
-    tabs = "".join(f'<button class="tab" data-scope="{k}">{lbl}</button>' for k, lbl in SCOPES)
-    body = (
-        f'<div class="wrap">\n'
-        f'<header class="home-hd"><h1>NBA <span class="accent">Statistical Droughts</span></h1></header>\n'
-        f'{search_box()}\n'
-        f'<div class="controls"><div class="tabs">{tabs}</div></div>\n'
-        f'{family_chips_html(meta)}\n'
-        f'<h2 id="active-label">Under 10 points</h2>\n'
-        f'<div class="table-card"><table class="board"><thead><tr>'
-        f'<th class="col-rank">Rank</th><th>Player</th><th class="col-streak">Length</th>'
-        f'<th class="col-date">Start</th><th class="col-date">End</th><th class="col-team">Team(s)</th>'
-        f'</tr></thead><tbody id="tbody"></tbody></table></div>\n'
-        f'{search_box()}\n'
-        f'<div class="foot">A drought = consecutive appearances STRICTLY UNDER a threshold; missed games '
-        f'(DNPs) are skipped, and the drought breaks only on a game at or above the line. These boards are '
-        f'UNGATED — every player qualifies — so career non-scorers fill the under-20 / under-30 boards. '
-        f'Steals &amp; blocks are tracked from 1973-74, three-pointers from 1979-80 (earlier games skipped).</div>\n'
-        f'</div>\n'
-    )
-    desc = ("All-time NBA consecutive-game DROUGHT leaderboards — the longest runs strictly under a threshold: "
-            "under 10/20/30 points, single-digit rebounds/assists, zero steals/blocks/threes and no double-doubles "
-            "in a row, regular season, playoffs and combined. Ungated: career non-scorers included.")
-    return (head("NBA Statistical Droughts — Longest Sub-Threshold Streaks | HoopsMatic", desc, path="droughts.html")
-            + nav("droughts") + body
-            + scripts_for("", '<script src="droughts-leaderboard-data.js"></script>\n' + DROUGHT_RENDER_JS + "\n" + BOARD_LIST_TAG))
-
-
-# --------------------------------------------------------------------------- #
-# feats.html
-# --------------------------------------------------------------------------- #
-def build_feats_html(feats):
-    chips = "".join(f'<button class="chip" data-feat="{f["id"]}">{esc(f["label"])}</button>' for f in feats)
-    body = (
-        f'<div class="wrap">\n'
-        f'<header><h1>Rarest <span class="accent">Feats</span></h1>'
-        f'<p class="subtitle">Single-game feats ranked by career count — regular-season totals, 1946–present.</p></header>\n'
-        f'{search_box()}\n'
-        f'<div class="fams"><div class="fam"><span class="flabel">Feat</span>{chips}</div></div>\n'
-        f'<h2 id="active-label">Triple-doubles</h2>\n'
-        f'<div class="table-card"><table class="board"><thead><tr>'
-        f'<th class="col-rank">Rank</th><th>Player</th><th class="col-streak">Count</th>'
-        f'<th class="col-date">Span</th></tr></thead><tbody id="tbody"></tbody></table></div>\n'
-        f'{search_box()}\n'
-        f'<div class="foot">Triple-double = 10+ in three of pts/reb/ast/stl/blk. 5×5 = 5+ in all five '
-        f'(steals &amp; blocks tracked from 1973-74).</div>\n'
-        f'</div>\n'
-    )
-    desc = ("NBA single-game feat leaders by career count: triple-doubles, 5×5 games, 40/50/60-point games, "
-            "20-rebound and 20-assist games — regular-season totals.")
-    return (head("NBA Rarest Feats — Triple-Doubles, 50-Point Games & More | HoopsMatic", desc, path="feats.html")
-            + nav("feats") + body
-            + scripts_for("", '<script src="feats-data.js"></script>\n' + FEATS_RENDER_JS + "\n" + BOARD_LIST_TAG))
+# index.html, droughts.html and feats.html are written by build_daily.py.
 
 
 # --------------------------------------------------------------------------- #
@@ -672,12 +574,22 @@ def build_player_page(pid, ctx):
             return ""
         return f'<h2>{scope_label}</h2>\n{inner}'
 
-    # headline = single longest streak across every type/scope (for the SEO blurb)
-    for s in ctx["STREAK_META"]:
-        for scope_key, _ in SCOPES:
+    # headline = his historically best regular-season run (best all-time rank, then the longest);
+    # playoffs only for a player without one. Its scope is always in the sentence: a run that
+    # mixes both (James Harden's 523) never passes for a regular-season one (450).
+    for scope_key in ("regular", "playoffs"):
+        best = None
+        for s in ctx["STREAK_META"]:
             de = ctx["player_best"].get((s["id"], scope_key), {}).get(pid)
-            if de and de["length"] >= 2 and (headline is None or de["length"] > headline["len"]):
-                headline = {"len": de["length"], "label": label_by_id[s["id"]]}
+            if de and de["length"] >= 2:
+                rk = ctx["alltime_rank"].get((s["id"], scope_key), {}).get(de["length"], 10 ** 6)
+                if best is None or (rk, -de["length"]) < best[0]:
+                    best = ((rk, -de["length"]), de["length"], s["id"])
+        if best and headline is None:
+            kind = {"regular": "regular-season", "playoffs": "playoff"}[scope_key]
+            lab = label_by_id[best[2]]
+            what = f"{kind} {lab.lower()}s" if best[2] in ("dd", "td") else f"{kind} games with {lab}"
+            headline = {"len": best[1], "label": what}
 
     streak_tbl = (scope_table("regular", SCOPE_LABEL["regular"])
                   + scope_table("playoffs", SCOPE_LABEL["playoffs"])
@@ -759,9 +671,10 @@ def build_player_page(pid, ctx):
         similar_html = ('<h2>Similar Players <span class="note">(share your all-time leaderboards)</span></h2>'
                         f'<div class="simgrid">{cards}</div>\n')
 
-    hl = (f"longest streak of {headline['len']} {headline['label'].lower()} in a row"
+    hl = (f"longest streak of {headline['len']} {headline['label']} in a row"
           if headline else "career consecutive-game streaks and feats")
-    title = f"{name} NBA Streaks: Consecutive Games Stats and Career Feats | HoopsMatic"
+    yrs = ctx["years"].get(pid, "")          # only for two players with the same name
+    title = f"{name}{yrs} NBA Streaks: Consecutive Games Stats and Career Feats | HoopsMatic"
     desc = (f"{name}'s NBA consecutive-game streaks and career feats — {hl}. "
             f"Regular season, playoffs and combined, with all-time ranks.")
 
@@ -780,15 +693,12 @@ def build_player_page(pid, ctx):
            '<button class="tab" data-view="droughts">Droughts</button></div>\n')
     body = (
         f'<div class="wrap">\n'
-        f'<a class="backtop" href="../index.html">← All streak leaderboards</a>\n'
-        f'{search_box()}\n'
+        f'<p class="bc"><a href="../index.html">Streaks &amp; Droughts</a><i aria-hidden="true">/</i><span aria-current="page">{esc(name)}</span></p>\n'
         f'<header><h1>{esc(name)}{flag_html(iso, country, big=True)}</h1>'
         f'<p class="subtitle">{esc(hl[0].upper() + hl[1:])}.</p>{teams_line}</header>\n'
         f'{seg}'
         f'<div id="view-streaks">{streak_tbl}{feat_tbl}{similar_html}</div>\n'
         f'<div id="view-droughts">{drought_tbl}</div>\n'
-        f'{search_box()}\n'
-        f'<a class="backtop" href="../index.html">← All streak leaderboards</a>\n'
         f'</div>\n'
     )
     return (head(title, desc, prefix="../", path=f"players/{slug}.html") + DROUGHT_TOGGLE_CSS + nav("lb", prefix="../")
@@ -798,237 +708,10 @@ def build_player_page(pid, ctx):
 # --------------------------------------------------------------------------- #
 # CSS / JS
 # --------------------------------------------------------------------------- #
-CSS = r"""
-:root{--bg:#f5f5f7;--surface:#fff;--surface-hover:#f0f0f2;--border:#d1d1d6;--text:#1d1d1f;
---muted:#6e6e73;--accent:#3b82f6;--accent-dim:rgba(59,130,246,.15);--green:#34c759;--gold:#b8860b;}
-*{box-sizing:border-box;}html,body{margin:0;padding:0;}
-body{background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;
-font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
-a{color:var(--accent);text-decoration:none;}
-.flag-img{vertical-align:middle;border-radius:2px;box-shadow:0 0 0 .5px rgba(0,0,0,.18);margin-left:.25rem;}
-.flag-lg{height:22px;}
-.nav{display:flex;gap:.3rem;flex-wrap:wrap;max-width:1280px;margin:0 auto;padding:1.5rem 1.5rem .3rem;}
-.nav a{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;padding:.4rem .8rem;
-border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);}
-.nav a:hover{border-color:var(--accent);color:var(--accent);}
-.nav a.active{background:var(--accent);border-color:var(--accent);color:#fff;}
-.wrap{max-width:1280px;margin:0 auto;padding:.5rem 1.5rem 4rem;}
-.brand{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);text-transform:uppercase;
-letter-spacing:.08em;display:block;margin-bottom:.3rem;}
-h1{font-size:clamp(1.4rem,3.5vw,1.7rem);font-weight:700;letter-spacing:-.03em;margin:0 0 .3rem;
-display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;}
-h1 .accent{color:var(--accent);}
-h2{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;margin:1.6rem 0 .7rem;}
-h2 .note{font-weight:400;font-size:.8rem;color:var(--muted);}
-.famh{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;
-font-family:'JetBrains Mono',monospace;margin:1rem 0 .2rem;}
-.tcap{font-size:.78rem;font-weight:700;margin:.4rem 0 .2rem;}
-.subtitle{color:var(--muted);font-size:.9rem;margin:0;max-width:60rem;}
-.backtop{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);margin:.3rem 0;}
-.backtop:hover{color:var(--accent);}
-.psearch-wrap{position:relative;margin:1rem 0;}
-.psearch{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);
-font-size:.9rem;font-family:inherit;padding:.6rem .8rem;outline:none;transition:.15s;}
-.psearch:hover{border-color:var(--accent);}.psearch:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
-.ac{position:absolute;top:100%;left:0;right:0;margin-top:.25rem;background:var(--surface);border:1px solid var(--border);
-border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:20rem;overflow-y:auto;z-index:60;display:none;}
-.ac.open{display:block;}
-.ac-item{display:block;padding:.55rem .8rem;border-bottom:1px solid var(--border);font-size:.88rem;color:var(--text);}
-.ac-item:last-child{border-bottom:none;}.ac-item:hover,.ac-item.sel{background:var(--surface-hover);color:var(--accent);}
-.ac-empty{padding:.7rem .8rem;color:var(--muted);font-size:.8rem;text-align:center;}
-.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 .4rem;}
-.tabs{display:flex;gap:.3rem;flex-wrap:wrap;}
-.tab{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;padding:.45rem .85rem;cursor:pointer;
-border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--muted);}
-.tab:hover{border-color:var(--accent);color:var(--accent);}
-.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
-.fams{display:flex;flex-direction:column;gap:.5rem;margin:.6rem 0 1rem;}
-.fam{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;}
-.fam .flabel{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;text-transform:uppercase;
-letter-spacing:.06em;color:var(--muted);min-width:6.5rem;}
-.chip{font-size:.76rem;font-weight:600;padding:.32rem .7rem;cursor:pointer;border:1px solid var(--border);
-border-radius:20px;background:var(--surface);color:var(--text);}
-.chip:hover{border-color:var(--accent);color:var(--accent);}
-.chip.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
-.simgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem;}
-.simcard{display:block;background:var(--surface);border:1px solid var(--border);border-radius:10px;
-padding:.7rem .8rem;color:var(--text);transition:.15s;}
-.simcard:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
-.sim-nm{font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:.2rem;}
-.sim-hl{font-size:.76rem;color:var(--accent);margin-top:.25rem;font-family:'JetBrains Mono',monospace;}
-.teams-line{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.5rem 0 0;}
-.tl-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;text-transform:uppercase;
-letter-spacing:.06em;color:var(--muted);margin-right:.1rem;}
-.tmlink{font-size:.78rem;font-weight:600;padding:.25rem .6rem;border:1px solid var(--border);border-radius:20px;
-background:var(--surface);color:var(--text);}
-.tmlink:hover{border-color:var(--accent);color:var(--accent);}
-.table-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow-x:auto;}
-table.board{width:100%;border-collapse:collapse;font-size:.86rem;}
-table.board thead th{background:var(--surface-hover);color:var(--muted);text-align:left;font-weight:600;font-size:.66rem;
-letter-spacing:.04em;text-transform:uppercase;padding:.6rem .55rem;white-space:nowrap;border-bottom:1px solid var(--border);}
-table.board th.col-rank,table.board td.col-rank,table.board th.col-streak,table.board td.col-streak,
-table.board th.col-date,table.board td.col-date{text-align:center;}
-table.board tbody td{padding:.5rem .55rem;border-bottom:1px solid var(--border);white-space:nowrap;
-font-family:'JetBrains Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums;}
-table.board tbody td.col-player{font-family:'DM Sans',sans-serif;text-align:left;font-weight:600;}
-table.board td.col-team{font-size:.76rem;}
-table.board tbody tr:last-child td{border-bottom:none;}
-table.board tbody tr:hover{background:var(--surface-hover);}
-.col-rank{color:var(--muted);width:3rem;font-size:.78rem;}
-.col-streak{font-weight:700;color:var(--accent);}
-.col-date{color:var(--muted);}
-.plink{color:var(--text);text-decoration:none;font-weight:600;}.plink:hover{color:var(--accent);}
-.foot{text-align:center;font-size:.72rem;color:var(--muted);margin-top:1.6rem;font-family:'JetBrains Mono',monospace;line-height:1.7;}
-@media(max-width:720px){
-.wrap{padding:.35rem .9rem 3rem;}.nav{padding:.5rem .9rem .25rem;flex-wrap:nowrap;overflow-x:auto;}
-.nav a{flex:0 0 auto;}
-.table-card{overflow:visible;border:none;background:transparent;border-radius:0;}
-table.board,table.board tbody{display:block;width:100%;}
-table.board thead{display:none;}
-table.board tbody tr{display:block;position:relative;background:var(--surface);border:1px solid var(--border);
-border-radius:12px;padding:.7rem 3rem .7rem .9rem;margin-bottom:.6rem;}
-table.board tbody tr:hover{background:var(--surface);}
-table.board tbody td{display:block;position:relative;border:none;white-space:normal;text-align:center;
-padding:.14rem 0 .14rem 7rem;font-size:.86rem;line-height:1.4;min-height:1.5em;overflow-wrap:anywhere;}
-table.board tbody td::before{content:attr(data-label);position:absolute;left:0;top:.18rem;width:6.5rem;text-align:left;
-font-family:'DM Sans',sans-serif;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
-table.board tbody td.col-rank{position:absolute;top:.55rem;right:.85rem;padding:0;font-size:.66rem;color:var(--muted);min-height:0;}
-table.board tbody td.col-rank::before{display:none;}
-table.board tbody td.col-player{padding:0 0 .3rem;font-family:'DM Sans',sans-serif;font-size:1.02rem;font-weight:600;text-align:left;}
-table.board tbody td.col-player::before{display:none;}
-table.board tbody td.col-streak{font-size:1.1rem;font-weight:700;color:var(--accent);}
-/* --- compact front-page top on mobile (scoped to .home-hd) --- */
-.home-hd{margin:0;}
-.home-hd h1{font-size:1.3rem;line-height:1.15;margin:0 0 .1rem;}
-.home-hd+.psearch-wrap{margin:.4rem 0;}
-.home-hd+.psearch-wrap .psearch{padding:.5rem .7rem;font-size:.85rem;}
-.home-hd~.controls{margin:.4rem 0 .2rem;}
-.home-hd~.controls .tab{padding:.36rem .68rem;}
-.home-hd~.fams{margin:.1rem 0 .3rem;gap:.3rem;}
-.home-hd~.fams .fam{gap:.3rem;}
-.home-hd~.fams .fam .flabel{min-width:5.5rem;}
-.home-hd~.fams .chip{padding:.28rem .6rem;font-size:.72rem;}
-.home-hd~#active-label{margin:.35rem 0 .3rem;font-size:1.05rem;}
-}
-"""
 
-GLOBAL_SEARCH_JS = r"""
-<script>
-(function(){
-  var idx=window.PLAYER_INDEX||[];
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);});}
-  function build(q){q=q.toLowerCase();var st=[],co=[];
-    for(var i=0;i<idx.length;i++){var n=idx[i][0].toLowerCase(),p=n.indexOf(q);
-      if(p===0)st.push(idx[i]);else if(p>0)co.push(idx[i]);if(st.length>=15)break;}
-    return st.concat(co).slice(0,12);}
-  function wire(inp){var ac=inp.parentNode.querySelector('.ac');if(!ac)return;var sel=-1,items=[];
-    function render(){var q=inp.value.trim();if(q.length<2){ac.classList.remove('open');items=[];sel=-1;return;}
-      items=build(q);if(!items.length){ac.innerHTML='<div class="ac-empty">No players found</div>';ac.classList.add('open');return;}
-      ac.innerHTML=items.map(function(m,i){var fl=m[2]?' <img class="flag-img" src="https://flagcdn.com/h20/'+m[2]+'.png" srcset="https://flagcdn.com/h40/'+m[2]+'.png 2x" height="13" alt="'+esc(m[3]||'')+'" loading="lazy">':'';return '<a class="ac-item'+(i===sel?' sel':'')+'" href="'+PLAYER_PREFIX+m[1]+'.html">'+esc(m[0])+fl+'</a>';}).join('');
-      ac.classList.add('open');}
-    inp.addEventListener('input',function(){sel=-1;render();});
-    inp.addEventListener('keydown',function(e){if(!items.length)return;
-      if(e.key==='ArrowDown'){e.preventDefault();sel=(sel+1)%items.length;render();}
-      else if(e.key==='ArrowUp'){e.preventDefault();sel=(sel-1+items.length)%items.length;render();}
-      else if(e.key==='Enter'&&sel>=0){e.preventDefault();location.href=PLAYER_PREFIX+items[sel][1]+'.html';}
-      else if(e.key==='Escape'){ac.classList.remove('open');}});
-    inp.addEventListener('blur',function(){setTimeout(function(){ac.classList.remove('open');},150);});}
-  document.querySelectorAll('.psearch').forEach(wire);
-})();
-</script>
-"""
 
-RENDER_JS = r"""
-<script>
-var DATA=window.STREAK_DATA,PLAYERS=window.STREAK_PLAYERS,META=window.STREAK_META;
-var activeStreak='pts10',activeScope='regular';
-var MM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function eh(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);});}
-function fd(s){if(!s)return'';var p=s.split('-');return MM[(+p[1])-1]+' '+(+p[2])+', '+p[0];}
-function metaOf(id){for(var i=0;i<META.length;i++)if(META[i].id===id)return META[i];return null;}
-function flagImg(iso,c){if(!iso)return'';return ' <img class="flag-img" src="https://flagcdn.com/h20/'+iso+'.png" srcset="https://flagcdn.com/h40/'+iso+'.png 2x" height="14" alt="'+eh(c)+'" title="'+eh(c)+'" loading="lazy">';}
-function teamCell(links,fallback){if(!links||!links.length)return eh(fallback||'—');
-  return links.map(function(t){return '<a class="plink" href="teams/'+t[1]+'.html">'+eh(t[0])+'</a>';}).join(', ');}
-function render(){
-  var m=metaOf(activeStreak);document.getElementById('active-label').textContent=m?m.label:activeStreak;
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.scope===activeScope);});
-  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c.dataset.streak===activeStreak);});
-  var rows=(DATA[activeStreak]&&DATA[activeStreak][activeScope])||[];
-  var tb=document.getElementById('tbody');
-  if(!rows.length){tb.innerHTML='<tr><td class="col-player">No streaks of this type in '+activeScope+' play.</td></tr>';return;}
-  var out=[];for(var i=0;i<rows.length;i++){var r=rows[i],pl=PLAYERS[r[1]];
-    out.push('<tr><td class="col-rank" data-label="Rank">'+r[0]+'</td>'+
-     '<td class="col-player" data-label="Player"><a class="plink" href="players/'+r[1]+'.html">'+eh(pl[0])+'</a>'+flagImg(pl[1],pl[2])+'</td>'+
-     '<td class="col-streak" data-label="Streak">'+r[2]+'</td>'+
-     '<td class="col-date" data-label="Start">'+fd(r[3])+'</td>'+
-     '<td class="col-date" data-label="End">'+fd(r[4])+'</td>'+
-     '<td class="col-team" data-label="Team(s)">'+teamCell(r[6],r[5])+'</td></tr>');}
-  tb.innerHTML=out.join('');
-}
-document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){activeScope=t.dataset.scope;render();});});
-document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){activeStreak=c.dataset.streak;render();});});
-render();
-</script>
-"""
 
-DROUGHT_RENDER_JS = r"""
-<script>
-var DATA=window.DROUGHT_LB_DATA,PLAYERS=window.DROUGHT_PLAYERS,META=window.DROUGHT_META;
-var activeStreak='u_pts10',activeScope='regular';
-var MM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function eh(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);});}
-function fd(s){if(!s)return'';var p=s.split('-');return MM[(+p[1])-1]+' '+(+p[2])+', '+p[0];}
-function metaOf(id){for(var i=0;i<META.length;i++)if(META[i].id===id)return META[i];return null;}
-function flagImg(iso,c){if(!iso)return'';return ' <img class="flag-img" src="https://flagcdn.com/h20/'+iso+'.png" srcset="https://flagcdn.com/h40/'+iso+'.png 2x" height="14" alt="'+eh(c)+'" title="'+eh(c)+'" loading="lazy">';}
-function teamCell(links,fallback){if(!links||!links.length)return eh(fallback||'—');
-  return links.map(function(t){return '<a class="plink" href="teams/'+t[1]+'.html">'+eh(t[0])+'</a>';}).join(', ');}
-function playerCell(slug){var pl=PLAYERS[slug];if(!pl)return eh(slug);
-  var nm=eh(pl[0]),fl=flagImg(pl[1],pl[2]);
-  return pl[3]?('<a class="plink" href="players/'+slug+'.html">'+nm+'</a>'+fl):(nm+fl);}
-function render(){
-  var m=metaOf(activeStreak);document.getElementById('active-label').textContent=m?m.label:activeStreak;
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('active',t.dataset.scope===activeScope);});
-  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c.dataset.streak===activeStreak);});
-  var rows=(DATA[activeStreak]&&DATA[activeStreak][activeScope])||[];
-  var tb=document.getElementById('tbody');
-  if(!rows.length){tb.innerHTML='<tr><td class="col-player">No droughts of this type in '+activeScope+' play.</td></tr>';return;}
-  var out=[];for(var i=0;i<rows.length;i++){var r=rows[i];
-    out.push('<tr><td class="col-rank" data-label="Rank">'+r[0]+'</td>'+
-     '<td class="col-player" data-label="Player">'+playerCell(r[1])+'</td>'+
-     '<td class="col-streak" data-label="Length">'+r[2]+'</td>'+
-     '<td class="col-date" data-label="Start">'+fd(r[3])+'</td>'+
-     '<td class="col-date" data-label="End">'+fd(r[4])+'</td>'+
-     '<td class="col-team" data-label="Team(s)">'+teamCell(r[6],r[5])+'</td></tr>');}
-  tb.innerHTML=out.join('');
-}
-document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){activeScope=t.dataset.scope;render();});});
-document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){activeStreak=c.dataset.streak;render();});});
-render();
-</script>
-"""
 
-FEATS_RENDER_JS = r"""
-<script>
-var FD=window.FEAT_DATA,PLAYERS=window.STREAK_PLAYERS,LBL=window.FEAT_LABELS;
-var active='td';
-function eh(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]);});}
-function flagImg(iso,c){if(!iso)return'';return ' <img class="flag-img" src="https://flagcdn.com/h20/'+iso+'.png" srcset="https://flagcdn.com/h40/'+iso+'.png 2x" height="14" alt="'+eh(c)+'" title="'+eh(c)+'" loading="lazy">';}
-function render(){
-  document.getElementById('active-label').textContent=LBL[active]||active;
-  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('active',c.dataset.feat===active);});
-  var rows=FD[active]||[],tb=document.getElementById('tbody'),out=[];
-  if(!rows.length){tb.innerHTML='<tr><td class="col-player">No data.</td></tr>';return;}
-  for(var i=0;i<rows.length;i++){var r=rows[i],pl=PLAYERS[r[1]];
-    out.push('<tr><td class="col-rank" data-label="Rank">'+r[0]+'</td>'+
-     '<td class="col-player" data-label="Player"><a class="plink" href="players/'+r[1]+'.html">'+eh(pl[0])+'</a>'+flagImg(pl[1],pl[2])+'</td>'+
-     '<td class="col-streak" data-label="Count">'+r[2]+'</td>'+
-     '<td class="col-date" data-label="Span">'+r[3]+'–'+r[4]+'</td></tr>');}
-  tb.innerHTML=out.join('');
-}
-document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){active=c.dataset.feat;render();});});
-render();
-</script>
-"""
 
 
 # --------------------------------------------------------------------------- #
@@ -1084,6 +767,9 @@ def load_active_runs(data_through):
 def main():
     os.makedirs(PLAYERS_DIR, exist_ok=True)
     ctx = build_all()
+    who = ctx["df"].groupby("personId").agg(name=("name", "first"), a=("season", "min"), b=("season", "max"))
+    same = who[who["name"].duplicated(keep=False)]
+    ctx["years"] = {int(p): f" ({r.a}-{(r.b + 1) % 100:02d})" for p, r in same.iterrows()}
     ctx["active_runs"] = load_active_runs(ctx["df"]["gameDate"].max().date().isoformat())
     print(f"  {len(ctx['active_runs'])} active streaks marked on player pages", flush=True)
     players = ctx["players"]
@@ -1101,6 +787,7 @@ def main():
                         key=lambda r: r[0].lower())
     with open(os.path.join(BASE, "search-index.js"), "w", encoding="utf-8") as f:
         f.write("window.PLAYER_INDEX=" + json.dumps(index_rows, separators=(",", ":"), ensure_ascii=False) + ";\n")
+        f.write("window.TEAM_INDEX=" + json.dumps([[t, FR.team_slug(t)] for t in FR.FRANCHISES], separators=(",", ":")) + ";\n")
 
     # droughts-data.js (NEW): era-gated drought all-time rank maps, consumed by
     # build_teams to fill the Droughts "All-time rank" column. Nested {did:{scope:{len:rank}}}.
@@ -1110,18 +797,11 @@ def main():
     with open(os.path.join(BASE, "droughts-data.js"), "w", encoding="utf-8") as f:
         f.write("window.DROUGHT_RANKS=" + json.dumps(drank, separators=(",", ":")) + ";\n")
 
-    with open(os.path.join(BASE, "index.html"), "w", encoding="utf-8") as f:
-        f.write(build_index_html(ctx["STREAK_META"]))
-    with open(os.path.join(BASE, "feats.html"), "w", encoding="utf-8") as f:
-        f.write(build_feats_html(ctx["FEATS"]))
-
     # droughts.html + its UNGATED leaderboard data (separate from droughts-data.js)
     with open(os.path.join(BASE, "droughts-leaderboard-data.js"), "w", encoding="utf-8") as f:
         f.write("window.DROUGHT_LB_DATA=" + json.dumps(ctx["DROUGHT_LB_DATA"], separators=(",", ":")) + ";\n")
         f.write("window.DROUGHT_PLAYERS=" + json.dumps(ctx["DROUGHT_PLAYERS"], separators=(",", ":"), ensure_ascii=False) + ";\n")
         f.write("window.DROUGHT_META=" + json.dumps(ctx["DROUGHT_LB_META"], separators=(",", ":"), ensure_ascii=False) + ";\n")
-    with open(os.path.join(BASE, "droughts.html"), "w", encoding="utf-8") as f:
-        f.write(build_droughts_html(ctx["DROUGHT_LB_META"]))
 
     # player pages
     print(f"Writing {len(ctx['page_pids'])} player pages…", flush=True)
@@ -1131,7 +811,7 @@ def main():
         with open(os.path.join(PLAYERS_DIR, f"{slug}.html"), "w", encoding="utf-8") as f:
             f.write(build_player_page(pid, ctx))
         n += 1
-    print(f"\nDone. index.html + feats.html + {n} player pages + data files "
+    print(f"\nDone. {n} player pages + data files "
           f"({len(players)} players in search index).")
 
 

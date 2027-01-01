@@ -215,8 +215,9 @@ def _render_section(by_scope_type, columns, row_fn, empty):
             th = "".join(f'<th class="{c}">{h}</th>' for h, c in columns)
             positions = BS.competition_positions([e["length"] for e in entries])
             rows = "".join(row_fn(pos, e, ts) for pos, e in zip(positions, entries))
-            html += (f'<div class="tcap">{BS.esc(s["label"])}</div><div class="table-card">'
-                     f'<table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>\n')
+            first = entries[0]
+            html += (f'<details class="sub"><summary>{BS.esc(s["label"])}<small>{BS.esc(first["player"])}, {first["length"]:,}</small></summary>'
+                     f'<div class="table-card"><table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></details>\n')
     return html
 
 
@@ -260,8 +261,9 @@ def _render_drought_section(by_scope_type, drought_ranks, players):
                          f'<td data-label="All-time rank">{rank}</td></tr>')
             th = ('<th class="col-rank">#</th><th class="col-player">Player</th>'
                   '<th class="col-streak">Length</th><th class="col-date">Dates</th><th>All-time rank</th>')
-            html += (f'<div class="tcap">{BS.esc(m["label"])}</div><div class="table-card">'
-                     f'<table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div>\n')
+            first = entries[0]
+            html += (f'<details class="sub"><summary>{BS.esc(m["label"])}<small>{BS.esc(first["player"])}, {first["length"]:,}</small></summary>'
+                     f'<div class="table-card"><table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></details>\n')
     return html
 
 
@@ -291,7 +293,7 @@ def build_team_page(target, best, active, ranks, players, eras=None,
                 f'<td data-label="All-time rank">{rank}</td></tr>')
 
     def active_row(i, e, ts):
-        badge = '<span class="mbadge">★ milestone</span>' if e.get("milestone") else ''
+        badge = '<span class="mbadge">round number</span>' if e.get("milestone") else ''
         return (f'<tr><td class="col-rank" data-label="#">{i}</td>'
                 f'<td class="col-player" data-label="Player">{plink(e)}{badge}</td>'
                 f'<td class="col-streak" data-label="Length">{e["length"]}</td>'
@@ -307,7 +309,7 @@ def build_team_page(target, best, active, ranks, players, eras=None,
 
     n_best = sum(len(v) for v in best.values())
     n_active = sum(len(v) for v in active.values())
-    title = f"{target} — Player Streaks by Franchise | HoopsMatic"
+    title = f"{target} Player Streaks and Franchise Records | HoopsMatic"
     desc = (f"{target} players' consecutive-game statistical streaks across the full franchise lineage: "
             f"career-best runs and current active runs, by scope and stat family.")
     multi = eras and len(eras) > 1
@@ -321,23 +323,20 @@ def build_team_page(target, best, active, ranks, players, eras=None,
            '<button class="tab active" data-view="streaks">Streaks</button>'
            '<button class="tab" data-view="droughts">Droughts</button></div>\n')
     streaks_view = (
-        f'<h2 class="sech">🏆 Best ever <span class="note">— career-best runs on this team ({n_best})</span></h2>\n'
+        f'<h2 class="sech">Best ever <span class="note">each player\'s longest run with this franchise</span></h2>\n'
         f'{best_html}'
-        f'<h2 class="sech">🔥 Active streaks <span class="note">— CURRENT trailing runs, not bests ({n_active})</span></h2>\n'
+        f'<h2 class="sech">Active streaks <span class="note">runs still going, games with other teams included</span></h2>\n'
         f'{active_html}')
     droughts_view = (
-        f'<h2 class="sech">🥶 Droughts <span class="note">— longest career runs STRICTLY UNDER a '
-        f'threshold ({n_drought})</span></h2>\n{drought_html}')
+        f'<h2 class="sech">Droughts <span class="note">longest runs under each mark</span></h2>\n{drought_html}')
     body = (
-        f'<div class="wrap">\n<a class="backtop" href="../teams.html">← All franchises</a>\n'
-        f'{BS.search_box()}\n'
+        f'<div class="wrap">\n<p class="bc"><a href="../index.html">Streaks &amp; Droughts</a><i aria-hidden="true">/</i><a href="../teams.html">Teams</a><i aria-hidden="true">/</i><span aria-current="page">{BS.esc(target)}</span></p>\n'
         f'<header><h1>{BS.esc(target)}</h1>'
         f'{eras_html}</header>\n'
         f'{seg}'
         f'<div id="view-streaks">{streaks_view}</div>\n'
         f'<div id="view-droughts">{droughts_view}</div>\n'
-        f'{BS.search_box()}\n'
-        f'<a class="backtop" href="../teams.html">← All franchises</a>\n</div>\n'
+        f'</div>\n'
     )
     return (BS.head(title, desc, prefix="../", path=f"teams/{team_slug(target)}.html") + TEAM_CSS + BS.DROUGHT_TOGGLE_CSS
             + BS.nav("teams", prefix="../") + body + BS.DROUGHT_TOGGLE_JS + BS.scripts_for("../"))
@@ -393,31 +392,7 @@ def teams_index_html(best_all, active_all, appcounts, players, active_set):
             + BS.nav("teams") + body + BS.scripts_for(""))
 
 
-TEAM_CSS = (
-    '<style>'
-    '.sech{border-bottom:2px solid var(--text);padding-bottom:.4rem;margin-top:2.4rem;font-size:1.3rem;}'
-    '.sech .note{font-weight:400;font-size:.78rem;color:var(--muted);text-transform:none;letter-spacing:0;}'
-    '.scopeh{font-size:1rem;margin:1.4rem 0 .3rem;color:var(--text);}'
-    '.famh{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;'
-    'font-family:"JetBrains Mono",monospace;margin:1rem 0 .2rem;}'
-    '.tcap{font-size:.78rem;font-weight:700;margin:.4rem 0 .2rem;}'
-    '.erasln{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem;margin:.5rem 0 0;'
-    'font-size:.82rem;color:var(--text);font-family:"JetBrains Mono",monospace;}'
-    '.erasln .tl-label{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;'
-    'color:var(--muted);}'
-    '.erayr{color:var(--muted);}'
-    'table.board td.col-hl{font-family:"DM Sans",sans-serif;font-size:.8rem;white-space:normal;}'
-    '.mbadge{display:inline-block;margin-left:.4rem;font-size:.58rem;font-weight:700;color:var(--accent);'
-    'background:var(--accent-dim);border-radius:10px;padding:.1rem .4rem;vertical-align:middle;'
-    'font-family:"JetBrains Mono",monospace;}'
-    '.teamgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:1rem;}'
-    '.teamcard{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;'
-    'padding:.9rem 1rem;color:var(--text);transition:.15s;}'
-    '.teamcard:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}'
-    '.tc-nm{font-weight:700;font-size:1.05rem;}'
-    '.tc-hl{font-size:.8rem;color:var(--accent);margin-top:.3rem;font-family:"JetBrains Mono",monospace;}'
-    '.tc-meta{font-size:.72rem;color:var(--muted);margin-top:.35rem;font-family:"JetBrains Mono",monospace;}'
-    '</style>\n')
+TEAM_CSS = ''      # assets/streaks.css
 
 
 # --------------------------------------------------------------------------- #

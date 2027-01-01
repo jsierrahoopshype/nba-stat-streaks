@@ -45,11 +45,11 @@ def still_active(scope, last_date, pid, current_season, playing_now):
 
 # per-type floors (keep the state file small)
 FLOORS = {
-    "pts10": 10, "pts20": 5, "pts30": 3, "pts40": 2,
+    "pts10": 10, "pts20": 5, "pts25": 4, "pts30": 3, "pts40": 2, "pts50": 2,
     "reb10": 3, "reb15": 3, "reb20": 3,
     "ast5": 5, "ast10": 5, "ast15": 5,
-    "stl2": 5, "stl3": 5, "blk2": 5, "blk3": 5, "tpm3": 5, "tpm5": 5,
-    "dd": 3, "td": 3, "p20r10": 3, "p30r5a5": 3,
+    "stl1": 10, "stl2": 5, "stl3": 5, "blk1": 10, "blk2": 5, "blk3": 5, "tpm1": 10, "tpm3": 5, "tpm5": 5,
+    "dd": 3, "td": 3, "p10a10": 3, "p20r10": 3, "p30r5a5": 3,
 }
 
 

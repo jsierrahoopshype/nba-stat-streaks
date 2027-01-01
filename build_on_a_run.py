@@ -229,11 +229,19 @@ def find_cards(df, cur):
             if not pick:
                 continue
             n, hits, br = pick
+            # The rule above compares like with like (15+ minute games). What the page SHOWS is the
+            # plain count over every game he played in the same stretch, with no game in both samples.
+            every = season_g.iloc[:-WINDOW] if base_src == "earlier" else g[g["season"] == cur - 1]
+            bvals = [float(v) for v in every[col]]
+            br = rate(bvals, n)
+            if hits / WINDOW - br < MIN_GAP - 1e-9:
+                continue
             cards.append({
                 "pid": int(pid), "g": season_g, "last": last, "base": base, "base_src": base_src,
                 "stat": key, "n": n, "hits10": hits, "base_rate": br, "gap": hits / WINDOW - br,
                 "streak": trailing_streak(svals, n), "season_long": longest_streak(svals, n),
                 "avg": avg, "pre_avg": pre_avg, "svals": svals, "vals10": vals10, "bvals": bvals,
+                "bhits": sum(1 for v in bvals if v >= n),
             })
     cards.sort(key=lambda c: (-round(c["gap"], 6), -c["streak"], -c["hits10"], c["pid"], c["stat"]))
     return cards
@@ -335,7 +343,7 @@ def note_facts(c, name):
     avg10 = sum(vals) / len(vals)
     return {
         "last": last, "n": n, "pl": pl, "k": c["hits10"], "base": round(c["base_rate"] * 100),
-        "pct10": c["hits10"] * 10, "gap": round(c["gap"] * 100), "when": when,
+        "pct10": c["hits10"] * 10, "gap": round(c["gap"] * 100), "when": when, "bh": c["bhits"], "bg": len(c["bvals"]),
         "streak": c["streak"], "season_long": c["season_long"],
         "avg10": f"{avg10:.1f}", "avgb": f"{avgb:.1f}", "diff": f"{avg10 - avgb:.1f}",
         "best": num(vals[best_i]), "best_opp": short_team(best_row["franchise_opp"]),
@@ -354,7 +362,7 @@ TEMPLATES = [
     ("a", lambda f: True,
      "{last} has reached {n} {pl} in {k} of his last 10 games. {When_cap}, that happened in {base}% of his games."),
     ("b", lambda f: True,
-     "{k} of the last 10 at {n} or more {pl}, up from a {base}% clip {when}."),
+ "{k} of the last 10 at {n} or more {pl}, up from {bh} of {bg} {when}."),
     ("c", lambda f: True,
      "Before this stretch he got to {n} {pl} in {base}% of games {when}. Now it is {k} out of 10."),
     ("d", lambda f: f["avgdiff_pos"],
@@ -474,15 +482,18 @@ def card_html(i, c, name, slug, meta):
                     for lab, v in hr.items())
     stl = f'{c["n"]}+ {STAT_PL[c["stat"]]}'
     streak = c["streak"]
-    streak_txt = f'{streak} straight' if streak else "none (missed his last game)"
+    streak_txt = f'{streak} straight now' if streak else "Fell short last game"
+    new = ' <span class="pill ok">New</span>' if c.get("new") else ""
+    src = "earlier this season" if c["base_src"] == "earlier" else "last season"
+    before = f'Before these 10: {c["bhits"]} of {len(c["bvals"])} {src} ({round(100 * c["bhits"] / len(c["bvals"]))}%)'
     attrs = (f'data-stat="{c["stat"]}" data-team="{esc(team_slug(c["team"]))}" '
              f'data-pos="{" ".join(pos_groups(pos))}"')
     return (
         f'<article class="ocard" {attrs}>'
-        f'<div class="ohd">{img}<div class="oid"><h2 class="onm">{name_html}</h2>'
+        f'<div class="ohd">{img}<div class="oid"><h2 class="onm">{name_html}{new}</h2>'
         f'<p class="otm">{team_html}{pos_html}</p></div></div>'
         f'<p class="ostat"><span class="olab">{esc(stl)}</span>'
-        f'<span class="ostreak">Streak: {esc(streak_txt)}</span></p>'
+        f'<span class="ostreak">{esc(streak_txt)}</span></p><p class="obase">{before}</p>'
         f'<div class="rates">{rates}</div>'
         f'{bars_html(c, f"b{i}")}'
         f'<p class="onote">{esc(c["note"])}</p>'
@@ -491,13 +502,12 @@ def card_html(i, c, name, slug, meta):
 
 PAGE_CSS = r"""
 <style>
-.or-hd{margin:.2rem 0 .2rem;}
+.or-hd{margin:0;}.obase{font-size:.9rem;color:var(--muted);margin:2px 0 8px;}
 .or-upd{color:var(--muted);font-size:.82rem;margin:.15rem 0 .5rem;font-family:'JetBrains Mono',monospace;}
 .or-filters{display:flex;flex-direction:column;gap:.45rem;margin:.6rem 0 1rem;}
 .or-row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;}
-.or-row .flabel{font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;text-transform:uppercase;
-letter-spacing:.06em;color:var(--muted);min-width:4.6rem;}
-.or-btn{min-height:44px;min-width:44px;font-family:'JetBrains Mono',monospace;font-size:.76rem;font-weight:600;
+.or-row .flabel{font-family:'JetBrains Mono',monospace;font-size:.875rem;font-weight:600;color:var(--muted);min-width:4.6rem;}
+.or-btn{min-height:44px;min-width:44px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;
 padding:0 .8rem;cursor:pointer;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);}
 .or-btn:hover{border-color:var(--accent);color:var(--accent);}
 .or-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
@@ -628,24 +638,26 @@ def build_page(cards, names, slugs, metas, through):
         grid = ""
     body = (
         '<div class="wrap">\n'
-        '<a class="backtop" href="index.html">← All streak leaderboards</a>\n'
-        '<header class="or-hd"><h1>NBA players <span class="accent">on a run</span></h1>'
-        f'<p class="or-upd">Updated {esc(fmt_full(through))} (games through that night)</p>'
-        '<p class="subtitle">Players clearing a stat number in at least 8 of their last 10 games, '
-        'far more often than they usually do. Each card shows the highest number he is clearing.</p></header>\n'
+        '<header class="or-hd"><h1>NBA players on a run</h1>'
+        '<p class="subtitle">Players clearing a number in at least 8 of their last 10 games, '
+        'far more often than they usually do. Each card shows the highest number he is clearing. '
+        'The opposite list: <a href="droughts.html#cold">gone cold</a>.</p>'
+        f'<p class="stamp">Games through <b>{esc(fmt_full(through))}</b></p></header>\n'
         f'{filters}\n'
         '<p class="or-count" id="or-count" aria-live="polite"></p>\n'
         f'<div class="ogrid">{grid}</div>\n'
         f'<p class="or-empty" id="or-empty"{" hidden" if cards else ""}>No player runs match these filters.</p>\n'
-        '<p class="or-how">How a run qualifies: 15+ minutes in each of his last 10 games (regular season '
-        'and playoffs, this season), the number cleared in 8 or more of them, and a hit rate at least 30 points '
-        'above his rate at that number in his earlier games this season (or last season when he has fewer '
-        'than 10 earlier games). The number is never below his average before this 10-game stretch (same baseline games). Ranked by how far the run '
-        f'sits above his normal, then by the current streak. The same cards are published as '
+        '<p class="or-how">How a run qualifies: 15+ minutes in each of his last 10 games this season, the number '
+        'cleared in 8 or more of them, and a rate at least 30 percentage points above his earlier games this season '
+        '(or last season, when he has fewer than 10 earlier games). “Before these 10” counts every game he played '
+        'then, and no game is in both counts. To qualify, the gap also has to hold against only his 15+ minute games, '
+        'and the number cannot be below his average in those. 8 of 10 is a rate, not a streak: “straight now” is the '
+        'number of games in a row. The same cards are published as '
+        f''
         f'<a href="data/on-a-run.json">JSON</a>.</p>\n'
         '</div>\n'
     )
-    return hd + PAGE_CSS + BS.nav("onrun") + body + PAGE_JS + "</body></html>\n"
+    return hd + PAGE_CSS + BS.nav("onrun") + body + BS.scripts_for("", PAGE_JS)
 
 
 def card_json(c, name, slug, meta):
@@ -664,8 +676,9 @@ def card_json(c, name, slug, meta):
         "stat": c["stat"], "stat_label": pl, "number": c["n"], "label": f'{c["n"]}+ {pl}',
         "last10": games,
         "hit_rates": {k.lower(): v for k, v in c["rates"].items()},
+        "new": bool(c.get("new")),
         "baseline": {"source": "earlier_this_season" if c["base_src"] == "earlier" else "last_season",
-                     "games": len(c["bvals"]), "hits": sum(1 for x in c["bvals"] if x >= c["n"]),
+                     "games": len(c["bvals"]), "hits": c["bhits"],
                      "pct": round(100 * c["base_rate"])},
         "gap_points": round(100 * c["gap"]),
         "streak": c["streak"],
@@ -810,7 +823,11 @@ def main():
     names = df.drop_duplicates("personId", keep="last").set_index("personId")["name"].to_dict()
 
     cards = find_cards(df, cur)[:MAX_CARDS]
+    # "New": not on the list as it stood before the latest night.
+    earlier = find_cards(df[df["gameDate"] < pd.Timestamp(through)], cur)[:MAX_CARDS]
+    was = {(c["pid"], c["stat"]) for c in earlier}
     for c in cards:
+        c["new"] = (c["pid"], c["stat"]) not in was
         c["team"] = c["g"]["franchise"].iloc[-1]
         c["rates"] = hit_rates(c["svals"], c["n"])
 
