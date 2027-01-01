@@ -101,6 +101,32 @@ def team_links_html(run, prefix="../"):
                      for label, slug in links)
 
 
+def runs_table(rows):
+    """The list behind one mark on a player or team page. rows: {pos, n, dates, rank, and who and/or
+    team (html), now}. A column nobody fills is left out. On a phone the dates go under the player,
+    the team under the dates, and the all-time place after them."""
+    place = lambda x, sep: f'{sep}<span class="nb">#{x["rank"]:,} all-time</span>' if x.get("rank") else ""
+    who, team, rank = (any(x.get(k) for x in rows) for k in ("who", "team", "rank"))
+    th = ('<th>No.</th>' + ('<th>Player</th>' if who else "") + '<th class="a">Games</th>' + (f'<th{" class=x" if who else ""}>Dates</th>')
+          + ('<th class="x">Team</th>' if team else "") + ('<th class="a x">All-time</th>' if rank else ""))
+    body = ""
+    for x in rows:
+        under = lambda t: f'<span class="s only">{t}</span>'
+        body += (f'<tr{" class=me" if x.get("now") else ""}><td class="num dim">{x["pos"]}</td>'
+                 + (f'<td class="p">{x["who"]}{under(x["dates"] + place(x, ", "))}</td>' if who else "")
+                 + f'<td class="a num v">{x["n"]:,}</td>'
+                 + (f'<td class="d{" x" if who else ""}">{x["dates"]}{under((x.get("team") or "") + place(x, ", " if x.get("team") else "")) if not who and (x.get("team") or x.get("rank")) else ""}</td>')
+                 + (f'<td class="x">{x.get("team") or ""}</td>' if team else "")
+                 + (f'<td class="a num x">{"#" + format(x["rank"], ",") if x.get("rank") else "—"}</td>' if rank else "") + "</tr>")
+    return f'<table class="t runs"><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table>'
+
+
+def span_words(start, end, now=False):
+    import words as W
+    a, b = str(start), str(end)
+    return f"{W.date(a, now or a[:4] != b[:4])} to {'now' if now else W.date(b)}"
+
+
 def country_to_flag(country):
     if not country:
         return None
@@ -548,6 +574,7 @@ def build_player_page(pid, ctx):
     # a player with no regular-season run at all keeps his other scope open
     has = {k: any(r["length"] >= 2 for s in ctx["STREAK_META"] for r in ctx["player_top"].get((s["id"], k), {}).get(pid, [])) for k in ("regular", "playoffs", "combined")}
     only = next((k for k, v in has.items() if v), "regular")
+    many = len(ctx["player_teams"].get(pid, [])) > 1          # one team all his career: it is at the top of the page
 
     def scope_table(scope_key, scope_label):
         # Same nesting as the team pages: family (h3) -> one sub-table per threshold
@@ -575,30 +602,12 @@ def build_player_page(pid, ctx):
                     if r["length"] == act["length"] and str(r["end"]) == act["last_date"]:
                         act_i = i
                         break
-            badge = ('<span style="display:inline-block;margin-left:.35rem;font-size:.6rem;font-weight:700;'
-                     'color:var(--accent);background:var(--accent-dim);border-radius:10px;padding:.05rem .4rem;'
-                     'vertical-align:middle;">active</span>')
-            body_rows = "".join(
-                f'<tr><td class="col-rank" data-label="#">{pos}</td>'
-                f'<td class="col-streak" data-label="Length">{r["length"]}{badge if i == act_i else ""}</td>'
-                f'<td class="col-date" data-label="Dates">{fmt_iso(r["start"])} – {fmt_iso(r["end"])}</td>'
-                f'<td class="col-team" data-label="Team(s)">{team_links_html(r)}</td>'
-                f'<td data-label="All-time rank">'
-                f'{("#"+str(arank[r["length"]])) if r["length"] in arank else "—"}</td></tr>'
-                for i, (pos, r) in enumerate(zip(positions, runs)))
+            data = [dict(pos=pos, n=r["length"], dates=span_words(r["start"], r["end"], i == act_i), team=many and team_links_html(r),
+                         rank=arank.get(r["length"]), now=i == act_i) for i, (pos, r) in enumerate(zip(positions, runs))]
             if act and act_i is None:
-                body_rows += (
-                    f'<tr><td class="col-rank" data-label="#">—</td>'
-                    f'<td class="col-streak" data-label="Length">{act["length"]}{badge}</td>'
-                    f'<td class="col-date" data-label="Dates">{fmt_iso(act["started"])} – {fmt_iso(act["last_date"])}</td>'
-                    f'<td class="col-team" data-label="Team(s)">{esc(act.get("team") or "—")}</td>'
-                    f'<td data-label="All-time rank">'
-                    f'{("#"+str(arank[act["length"]])) if act["length"] in arank else "—"}</td></tr>')
-            inner += (f'<details class="sub"><summary>{esc(label_by_id[sid])}<small>{runs[0]["length"]:,}{f" (now {act['length']:,})" if act and act["length"] != runs[0]["length"] else " and going" if act else ""}</small></summary><div class="table-card">'
-                      '<table class="board"><thead><tr><th class="col-rank">#</th>'
-                      '<th class="col-streak">Length</th><th class="col-date">Dates</th>'
-                      '<th class="col-team">Team(s)</th><th>All-time rank</th>'
-                      f'</tr></thead><tbody>{body_rows}</tbody></table></div></details>\n')
+                data.append(dict(pos="—", n=act["length"], dates=span_words(act["started"], act["last_date"], True), team=many and esc(act.get("team") or "—"), rank=arank.get(act["length"]), now=True))
+            inner += (f'<details class="sub"><summary>{esc(label_by_id[sid])}<small>{runs[0]["length"]:,}{f" (now {act['length']:,})" if act and act["length"] != runs[0]["length"] else " and going" if act else ""}</small></summary>'
+                      f'{runs_table(data)}</details>\n')
         if not inner:
             return ""
         if scope_key == "regular" or only == scope_key:
@@ -608,14 +617,19 @@ def build_player_page(pid, ctx):
     # headline = his historically best regular-season run (best all-time rank, then the longest);
     # playoffs only for a player without one. Its scope is always in the sentence: a run that
     # mixes both (James Harden's 523) never passes for a regular-season one (450).
+    # A run too short for the Active streaks page (two 15-assist games) leads only when he has nothing
+    # longer: it must not stand before 60 straight 10-point games. Nor may one under five games outside
+    # the all-time top 25. Same order in build_daily.player_blocks.
+    from export_active_state import FLOORS
     for scope_key in ("regular", "playoffs"):
         best = None
         for s in ctx["STREAK_META"]:
             de = ctx["player_best"].get((s["id"], scope_key), {}).get(pid)
             if de and de["length"] >= 2:
                 rk = ctx["alltime_rank"].get((s["id"], scope_key), {}).get(de["length"], 10 ** 6)
-                if best is None or (rk, -de["length"]) < best[0]:
-                    best = ((rk, -de["length"]), de["length"], s["id"])
+                key = (de["length"] < FLOORS[s["id"]] or (de["length"] < 5 and rk > 25), rk, -de["length"])
+                if best is None or key < best[0]:
+                    best = (key, de["length"], s["id"])
         if best and headline is None:
             kind = {"regular": "regular-season", "playoffs": "playoff"}[scope_key]
             lab = label_by_id[best[2]]
@@ -647,19 +661,9 @@ def build_player_page(pid, ctx):
                 cur_fam = m["family"]
             arank = ctx["alltime_rank_drought"].get((did, scope_key), {})
             positions = competition_positions([r["length"] for r in runs])
-            body_rows = "".join(
-                f'<tr><td class="col-rank" data-label="#">{pos}</td>'
-                f'<td class="col-streak" data-label="Length">{r["length"]}</td>'
-                f'<td class="col-date" data-label="Dates">{fmt_iso(r["start"])} – {fmt_iso(r["end"])}</td>'
-                f'<td class="col-team" data-label="Team(s)">{team_links_html(r)}</td>'
-                f'<td data-label="All-time rank">'
-                f'{("#"+str(arank[r["length"]])) if r["length"] in arank else "—"}</td></tr>'
-                for pos, r in zip(positions, runs))
-            inner += (f'<details class="sub"><summary>{esc(m["label"])}<small>{runs[0]["length"]:,}</small></summary><div class="table-card">'
-                      '<table class="board"><thead><tr><th class="col-rank">#</th>'
-                      '<th class="col-streak">Length</th><th class="col-date">Dates</th>'
-                      '<th class="col-team">Team(s)</th><th>All-time rank</th>'
-                      f'</tr></thead><tbody>{body_rows}</tbody></table></div></details>\n')
+            inner += (f'<details class="sub"><summary>{esc(m["label"])}<small>{runs[0]["length"]:,}</small></summary>'
+                      + runs_table([dict(pos=pos, n=r["length"], dates=span_words(r["start"], r["end"]), team=many and team_links_html(r), rank=arank.get(r["length"]))
+                                    for pos, r in zip(positions, runs)]) + "</details>\n")
         if not inner:
             return ""
         if scope_key == "regular" or only == scope_key:
@@ -678,15 +682,11 @@ def build_player_page(pid, ctx):
     feat_tbl = ""
     if fp:
         frows = "".join(
-            f'<tr><td class="col-player" data-label="Feat">{esc(feat_label[fid])}</td>'
-            f'<td class="col-streak" data-label="Count">{c[0]}</td>'
-            f'<td class="col-date" data-label="Span">{c[1]}–{c[2]}</td></tr>'
+            f'<tr><td class="p">{esc(feat_label[fid])}</td><td class="a num v">{c[0]:,}</td>'
+            f'<td class="a">{c[1] if c[1] == c[2] else f"{c[1]} to {c[2]}"}</td></tr>'
             for fid, c in sorted(fp.items(), key=lambda kv: -kv[1][0]))
-        feat_tbl = (
-            '<h2>Career Feats <span class="note">(regular season)</span></h2>'
-            '<div class="table-card"><table class="board"><thead><tr>'
-            '<th>Feat</th><th class="col-streak">Count</th><th class="col-date">Span</th>'
-            f'</tr></thead><tbody>{frows}</tbody></table></div>\n')
+        feat_tbl = ('<h2>Career Feats <span class="note">(regular season)</span></h2>'
+                    f'<table class="t feats"><thead><tr><th>Feat</th><th class="a">Times</th><th class="a">Years</th></tr></thead><tbody>{frows}</tbody></table>\n')
 
     if not streak_tbl and not feat_tbl:
         streak_tbl = '<p class="subtitle">No qualifying streaks or feats on record.</p>'
@@ -704,7 +704,7 @@ def build_player_page(pid, ctx):
         similar_html = ('<h2>Similar Players <span class="note">(share your all-time leaderboards)</span></h2>'
                         f'<div class="simgrid">{cards}</div>\n')
 
-    hl = (f"longest streak of {headline['len']} {headline['label']} in a row"
+    hl = (f"longest streak of {headline['len']:,} {headline['label']} in a row"
           if headline else "career consecutive-game streaks and feats")
     yrs = ctx["years"].get(pid, "")          # only for two players with the same name
     title = f"{name}{yrs} NBA Streaks: Consecutive Games Stats and Career Feats | HoopsMatic"

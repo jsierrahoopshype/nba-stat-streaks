@@ -709,7 +709,7 @@ def player_blocks(site):
             o = np.lexsort((-L, rank, r["pid"]))
             p = r["pid"][o]
             for i in o[np.r_[True, p[1:] != p[:-1]]]:          # his best one at this mark
-                pid, k = int(r["pid"][i]), (int(rank[i]), -int(L[i]))
+                pid, k = int(r["pid"][i]), (int(L[i]) < FLOORS[m.id] or (int(L[i]) < 5 and int(rank[i]) > 25), int(rank[i]), -int(L[i]))      # same order as the headline (build_site.py)
                 if L[i] >= 2 and (pid not in found or k < found[pid][0]):
                     found[pid] = (k, m.id, sc, int(i), int(rank[i]), int((desc == L[i]).sum()) - 1)
         for pid, v in found.items():
@@ -735,7 +735,7 @@ def player_blocks(site):
             r = log.runs(mid)
             L, gid = int(r["length"][i]), str(log.gid[r["first"][i]])
             rid = C.run_id(site.look.slug(pid), mid, sc, gid)
-            sig = (f'<p class="sum">{W.cap(W.rank_phrase({"rank": rank, "tied": tied}, sc))} ({W.era_teams(log.date[r["first"][i]], log.date[r["last"][i]])}).' if rank <= 100 else f'<p class="sum">{W.era_teams(log.date[r["first"][i]], log.date[r["last"][i]])}.') + (
+            sig = (f'<p class="sum">{W.cap(W.rank_phrase({"rank": rank, "tied": tied}, sc))} ({W.era_teams(log.date[r["first"][i]], log.date[r["last"][i]])}).' if rank <= 100 else f'<p class="sum">It began on {W.date(log.date[r["first"][i]])} and {"is still going" if r["open"][i] else "ended after his game on " + W.date(log.date[r["last"][i]])}.') + (
                 f' <a href="../runs/{rid}.html">See every game</a>' if rid in site.want else "") + "</p>"
             rec = site.board(mid, sc)[0][0]
             other = C.run_id(site.look.slug(rec["pid"]), mid, sc, rec["gid"])
@@ -743,7 +743,7 @@ def player_blocks(site):
                 cmp_ = f'<a href="../compare.html?a={rid}&amp;b={other}" rel="nofollow">Compare with the record</a>'
         follow = f'<button type="button" data-follow="player:{pid}" data-name="{esc(name)}" data-say="Follow {esc(W.last_name(name))}">Follow {esc(W.last_name(name))}</button>' if pid in site.h.now else ""
         acts = f'<p class="acts">{follow}{cmp_}</p>' if follow or cmp_ else ""
-        now = f'<section style="margin-top:22px"><h2>Right now</h2><table class="t"><thead><tr><th>Active run</th><th class="a">All-time</th><th class="x">Next step</th></tr></thead><tbody>{rows}</tbody></table></section>' if rows else ""
+        now = f'<section class="rn"><h2>Right now</h2><table class="t"><thead><tr><th>Active run</th><th class="a">All-time</th><th class="x">Next step</th></tr></thead><tbody>{rows}</tbody></table></section>' if rows else ""
         n += put_block(path, sig + acts + more_links(site, pid) + now, '<!--hm-more-->')
     return n
 

@@ -195,7 +195,7 @@ def all_teams_active(df, current_season):
 # --------------------------------------------------------------------------- #
 # Render a team page (scope -> family -> threshold; each sub-table ranked 1..N)
 # --------------------------------------------------------------------------- #
-def _render_section(by_scope_type, columns, row_fn, empty):
+def _render_section(by_scope_type, row_fn, empty):
     html = ""
     for scope_key, scope_label in BS.SCOPES:
         present = any(by_scope_type.get((scope_key, s["id"])) for s in E.STREAKS)
@@ -210,16 +210,15 @@ def _render_section(by_scope_type, columns, row_fn, empty):
             if not entries:
                 continue
             if s["family"] != cur_fam:
-                html += f'<h4 class="famh">{s["family"]}</h4>\n'
+                html += ('<div class="fams">' if cur_fam is None else "</div>") + f'<div><h4 class="famh">{s["family"]}</h4>\n'
                 cur_fam = s["family"]
             ts = (s["id"], scope_key)
-            th = "".join(f'<th class="{c}">{h}</th>' for h, c in columns)
             positions = BS.competition_positions([e["length"] for e in entries])
-            rows = "".join(row_fn(pos, e, ts) for pos, e in zip(positions, entries))
+            rows = [row_fn(pos, e, ts) for pos, e in zip(positions, entries)]
             first = entries[0]
             html += (f'<details class="sub"><summary>{BS.esc(s["label"])}<small>{BS.esc(first["player"])}, {first["length"]:,}</small></summary>'
-                     f'<div class="table-card"><table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></details>\n')
-        html += "</details>" if fold else ""
+                     f'{BS.runs_table(rows)}</details>\n')
+        html += "</div></div>" + ("</details>" if fold else "")
     return html
 
 
@@ -249,25 +248,15 @@ def _render_drought_section(by_scope_type, drought_ranks, players):
             if not entries:
                 continue
             if m["family"] != cur_fam:
-                html += f'<h4 class="famh">{m["family"]}</h4>\n'
+                html += ('<div class="fams">' if cur_fam is None else "</div>") + f'<div><h4 class="famh">{m["family"]}</h4>\n'
                 cur_fam = m["family"]
             rmap = drought_ranks.get((m["id"], scope_key), {})
             positions = BS.competition_positions([e["length"] for e in entries])
-            rows = ""
-            for i, e in zip(positions, entries):
-                rr = rmap.get(e["length"])
-                rank = f'#{rr}' if rr else "—"
-                rows += (f'<tr><td class="col-rank" data-label="#">{i}</td>'
-                         f'<td class="col-player" data-label="Player">{plink(e)}</td>'
-                         f'<td class="col-streak" data-label="Length">{e["length"]}</td>'
-                         f'<td class="col-date" data-label="Dates">{BS.fmt_iso(e["start"])} – {BS.fmt_iso(e["end"])}</td>'
-                         f'<td data-label="All-time rank">{rank}</td></tr>')
-            th = ('<th class="col-rank">#</th><th class="col-player">Player</th>'
-                  '<th class="col-streak">Length</th><th class="col-date">Dates</th><th>All-time rank</th>')
+            rows = [dict(pos=i, who=plink(e), n=e["length"], dates=BS.span_words(e["start"], e["end"]), rank=rmap.get(e["length"])) for i, e in zip(positions, entries)]
             first = entries[0]
             html += (f'<details class="sub"><summary>{BS.esc(m["label"])}<small>{BS.esc(first["player"])}, {first["length"]:,}</small></summary>'
-                     f'<div class="table-card"><table class="board"><thead><tr>{th}</tr></thead><tbody>{rows}</tbody></table></div></details>\n')
-        html += "</details>" if fold else ""
+                     f'{BS.runs_table(rows)}</details>\n')
+        html += "</div></div>" + ("</details>" if fold else "")
     return html
 
 
@@ -294,28 +283,14 @@ def build_team_page(target, best, active, ranks, players, eras=None,
                 + flag(e["slug"]) + "</span>")
 
     def best_row(i, e, ts):
-        r = ranks.get(ts, {}).get(e["length"])
-        rank = f'#{r}' if r else "—"
-        return (f'<tr><td class="col-rank" data-label="#">{i}</td>'
-                f'<td class="col-player" data-label="Player">{plink(e)}</td>'
-                f'<td class="col-streak" data-label="Length">{e["length"]}</td>'
-                f'<td class="col-date" data-label="Dates">{BS.fmt_iso(e["start"])} – {BS.fmt_iso(e["end"])}</td>'
-                f'<td data-label="All-time rank">{rank}</td></tr>')
+        return dict(pos=i, who=plink(e), n=e["length"], dates=BS.span_words(e["start"], e["end"]), rank=ranks.get(ts, {}).get(e["length"]))
 
     def active_row(i, e, ts):
-        badge = '<span class="mbadge">round number</span>' if e.get("milestone") else ''
-        return (f'<tr><td class="col-rank" data-label="#">{i}</td>'
-                f'<td class="col-player" data-label="Player">{plink(e)}{badge}</td>'
-                f'<td class="col-streak" data-label="Length">{e["length"]}</td>'
-                f'<td class="col-date" data-label="Started">'
-                f'{BS.fmt_iso(e.get("started") or e.get("last_date", ""))}</td></tr>')
+        badge = ' <span class="pill">round number</span>' if e.get("milestone") else ''
+        return dict(pos=i, who=plink(e) + badge, n=e["length"], dates=BS.span_words(e.get("started") or e.get("last_date", ""), e.get("last_date", ""), True))
 
-    best_html = _render_section(
-        best, [("#", "col-rank"), ("Player", "col-player"), ("Length", "col-streak"),
-               ("Dates", "col-date"), ("All-time rank", "")], best_row, "No career-best runs of note.")
-    active_html = _render_section(
-        active, [("#", "col-rank"), ("Player", "col-player"), ("Length", "col-streak"),
-                 ("Started", "col-date")], active_row, "No active streaks right now.")
+    best_html = _render_section(best, best_row, "No career-best runs of note.")
+    active_html = _render_section(active, active_row, "No active streaks right now.")
 
     n_best = sum(len(v) for v in best.values())
     n_active = sum(len(v) for v in active.values())
