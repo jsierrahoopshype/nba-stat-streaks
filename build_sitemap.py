@@ -35,7 +35,8 @@ PAGE_TAIL = b"</body></html>\n"
 LAYOUT_TAGS = (b'<script src="../player-tables.js"></script>\n',)
 VOLATILE = [re.compile(p, re.S) for p in (
     rb"<style>.*?</style>", rb"\?v=[0-9a-f]{8}", rb'<p class="stamp">.*?</p>', rb'<nav class="nav".*?</nav>',
-    rb'<section class="share".*?</section>', rb',"asof":"[^"]*"')]
+    rb'<section class="share".*?</section>', rb',"asof":"[^"]*"',
+    rb'<nav class="next".*?</nav>')]      # the neighbors at the end of a run's page
 SCRIPT_RE = re.compile(rb"<(script|template|svg)\b.*?</\1>", re.S)
 TITLE_RE = re.compile(rb'<title>.*?</title>|<meta name="description"[^>]*>', re.S)
 CANON_RE = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']', re.I)

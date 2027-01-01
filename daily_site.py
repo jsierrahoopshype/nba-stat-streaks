@@ -567,6 +567,25 @@ class Site:
         bits.append("Play-in games and the NBA Cup final are in no total. Other NBA Cup games count as regular season.")
         return "".join(f"<li>{x}</li>" for x in bits)
 
+    def sections(self, pid):
+        """[address, words] of the player's pages in other sections (config/section-links.json)."""
+        if not hasattr(self, "_links"):
+            self._links = saved("../config/section-links.json", {"players": {}})["players"]
+        r, name = self._links.get(str(pid)) or (0, 0, 0), W.last_name(self.h.names[pid])
+        to = [(f"/player/{r[0]}/", f"{W.own(name)} career, all in one page"), (f"/milestones/players/{r[1]}/", f"{W.own(name)} milestones"), (f"/matchups/p/{r[2]}.html", f"Who guards {name}")]
+        return [["https://hoopsmatic.com" + h, t] for (h, t), x in zip(to, r) if x]
+
+    def onward(self, mid, scope, pid, rv, pre):
+        """The end of a run's page: the next runs on the list, then the same player elsewhere. Inside
+        nav.next, which build_sitemap.py leaves out, so a neighbor's change moves no date."""
+        k, slug = rv.index(None), self.look.slug(pid) + ".html"
+        up, down = next((x for x in reversed(rv[:k]) if x["url"]), None), next((x for x in rv[k + 1:] if x["url"]), None)
+        row = lambda x, lab: f'<a class="to" href="{pre}{x["url"]}">{self.look.face(x["pid"], 44)}<span><small>{lab}</small>{esc(self.h.names[x["pid"]])}, {x["length"]:,} games</span></a>' if x else ""
+        m = MARK[mid]
+        own = ([[f"{pre}players/{slug}", f"All of {W.own(W.last_name(self.h.names[pid]))} streaks and droughts"]] if slug in self.look.pages else []) + self.sections(pid)
+        return (f'<nav class="next" aria-label="Next runs and pages"><h2>Next on the list</h2><div class="tos">{row(up, "Next one up")}{row(down, "Next one down")}</div>'
+                f'<p class="links"><a href="{pre}{self.cat(mid, scope)}">{esc(W.cap(m.title))}: the all-time list</a>{"".join(f"<a href={chr(34)}{h}{chr(34)}>{esc(t)}</a>" for h, t in own)}</p></nav>')
+
     def how(self, mid, pre=""):
         return f'<details class="how"><summary>How this is counted</summary><ul>{self.method(mid)}</ul><p><a href="{pre}how-it-works.html">All the rules</a></p></details>'
 
@@ -805,7 +824,7 @@ class Site:
                 f'<tbody>{after}{rows}{before}</tbody></table>{f"<p class=acts>{older}</p>" if older else ""}</section>')
         data = {"id": rid, "name": name, "mark": mid, "title": f"{name}: {W.noun(mid, n)}", "unit": W.STAT[m.stat][2] if m.stat else "", "t": m.threshold or 0, "open": int(open_), "asof": W.date(self.through),
                 "from": W.date(days[0]), "to": W.date(days[-1]), "end": end_txt, "what": "straight " + m.title, "page": "players/" + self.look.slug(pid) + ".html" if self.look.slug(pid) + ".html" in self.look.pages else "",
-                "face": self.look.hs.get(pid, ""), "teams": [[t, lg] for t, _, lg in teams], "era": W.era_teams(days[0], days[-1]), "rank": W.cap(W.rank_phrase(place, scope)) if rank <= 1000 else "", "peak": peak,
+                "scope": scope, "more": self.sections(pid), "face": self.look.hs.get(pid, ""), "teams": [[t, lg] for t, _, lg in teams], "era": W.era_teams(days[0], days[-1]), "rank": W.cap(W.rank_phrase(place, scope)) if rank <= 1000 else "", "peak": peak,
                 "v": [int(z) for z in vals] if m.stat else [None] * n, "g": games}
         ch = self.chart(m, vals, int(log.v[m.stat][b]) if b >= 0 and m.stat and log.known[m.stat][b] else None,
                         int(log.v[m.stat][a]) if a >= 0 and m.stat and log.known[m.stat][a] else None, name, days, [self.opp(log, k) for k in range(f, l + 1)]) if m.stat else ""
@@ -816,7 +835,7 @@ class Site:
                 f'<div class="big"><p class="n num{" l" if n > 999 else ""}">{"<small>at least</small>" if cut else ""}{n:,}</p><p>straight {esc(m.title)}</p><span class="track" role="img" aria-label="{n} games, {100 * n / rec:.0f}% of the record"><i style="width:{100 * n / rec:.1f}%"></i></span>'
                 f'<p class="of">{"The record" if n == rec else f"Record: {rec:,}"}{" · " + rk if rk else ""}</p></div></article>')
         body = (f'{hero}{ch}<dl class="facts">{fx}</dl>{rivals}{logt}'
-                f'{self.how(mid, pre)}<script type="application/json" id="run-data">{js(data)}</script>')
+                f'{self.how(mid, pre)}{self.onward(mid, scope, pid, rv, pre)}<script type="application/json" id="run-data">{js(data)}</script>')
         when = f"{W.date(days[0])} to {W.date(days[-1])}"
         stat = f"Through {W.date(self.through)}: {said}" + (f", {W.rank_phrase(place, scope)}" if rank <= 1000 else "") + ("." if not open_ else ", and counting.")
         if not open_:
