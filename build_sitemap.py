@@ -32,8 +32,8 @@ SKIP_DIRS = {".git", ".github", "data", "assets", "tests", "node_modules", "__py
 NOINDEX_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', re.I)
 PAGE_TAIL = b"</body></html>\n"
 # The scripts that shorten tables on a phone (build_site.PLAYER_TABLES_TAG on player pages,
-# BOARD_LIST_TAG on the leaderboards): layout, not content.
-LAYOUT_TAGS = (b'<script src="../player-tables.js"></script>\n', b'<script src="board-list.js"></script>\n')
+# ): layout, not content.
+LAYOUT_TAGS = (b'<script src="../player-tables.js"></script>\n',)
 VOLATILE = [re.compile(p, re.S) for p in (
     rb"<style>.*?</style>", rb"\?v=[0-9a-f]{8}", rb'<p class="stamp">.*?</p>', rb'<nav class="nav".*?</nav>',
     rb'<section class="share".*?</section>', rb',"asof":"[^"]*"')]

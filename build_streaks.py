@@ -130,6 +130,15 @@ def load_appearances():
     df["gameId"] = df["gameId"].astype(str)
     df["personId"] = df["personId"].astype(int)
     df["name"] = df["firstName"].astype(str) + " " + df["lastName"].astype(str)
+    # One name per player: the source spells four of them two ways ("Jimmy Butler" and "Jimmy
+    # Butler III", "ga Bitadze"), which gave links to pages that do not exist. The name used in
+    # most of his games wins, a proper one first. His page's address already uses it.
+    two = df.groupby("personId")["name"].transform("nunique") > 1
+    if two.any():
+        n = df[two].groupby(["personId", "name"]).size().reset_index(name="games")
+        n["proper"] = n["name"].str[0].str.isupper()
+        n = n.sort_values(["personId", "proper", "games"]).drop_duplicates("personId", keep="last")
+        df.loc[two, "name"] = df.loc[two, "personId"].map(n.set_index("personId")["name"])
 
     # team_disp: CITY as recorded at the time (so Seattle-era games say "Seattle",
     # not "Oklahoma City"), with the two Los Angeles clubs disambiguated by nickname.

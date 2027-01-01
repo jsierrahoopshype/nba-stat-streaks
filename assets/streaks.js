@@ -46,10 +46,14 @@
   }
 
   // ---- copy and share pictures ----
+  // The site's own share counter (a number per network and day, nothing about the reader).
+  function count(net) { try { navigator.sendBeacon('/api/share-click', JSON.stringify({ page: 'streaks', net: net })); } catch (e) {} }
+  $$('.socs a').forEach(function (a) { a.addEventListener('click', function () { count(a.className.replace('soc ', '')); }); });
   function said(b, t) { var was = b.dataset.was || (b.dataset.was = b.textContent); b.textContent = t; setTimeout(function () { b.textContent = was; }, 2000); }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.copy) {
+      count('copy');
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.dataset.copy).then(function () { said(b, 'Copied'); }, function () { said(b, 'Could not copy'); });
       else said(b, 'Could not copy');
     } else if (b.dataset.follow) toggleFollow(b);

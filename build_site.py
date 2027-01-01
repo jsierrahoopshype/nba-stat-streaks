@@ -673,7 +673,8 @@ def build_player_page(pid, ctx):
 
     hl = (f"longest streak of {headline['len']} {headline['label']} in a row"
           if headline else "career consecutive-game streaks and feats")
-    title = f"{name} NBA Streaks: Consecutive Games Stats and Career Feats | HoopsMatic"
+    yrs = ctx["years"].get(pid, "")          # only for two players with the same name
+    title = f"{name}{yrs} NBA Streaks: Consecutive Games Stats and Career Feats | HoopsMatic"
     desc = (f"{name}'s NBA consecutive-game streaks and career feats — {hl}. "
             f"Regular season, playoffs and combined, with all-time ranks.")
 
@@ -766,6 +767,9 @@ def load_active_runs(data_through):
 def main():
     os.makedirs(PLAYERS_DIR, exist_ok=True)
     ctx = build_all()
+    who = ctx["df"].groupby("personId").agg(name=("name", "first"), a=("season", "min"), b=("season", "max"))
+    same = who[who["name"].duplicated(keep=False)]
+    ctx["years"] = {int(p): f" ({r.a}-{(r.b + 1) % 100:02d})" for p, r in same.iterrows()}
     ctx["active_runs"] = load_active_runs(ctx["df"]["gameDate"].max().date().isoformat())
     print(f"  {len(ctx['active_runs'])} active streaks marked on player pages", flush=True)
     players = ctx["players"]

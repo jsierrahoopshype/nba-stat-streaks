@@ -125,3 +125,6 @@ table.board tbody td{padding:7px 10px;border-top:1px solid var(--soft)}.col-stre
  .table-card .col-date{font-family:inherit;font-size:.875rem}.vs{grid-template-columns:1fr}
  table.board .col-team{font-size:.875rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* "Trade him?" (added by the site on current players) is a quiet link here: Follow and Compare come first */
+.wrap a.hm-trade-him{background:none!important;color:var(--dim)!important;border:0!important;padding:2px 0!important;text-decoration:underline!important;font-weight:500!important}
+#log td:nth-child(7){white-space:normal}

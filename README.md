@@ -17,6 +17,48 @@ The previous pipeline (nba-editorial-bots season file, `.github/workflows/nightl
 
 The local `streaks-update-and-publish.bat` still uses the previous source.
 
+## Today, records and run pages
+
+`build_daily.py` (step 7 of `nightly_build.py`) writes everything a reader sees first, from one reading of the box scores:
+
+| File | What it does |
+|---|---|
+| `streak_core.py` | What a run is: marks, scopes, missing stats, ids, ranks. Every other file asks this one |
+| `slates.py` | What a night changed and what the next one can change, as of any date; the order stories are picked in |
+| `words.py` | Sentences. Templates only |
+| `daily_site.py`, `build_daily.py` | The pages |
+| `look.py`, `assets/` | The Market Value look, share block, scripts. No outside scripts |
+| `scripts/check_site.py` | Runs before the commit: broken links, titles, canonicals, sitemap, one night on all pages. If it fails, nothing is published and the site stays as it was |
+
+- **Schedule**: `nba-alt-standings/data/schedule_<season>.json` (official game ids and tip times). **Injuries**: the HoopsMatic injury feed, then the copy in `nba-watch-guide`. **Photos**: the list of files in `nba-headshots`. Each keeps its last good copy in `data/`.
+- **Run addresses** (`runs/<player>-<id>-<mark>-<first game id>.html`) never change and are never deleted: `data/run-ids.json` remembers every one. If a stat correction moves the start of a run, the old address sends the reader to the player.
+- **Nights** (`nights/<date>.html`): the last seven are rebuilt each time, so corrections reach them. Older ones stay as they were.
+- **Questions** ("Will it continue?"): `data/picks.json`. Settled from final box scores and again every night for 30 days. Turn the module off with `"picks": false` in `config/features.json`.
+- **Readers' picks and follows** stay in the browser (`hm-streaks-v1`).
+- **Pinning a story by hand** is not supported yet.
+
+Preview for another day: `NBA_STREAKS_DATA=data/build python build_daily.py --no-network --today 2027-01-01` after a build.
+
+Tests: `python -m unittest discover tests`, then, with a build in place, `python scripts/check_site.py` and `python tests/e2e_streaks.py` (Playwright).
+
+### Publish and roll back
+
+- **Publish**: merge, then Actions > *Nightly streak update (Ball Don't Lie)* > Run workflow. Merging alone changes nothing on the site. About 10 minutes later the pages are live; hoopsmatic.com keeps each page for up to 5 more.
+- **Roll back**: revert the merge commit on GitHub, then run the same workflow. New pages (`runs/`, `nights/`, record pages) stay as files nobody links to and can be deleted later.
+
+### Addresses
+
+| Address | Before | Now |
+|---|---|---|
+| `/streaks-droughts` | 10+ points table, other tables without an address | Today |
+| `records.html` | none | All records; the old tables are one tap from here |
+| `30-point-games.html` and 27 more | none | One page per streak mark, `?scope=playoffs` or `combined`, `?one=1`, `?all=1` |
+| `30-point-games-playoffs.html` and 9 more | none | Playoff pages |
+| `games-under-10-points.html` and 18 more | inside `droughts.html`, no address | One page per drought mark |
+| `active-streaks.html`, `droughts.html`, `feats.html`, `on-a-run.html`, `teams.html`, `players/`, `teams/` | same | Same address, new page |
+| `lastgame.html` and the old city pages in `teams/` | redirects | Same redirects |
+| `runs/`, `nights/`, `compare.html`, `following.html`, `how-it-works.html`, `editors.html` | none | New. Google is offered the top-10 runs and How it works; the rest carry noindex |
+
 ## Box-score export for BoxScoreLab
 
 Each nightly run, right after the Ball Don't Lie pull and its key guard, `scripts/export_nba_boxscores.py` writes the 2026-27 regular season in the row format of [aderoa/nba-boxscores](https://github.com/aderoa/nba-boxscores) for Alberto's BoxScoreLab games (73-9, Beat the 1992 Dream Team, Daily Dream Team). Same layout as that repo (`data/<season end year>/`), NBA.com game and person ids from the same maps Stat Streaks uses, names spelled as nba-boxscores already spells them (`data/bdl/nba-boxscores-names.json`), NBA Cup Championship, play-in and playoffs left out:

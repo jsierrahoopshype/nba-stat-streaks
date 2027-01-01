@@ -247,7 +247,7 @@ class Site:
         if s["event"] == "snapped":
             h = f"{W.own(n)} run of {W.noun(m, s['length'])} is over"
             t = f"{who} finished with {W.value(m, g)} against {opp} on {d}. It was {W.rank_phrase(s['place'], s['scope'])}" + (
-                ", and the longest one still going." if s["was_longest_active"] else ".")
+                ", and the longest active one in the league." if s["was_longest_active"] else ".")
         elif s["event"] == "drought_over":
             b = s["baseline"]
             h = f"{n} gets {W.reach(m)} for the first time in {s['length'] + 1} games"
@@ -257,7 +257,9 @@ class Site:
             h = f"{W.own(n)} first career {MARK[m].title[:-1]}"
             t = f"{who} had {g['pts']} points, {g['reb']} rebounds and {g['ast']} assists against {opp} on {d}, in career game No. {s['career_games']:,}."
         else:
-            h = f"{n} has {W.noun(m, s['length'])}"
+            k, team = s["kind"], W.nick(s["team"])
+            h = {"sets_record": f"{n} sets the NBA record: ", "own_record": f"{n} breaks his own NBA record: ", "ties_record": f"{n} ties the NBA record: ",
+                 "extends_record": f"{n} extends his NBA record: ", "sets_franchise": f"{n} sets a {team} record: ", "ties_franchise": f"{n} ties the {team} record: "}.get(k, f"{n} has ") + W.noun(m, s["length"])
             t = f"{who} had {W.value(m, g)} against {opp} on {d}. " + self.stake(s, night, pre)
         return h, t, [(url, "See every game"), (self.cat(m, s["scope"]), "All-time list")] if url else [(self.cat(m), "All-time list")]
 
@@ -775,7 +777,9 @@ class Site:
         addr = f"runs/{rid}.html" + (f"?on={self.through}" if open_ else "")
         card = {"name": name, "face": self.look.hs.get(pid, ""), "big": f"{n:,}", "label": "straight " + m.title, "line": W.cap(W.rank_phrase(place, scope)) if rank <= 1000 else W.SCOPE_NAME[scope], "day": "Through " + W.date(self.through) if open_ else W.era_teams(days[0], days[-1])}
         scw = {REG: "", PO: " in the playoffs", ALL: ", playoffs included"}[scope]
-        title = f"{name}: {W.noun(mid, n)}{scw}, {W.era_teams(days[0], days[-1])} | HoopsMatic"
+        when_t = W.era_teams(days[0], days[-1])
+        twin = [j for j in np.flatnonzero((r["pid"] == pid) & (r["length"] == n)) if j != i and W.era_teams(log.date[r["first"][j]], log.date[r["last"][j]]) == when_t]
+        title = f"{name}: {W.noun(mid, n)}{scw}, {'from ' + W.date(days[0]) if twin else when_t} | HoopsMatic"
         d = f"{said}, {when}. " + (f"Ended by {end_txt}. " if end_txt else "Still going. " if open_ else "") + "Every game with minutes, line and result."
         return self.look.page(f"runs/{rid}.html", title, d, body, "records" if m.kind == "streak" else "droughts", crumbs,
                               noindex=not (rank <= 10 and mid in INDEXED and m.kind == "streak" and scope != ALL), share=(stat, addr), card=card)

@@ -18,7 +18,7 @@ from streak_core import MARK, PO, REG
 
 TIERS = {1: "NBA record set, tied, or within one game", 2: "moved in the all-time top 10",
          3: "historically long run ended", 4: "franchise record set or tied", 5: "career-long run in the all-time top 100, or a career first",
-         6: "drought ended", 7: "career-long run"}
+         6: "unusual drought ended, or the league's longest active run of its kind", 7: "career-long run"}
 # Runs worth a word at all, before ranking. Marks that most regulars meet need more games.
 MIN_LEN = {"pts10": 20, "pts20": 8, "pts25": 5, "pts30": 3, "pts40": 2, "pts50": 2, "reb10": 8, "reb15": 3, "reb20": 2,
            "ast5": 10, "ast10": 4, "ast15": 2, "stl1": 15, "stl2": 6, "stl3": 3, "blk1": 15, "blk2": 6, "blk3": 4,
@@ -274,7 +274,7 @@ def assess(night, run, length):
         out["tier"], out["kind"] = 1, "one_from_record"
     elif p["rank"] <= 10 and (was is None or was["rank"] > p["rank"] or p["tied"]):
         out["tier"], out["kind"] = 2, "top10"
-    elif fr and fr["rank"] == 1 and fr["of"] > 20 and length >= MIN_LEN[m]:
+    elif fr and fr["rank"] == 1 and fr["of"] > 20 and length >= max(3, MIN_LEN[m]):
         prev = night.place(m, sc, length - 1, gid, pid, run["team"])
         out["kind"] = "ties_franchise" if fr["tied"] else "extends_franchise" if prev["rank"] == 1 and not prev["tied"] else "sets_franchise"
         out["tier"] = 4 if out["kind"] != "extends_franchise" else 7
@@ -308,7 +308,7 @@ def events(night, attempts=None):
                     continue
                 p = night.place(m.id, sc, run["length"], run["first_gid"], run["pid"])
                 lead = not any(log.runs(m.id)["length"][j] > run["length"] for j in night.active(m.id, sc))
-                if p["rank"] > 250 and not (lead and p["rank"] <= 1500):
+                if run["length"] < 3 or p["rank"] > (500 if lead else 250):
                     continue
                 deep = p["rank"] <= (100 if run["length"] >= 5 else 25)
                 run.update(event="snapped", tier=3 if deep else 6 if lead and p["rank"] <= 500 else 7, place=p, was_longest_active=lead,

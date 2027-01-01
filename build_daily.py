@@ -171,6 +171,17 @@ def active_runs(site):
     return site._active
 
 
+def card_line(s):
+    """The sentence under the number on a shared picture: what the run means."""
+    if s["event"] == "first":
+        return "The first of his career"
+    if s.get("kind") in ("sets_franchise", "ties_franchise"):
+        return ("The longest" if s["kind"] == "sets_franchise" else "Ties the longest") + f" in {W.nick(s['team'])} franchise history"
+    if s["event"] == "drought_over":
+        return "Over at last"
+    return W.cap(W.rank_phrase(s["place"], s["scope"]))
+
+
 def index(site, picks):
     L, nights = site.look, site.nights()
     day = next(iter(nights))
@@ -216,30 +227,30 @@ def index(site, picks):
            f'<a href="{"#tonight" if stake else "active-streaks.html"}"><b>{stake}</b>at stake {"tonight" if site.next_day == site.today.isoformat() else "next"}</a>'
            f'<a href="#chasing"><b>{sum(1 for c in S.chasing(site.night, REG, 99) if c["now"]["rank"] <= 25)}</b>in an all-time top 25</a></div>')
     last = (f'<section id="night"><h2 data-slate="{day}" data-day="{W.date(day, False)}">{W.weekday(day)}, {W.date(day)}</h2>'
-            + (f'<div class="side" style="border-top:0">{"".join(site.story_html(s, night) for s in st[3:7])}</div>' if st[3:7] else f'<p class="note">{"Everything that moved is at the top of the page." if st else "No run of note changed."}</p>')
+            + (f'<div class="side" style="border-top:0">{"".join(site.story_html(s, night) for s in st[3:6])}</div>' if st[3:6] else f'<p class="note">{"Everything that moved is at the top of the page." if st else "No run of note changed."}</p>')
             + '<p class="nightlist">' + "".join(f'<a href="nights/{d}.html">{W.date(d, False)}<small>{W.count(len(x), "story", "stories")}</small></a>' for d, x in nights.items()) + '</p></section>')
     games = [(g, r, o) for g, r, o in ton if r]
     tn = ""
     if games:
         gh = sorted(games, key=lambda x: min(S.key_of(c) for c in x[1]))
-        cards = "".join(site.game_html(g, r, o, 2 if not k else 1) for k, (g, r, o) in enumerate(gh[:3]))
-        rest = "".join(site.game_html(g, r, o, 2) for g, r, o in gh[3:])
+        cards = "".join(site.game_html(g, r, o, 2 if not k else 1) for k, (g, r, o) in enumerate(gh[:2]))
+        rest = "".join(site.game_html(g, r, o, 2) for g, r, o in gh[2:])
         outs = "".join(site.game_html(g, [], o) for g, r, o in ton if o and not r)
         tn = (f'<section id="tonight"><h2 data-next="{site.next_day}" data-day="{W.date(site.next_day, False)}">{W.weekday(site.next_day)}, {W.date(site.next_day)}</h2>'
-              f'<div class="games">{cards}</div>' + (f'<details><summary>{W.cap(W.count(len(gh) - 3, "more game"))}</summary><div class="games all">{rest}{outs}</div></details>' if rest else "")
+              f'<div class="games">{cards}</div>' + (f'<details><summary>{W.cap(W.count(len(gh) - 2, "more game"))}</summary><div class="games all">{rest}{outs}</div></details>' if rest else "")
               + f'<p class="note">What each player needs, if he plays. Injury status is the league report as of the date shown. Nothing here is settled until the game is final.</p></section>')
     elif site.next_games:
         tn = section(f"Next games: {W.weekday(site.next_day)}, {W.date(site.next_day)}", '<p class="note">No run of note is at stake on that night.</p>', sid="tonight")
-    dry = drought_rows(site, 4)
+    dry = drought_rows(site, 3)
     hot = saved("on-a-run.json", {}).get("players") or saved("on-a-run.json", {}).get("cards") or []
-    hot = sorted(hot, key=lambda c: (not c.get("new"), -c["gap_points"]))[:4]
+    hot = sorted(hot, key=lambda c: (not c.get("new"), -c["gap_points"]))[:3]
     hot_html = "".join(f'<li>{L.face(c["player_id"], 40)}<span class="who"><span class="nm">{L.player(c["player_id"])}</span><span class="sub">{esc(c["label"])} in {c["hit_rates"]["l10"]["hits"]} of his last 10. Before: {c["baseline"]["hits"]} of {c["baseline"]["games"]}</span></span><span class="v num">{c["streak"]}<small>straight</small></span></li>' for c in hot)
     feats = latest_feats(site)
     flog = site.logs[REG]
     fresh = sorted({(flog.date[i], k, i) for k in ("td", "p50", "p40", "f5x5", "r20", "a20") for i in feats[k][1][:3] if flog.date[i] >= (site.today - datetime.timedelta(days=7)).isoformat()}, reverse=True)
     seen, fl = set(), ""
     for d, k, i in fresh:
-        if i not in seen and len(seen) < 4:
+        if i not in seen and len(seen) < 3:
             seen.add(i)
             fl += feat_line(site, flog, i)
     cold = f'<ol class="r">{"".join(drought_li(site, s) for s in dry)}</ol>' if dry else ""
@@ -256,7 +267,7 @@ def index(site, picks):
     h0 = site.story(lead, night)[0] if lead else f"{chase[0]['name']} has {W.noun(chase[0]['mark'], chase[0]['length'])}"
     c = lead or chase[0]
     card = {"name": c["name"], "face": L.hs.get(c["pid"], ""), "big": f"{c['length']:,}", "label": "straight " + MARK[c["mark"]].title if c["event"] != "first" else MARK[c["mark"]].title[:-1],
-            "line": h0, "day": W.date(day)} if lead else None
+            "line": card_line(c), "day": W.date(day)} if lead else None
     share = (f"{W.date(day)}: {h0}.", f"nights/{day}.html")
     desc = f"Which NBA streaks ended, which grew and what is at stake next, with every game behind them. {h0}. Games through {W.date(site.through)}."
     write("index.html", L.page("index.html", "NBA Streaks and Droughts Today | HoopsMatic", desc, body, "", share=share, card=card))
