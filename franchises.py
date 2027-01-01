@@ -166,8 +166,10 @@ def city_label(name):
     return name[:-len(" Trail Blazers")] if name.endswith(" Trail Blazers") else name.rsplit(" ", 1)[0]
 
 
-# the 30 modern franchises (all currently active)
-FRANCHISES = sorted(set(CLEAN_MAP.values()))
+# the 30 modern franchises: every code still in use. Not from CLEAN_MAP, which leaves out the cities
+# that had two clubs (on Jan. 1, 2027 that dropped the Bulls, the Bucks and the Pelicans).
+FRANCHISES = sorted({f for rows in CODES.values() for a, b, n, f in rows if b == 2100})
+assert len(FRANCHISES) == 30, FRANCHISES
 
 
 def team_slug(t):

@@ -1,5 +1,6 @@
 """The run engine and the nightly stories, on made-up games (no network, no history file).
 python -m unittest discover tests"""
+import re
 import datetime
 import json
 import os
@@ -385,6 +386,21 @@ class Published(unittest.TestCase):
             for line in f:
                 g = json.loads(line)
                 self.assertEqual((tot[(g["gameId"], g["home"])], tot[(g["gameId"], g["away"])]), (g["homeScore"], g["awayScore"]), g["gameId"])
+
+
+class Thirty(unittest.TestCase):
+    def test_every_team_has_its_page_and_its_place_in_the_menus(self):
+        import franchises as FR
+        self.assertEqual(len(FR.FRANCHISES), 30)
+        base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        read = lambda f: open(os.path.join(base, f), encoding="utf-8").read()
+        teams, finder = read("teams.html"), read("finder.html")
+        day = re.search(r"Games through <b>([^<]+)</b>", teams).group(1)
+        for t in FR.FRANCHISES:
+            s = FR.team_slug(t)
+            self.assertIn(f'href="teams/{s}.html"', teams)
+            self.assertEqual(finder.count(f'<option value="{s}"'), 2, t)
+            self.assertIn(day, read(f"teams/{s}.html"), t)      # not left behind by the last update
 
 
 class Out(unittest.TestCase):
