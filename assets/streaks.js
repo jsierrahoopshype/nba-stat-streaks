@@ -444,6 +444,8 @@
     var run3 = function (p) {
       var n = KEYS.filter(function (k) { return p.get(k) && k !== 'games'; }).length + nums.filter(function (i) { return i.value !== '' && i.closest('details'); }).length;
       $('#f-say').textContent = optText('games') + (n ? ', ' + n + ' more' : '');
+      var on = p.toString() ? (p.get('c') || '').split(',').filter(Boolean).length + KEYS.filter(function (k) { return p.get(k); }).length + tg.filter(function (b) { return p.get(b.dataset.t); }).length : 0;
+      $('#f-open').textContent = on ? 'Filters (' + on + ')' : 'Filters';
       var me = ++last, c = (p.get('c') || '').split(',').filter(Boolean);
       if (!c.length || c.length > 3) { say(c.length ? 'Three marks at most' : 'Type a mark to start', c.length ? 'Take one away.' : 'For example, 50 under Points.', c.length ? p : null); found.replaceChildren(); return; }
       found.classList.add('wait');
@@ -474,10 +476,34 @@
     var show = function () { if (fh.getBoundingClientRect().top > innerHeight * 0.6) fh.scrollIntoView({ block: 'start' }); };
     tg.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); start(ask()); }); });
     ff.addEventListener('change', function () { if (ff.checkValidity()) start(ask()); });
-    ff.addEventListener('submit', function (e) { e.preventDefault(); start(ask()); show(); });
+    ff.addEventListener('submit', function (e) { e.preventDefault(); start(ask()); panel(false, true); show(); });
     $('#f-clear').addEventListener('click', function () { start(new URLSearchParams()); ff.ge_pts.focus(); });
     $('#try').addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); start(new URLSearchParams(a.search)); $('.finder').scrollIntoView({ block: 'start' }); } });
-    if (matchMedia('(min-width:901px)').matches) $('#f-more').open = true;
+    // On a phone the filters are a panel over the page, shown and hidden (same as the Salary Finder).
+    var phone = matchMedia('(max-width:900px)'), fo = $('#f-open'), back = $('#f-back'), isOpen = function () { return ff.classList.contains('open'); };
+    // It hangs from the section row: #hm-sh on hoopsmatic.com (the site puts it in place of ours), nav.nav anywhere else.
+    var under = function () { var n = $('#hm-sh') || $('nav.nav'), h = (n ? Math.max(0, n.getBoundingClientRect().bottom) : 0) + 'px'; ff.style.setProperty('--top', h); back.style.setProperty('--top', h); };
+    addEventListener('scroll', function () { if (isOpen()) under(); }, { passive: true });
+    var panel = function (on, focus) {
+      if (on === isOpen() || (on && !phone.matches)) return;
+      if (on) { under(); ff.setAttribute('role', 'dialog'); ff.setAttribute('aria-modal', 'true'); ff.setAttribute('aria-labelledby', 'f-title'); }
+      else ['role', 'aria-modal', 'aria-labelledby'].forEach(function (k) { ff.removeAttribute(k); });
+      ff.classList.toggle('open', on); fo.setAttribute('aria-expanded', on);
+      if (focus) (on ? $('#f-close') : fo).focus({ preventScroll: true });
+    };
+    fo.addEventListener('click', function () { panel(true, true); });
+    $('#f-close').addEventListener('click', function () { panel(false, true); });
+    back.addEventListener('click', function () { panel(false, true); });
+    back.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+    phone.addEventListener('change', function () { if (!phone.matches) panel(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); panel(false, true); return; }
+      if (e.key !== 'Tab') return;
+      var all = $$('button,input,select,summary', ff).filter(function (x) { return x.offsetParent; }), a = document.activeElement, end = e.shiftKey ? all[0] : all[all.length - 1];
+      if (a === end || !ff.contains(a)) { e.preventDefault(); (e.shiftKey ? all[all.length - 1] : all[0]).focus(); }
+    });
     addEventListener('popstate', go); go();
+    if (!new URLSearchParams(location.search).get('c')) panel(true);
   }
 })();

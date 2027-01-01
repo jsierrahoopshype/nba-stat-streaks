@@ -557,24 +557,25 @@ TRY = [("50 points", "c=pts.ge.50"), ("35 points and 10 assists", "c=pts.ge.35,a
 
 
 def finder(site):
-    """Filters beside the answer on a desktop, above it on a phone (like the Salary Finder). The form
+    """Like the Salary Finder: a column beside the answer on a desktop; on a phone a panel from the left
+    that a Filters button shows and hides, open on arrival unless the address brings a question. The form
     opens filled in with 30 points, so the page starts with an answer. Every change asks again."""
     opt = lambda rows: "".join(f'<option value="{v}">{esc(t)}</option>' for v, t in rows)
     box = lambda op, k, t, v="": f'<label>{t}<input name="{op}_{k}" type="number" inputmode="numeric" min="0" max="120" placeholder="Any" value="{v}"></label>'
     clubs = [(team_slug(t), t) for t in FRANCHISES]
     years = [(str(y), C.season_label(y)) for y in range(site.h.season, 1945, -1)]
-    form = ('<form id="finder"><div class="fh"><h2>Games with at least</h2><button type="button" id="f-clear">Clear all</button></div>'
+    form = ('<form id="finder"><div class="fh"><h2 id="f-title">Games with at least</h2><button type="button" id="f-clear">Clear all</button><button type="button" id="f-close" aria-label="Close filters"><span aria-hidden="true">×</span></button></div>'
             f'<div class="marks">{"".join(box("ge", k, t, 30 if k == "pts" else "") for k, t in FIND)}</div>'
-            '<details id="f-more"><summary>More filters<small id="f-say">Regular season</small></summary>'
+            '<details id="f-more" open><summary>More filters<small id="f-say">Regular season</small></summary>'
             '<div class="filters"><label class="all">Games<select name="games"><option value="rs">Regular season</option><option value="po">Playoffs</option><option value="all">Both together</option></select></label>'
             '<label class="all">Where<select name="where"><option value="">Home and away</option><option value="home">Home only</option><option value="away">Away only</option></select></label>'
             f'<label>Playing for<select name="team"><option value="">Any team</option>{opt(clubs)}</select></label><label>Against<select name="opp"><option value="">Any team</option>{opt(clubs)}</select></label>'
             f'<label>From<select name="from"><option value="">The start</option>{opt(years)}</select></label><label>To<select name="to"><option value="">Now</option>{opt(years)}</select></label>'
             f'{"".join(box("ge", k, t) for k, t in FIND_MORE)}</div>'
             f'<h3>And at most</h3><div class="marks">{"".join(box("le", k, t) for k, t in FIND)}</div></details>'
-            '<p class="tog"><button type="button" data-t="one" aria-pressed="false">One per player</button><button type="button" data-t="open" aria-pressed="false">Still going</button><button class="go" type="submit">Find</button></p></form>')
+            '<p class="tog"><button type="button" data-t="one" aria-pressed="false">One per player</button><button type="button" data-t="open" aria-pressed="false">Still going</button></p><p class="fgo"><button class="go" type="submit">Show results</button></p></form><div id="f-back"></div>')
     body = (f'<h1>NBA streak finder</h1><p class="sum">Type a mark for the longest runs since 1946-47.</p><p class="stamp">{site.coverage()}</p>'
-            f'<div class="finder">{form}<div class="ans"><div id="f-head" aria-live="polite"><h2>The longest runs</h2></div><!--bar--><div id="found"></div></div></div>'
+            f'<div class="finder">{form}<div class="ans"><p class="fbar"><button type="button" id="f-open" aria-expanded="false" aria-controls="finder">Filters</button></p><div id="f-head" aria-live="polite"><h2>The longest runs</h2></div><!--bar--><div id="found"></div></div></div>'
             '<noscript><p class="sum">The finder needs JavaScript. The most asked marks have their own pages: <a href="records.html">all records</a>.</p></noscript>'
             + section("Try one of these", f'<p class="chips" id="try">{"".join(f"<a href={chr(34)}?{esc(q)}{chr(34)} rel={chr(34)}nofollow{chr(34)}>{esc(t)}</a>" for t, q in TRY)}</p>')
             + section("Marks with their own page", f'<p class="chips">{"".join(f"<a href={chr(34)}{site.cat(k)}{chr(34)}>{esc(W.cap(MARK[k].title))}</a>" for k in ("pts30", "pts20", "reb10", "ast10", "tpm1", "dd") if k in MARK)}<a href="records.html">All records</a><a href="active-streaks.html">Active streaks</a></p>')
