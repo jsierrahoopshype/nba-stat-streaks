@@ -85,7 +85,7 @@
      "game_id": "22600363",
      "opponent": "Phoenix Suns",
      "value": 18,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -93,7 +93,7 @@
      "game_id": "22600383",
      "opponent": "Denver Nuggets",
      "value": 19,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -117,7 +117,7 @@
      "game_id": "22600423",
      "opponent": "Detroit Pistons",
      "value": 11,
-     "minutes": 26,
+     "minutes": 25,
      "cleared": true
     },
     {
@@ -125,7 +125,7 @@
      "game_id": "22600439",
      "opponent": "Charlotte Hornets",
      "value": 12,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -133,7 +133,7 @@
      "game_id": "22600453",
      "opponent": "San Antonio Spurs",
      "value": 13,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -149,7 +149,7 @@
      "game_id": "22600478",
      "opponent": "Milwaukee Bucks",
      "value": 12,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     }
    ],
@@ -185,7 +185,7 @@
    "gap_points": 63,
    "streak": 10,
    "season_average": 9.4,
-   "pre_stretch_average": 6.9,
+   "pre_stretch_average": 7.2,
    "note": "Flemings has reached 10 points in 10 of his last 10 games. Earlier this season, that happened in 37% of his games."
   },
   {
@@ -206,7 +206,7 @@
      "game_id": "22600341",
      "opponent": "Memphis Grizzlies",
      "value": 14,
-     "minutes": 25,
+     "minutes": 24,
      "cleared": false
     },
     {
@@ -214,7 +214,7 @@
      "game_id": "22600360",
      "opponent": "Dallas Mavericks",
      "value": 21,
-     "minutes": 25,
+     "minutes": 24,
      "cleared": true
     },
     {
@@ -230,7 +230,7 @@
      "game_id": "22600392",
      "opponent": "Phoenix Suns",
      "value": 16,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -246,7 +246,7 @@
      "game_id": "22600417",
      "opponent": "San Antonio Spurs",
      "value": 18,
-     "minutes": 33,
+     "minutes": 32,
      "cleared": true
     },
     {
@@ -314,7 +314,7 @@
    "gap_points": 60,
    "streak": 5,
    "season_average": 13.2,
-   "pre_stretch_average": 11.9,
+   "pre_stretch_average": 12.1,
    "note": "8 of the last 10 at 15 or more points, up from 5 of 25 earlier this season."
   },
   {
@@ -335,7 +335,7 @@
      "game_id": "22600342",
      "opponent": "Charlotte Hornets",
      "value": 3,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -343,7 +343,7 @@
      "game_id": "22600358",
      "opponent": "Boston Celtics",
      "value": 2,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -359,7 +359,7 @@
      "game_id": "22600386",
      "opponent": "New York Knicks",
      "value": 2,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -375,7 +375,7 @@
      "game_id": "22600420",
      "opponent": "Toronto Raptors",
      "value": 2,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -383,7 +383,7 @@
      "game_id": "22600425",
      "opponent": "Cleveland Cavaliers",
      "value": 3,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -391,7 +391,7 @@
      "game_id": "22600438",
      "opponent": "Portland Trail Blazers",
      "value": 4,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -464,7 +464,7 @@
      "game_id": "22600342",
      "opponent": "Charlotte Hornets",
      "value": 1,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": false
     },
     {
@@ -472,7 +472,7 @@
      "game_id": "22600358",
      "opponent": "Boston Celtics",
      "value": 3,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -488,7 +488,7 @@
      "game_id": "22600386",
      "opponent": "New York Knicks",
      "value": 3,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -504,7 +504,7 @@
      "game_id": "22600420",
      "opponent": "Toronto Raptors",
      "value": 2,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -512,7 +512,7 @@
      "game_id": "22600425",
      "opponent": "Cleveland Cavaliers",
      "value": 3,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -520,7 +520,7 @@
      "game_id": "22600438",
      "opponent": "Portland Trail Blazers",
      "value": 4,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -601,7 +601,7 @@
      "game_id": "22600320",
      "opponent": "Memphis Grizzlies",
      "value": 2,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -609,7 +609,7 @@
      "game_id": "22601202",
      "opponent": "Atlanta Hawks",
      "value": 5,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -617,7 +617,7 @@
      "game_id": "22601227",
      "opponent": "Detroit Pistons",
      "value": 1,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": false
     },
     {
@@ -641,7 +641,7 @@
      "game_id": "22600382",
      "opponent": "Dallas Mavericks",
      "value": 3,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -649,7 +649,7 @@
      "game_id": "22600410",
      "opponent": "Charlotte Hornets",
      "value": 5,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -730,7 +730,7 @@
      "game_id": "22600370",
      "opponent": "Detroit Pistons",
      "value": 40,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -746,7 +746,7 @@
      "game_id": "22600402",
      "opponent": "Memphis Grizzlies",
      "value": 35,
-     "minutes": 39,
+     "minutes": 38,
      "cleared": true
     },
     {
@@ -762,7 +762,7 @@
      "game_id": "22600434",
      "opponent": "Indiana Pacers",
      "value": 26,
-     "minutes": 28,
+     "minutes": 27,
      "cleared": false
     },
     {
@@ -770,7 +770,7 @@
      "game_id": "22600444",
      "opponent": "Dallas Mavericks",
      "value": 31,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -778,7 +778,7 @@
      "game_id": "22600460",
      "opponent": "Golden State Warriors",
      "value": 32,
-     "minutes": 39,
+     "minutes": 38,
      "cleared": true
     },
     {
@@ -786,7 +786,7 @@
      "game_id": "22600474",
      "opponent": "Philadelphia 76ers",
      "value": 36,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -794,7 +794,7 @@
      "game_id": "22600485",
      "opponent": "New York Knicks",
      "value": 37,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": true
     }
    ],
@@ -851,7 +851,7 @@
      "game_id": "22600350",
      "opponent": "Toronto Raptors",
      "value": 17,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -891,7 +891,7 @@
      "game_id": "22600433",
      "opponent": "New Orleans Pelicans",
      "value": 22,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -907,7 +907,7 @@
      "game_id": "22600446",
      "opponent": "Houston Rockets",
      "value": 29,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -915,7 +915,7 @@
      "game_id": "22600467",
      "opponent": "Milwaukee Bucks",
      "value": 16,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -923,7 +923,7 @@
      "game_id": "22600484",
      "opponent": "Miami Heat",
      "value": 24,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     }
    ],
@@ -1109,7 +1109,7 @@
      "game_id": "22600316",
      "opponent": "Dallas Mavericks",
      "value": 17,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -1133,7 +1133,7 @@
      "game_id": "22601229",
      "opponent": "Atlanta Hawks",
      "value": 20,
-     "minutes": 33,
+     "minutes": 32,
      "cleared": true
     },
     {
@@ -1141,7 +1141,7 @@
      "game_id": "22600387",
      "opponent": "Utah Jazz",
      "value": 16,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -1149,7 +1149,7 @@
      "game_id": "22600407",
      "opponent": "Detroit Pistons",
      "value": 12,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": false
     },
     {
@@ -1165,7 +1165,7 @@
      "game_id": "22600011",
      "opponent": "Miami Heat",
      "value": 19,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -1246,7 +1246,7 @@
      "game_id": "22600363",
      "opponent": "Phoenix Suns",
      "value": 6,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -1254,7 +1254,7 @@
      "game_id": "22600383",
      "opponent": "Denver Nuggets",
      "value": 3,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": false
     },
     {
@@ -1278,7 +1278,7 @@
      "game_id": "22600423",
      "opponent": "Detroit Pistons",
      "value": 5,
-     "minutes": 26,
+     "minutes": 25,
      "cleared": true
     },
     {
@@ -1286,7 +1286,7 @@
      "game_id": "22600439",
      "opponent": "Charlotte Hornets",
      "value": 8,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -1294,7 +1294,7 @@
      "game_id": "22600453",
      "opponent": "San Antonio Spurs",
      "value": 5,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -1310,7 +1310,7 @@
      "game_id": "22600478",
      "opponent": "Milwaukee Bucks",
      "value": 7,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     }
    ],
@@ -1346,7 +1346,7 @@
    "gap_points": 48,
    "streak": 7,
    "season_average": 5.3,
-   "pre_stretch_average": 4.4,
+   "pre_stretch_average": 4.5,
    "note": "Since Dec 12 he has 9 games with 5 or more assists in 10 tries."
   },
   {
@@ -1367,7 +1367,7 @@
      "game_id": "22600350",
      "opponent": "Toronto Raptors",
      "value": 4,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -1407,7 +1407,7 @@
      "game_id": "22600433",
      "opponent": "New Orleans Pelicans",
      "value": 4,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -1423,7 +1423,7 @@
      "game_id": "22600446",
      "opponent": "Houston Rockets",
      "value": 5,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -1431,7 +1431,7 @@
      "game_id": "22600467",
      "opponent": "Milwaukee Bucks",
      "value": 3,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -1439,7 +1439,7 @@
      "game_id": "22600484",
      "opponent": "Miami Heat",
      "value": 6,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     }
    ],
@@ -1496,7 +1496,7 @@
      "game_id": "22600344",
      "opponent": "Golden State Warriors",
      "value": 0,
-     "minutes": 28,
+     "minutes": 27,
      "cleared": false
     },
     {
@@ -1512,7 +1512,7 @@
      "game_id": "22600372",
      "opponent": "Orlando Magic",
      "value": 4,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -1520,7 +1520,7 @@
      "game_id": "22600389",
      "opponent": "Detroit Pistons",
      "value": 2,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -1528,7 +1528,7 @@
      "game_id": "22600403",
      "opponent": "Utah Jazz",
      "value": 2,
-     "minutes": 22,
+     "minutes": 21,
      "cleared": true
     },
     {
@@ -1552,7 +1552,7 @@
      "game_id": "22600447",
      "opponent": "Washington Wizards",
      "value": 2,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -1560,7 +1560,7 @@
      "game_id": "22600459",
      "opponent": "Boston Celtics",
      "value": 5,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -1568,7 +1568,7 @@
      "game_id": "22600479",
      "opponent": "LA Clippers",
      "value": 2,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     }
    ],
@@ -1649,7 +1649,7 @@
      "game_id": "22600393",
      "opponent": "Los Angeles Lakers",
      "value": 13,
-     "minutes": 40,
+     "minutes": 39,
      "cleared": true
     },
     {
@@ -1657,7 +1657,7 @@
      "game_id": "22600415",
      "opponent": "Phoenix Suns",
      "value": 13,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -1665,7 +1665,7 @@
      "game_id": "22600432",
      "opponent": "Milwaukee Bucks",
      "value": 23,
-     "minutes": 40,
+     "minutes": 39,
      "cleared": true
     },
     {
@@ -1673,7 +1673,7 @@
      "game_id": "22600013",
      "opponent": "Oklahoma City Thunder",
      "value": 10,
-     "minutes": 33,
+     "minutes": 32,
      "cleared": true
     },
     {
@@ -1681,7 +1681,7 @@
      "game_id": "22600455",
      "opponent": "Golden State Warriors",
      "value": 17,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -1689,7 +1689,7 @@
      "game_id": "22600461",
      "opponent": "Denver Nuggets",
      "value": 17,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -1754,7 +1754,7 @@
      "game_id": "22601224",
      "opponent": "Los Angeles Lakers",
      "value": 13,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -1778,7 +1778,7 @@
      "game_id": "22600375",
      "opponent": "Chicago Bulls",
      "value": 2,
-     "minutes": 28,
+     "minutes": 27,
      "cleared": false
     },
     {
@@ -1786,7 +1786,7 @@
      "game_id": "22600387",
      "opponent": "Boston Celtics",
      "value": 5,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": false
     },
     {
@@ -1794,7 +1794,7 @@
      "game_id": "22600403",
      "opponent": "Cleveland Cavaliers",
      "value": 12,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -1802,7 +1802,7 @@
      "game_id": "22600429",
      "opponent": "New York Knicks",
      "value": 17,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": true
     },
     {
@@ -1810,7 +1810,7 @@
      "game_id": "22600440",
      "opponent": "Indiana Pacers",
      "value": 8,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -1826,7 +1826,7 @@
      "game_id": "22600475",
      "opponent": "New York Knicks",
      "value": 11,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": true
     }
    ],
@@ -1883,7 +1883,7 @@
      "game_id": "22600365",
      "opponent": "Los Angeles Lakers",
      "value": 21,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -1891,7 +1891,7 @@
      "game_id": "22600377",
      "opponent": "New York Knicks",
      "value": 18,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -1907,7 +1907,7 @@
      "game_id": "22600406",
      "opponent": "San Antonio Spurs",
      "value": 15,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -1923,7 +1923,7 @@
      "game_id": "22600433",
      "opponent": "Oklahoma City Thunder",
      "value": 19,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -1955,7 +1955,7 @@
      "game_id": "22600483",
      "opponent": "Los Angeles Lakers",
      "value": 24,
-     "minutes": 39,
+     "minutes": 38,
      "cleared": true
     }
    ],
@@ -2028,7 +2028,7 @@
      "game_id": "22600364",
      "opponent": "Minnesota Timberwolves",
      "value": 4,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -2052,7 +2052,7 @@
      "game_id": "22600403",
      "opponent": "Cleveland Cavaliers",
      "value": 3,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -2060,7 +2060,7 @@
      "game_id": "22600429",
      "opponent": "New York Knicks",
      "value": 7,
-     "minutes": 40,
+     "minutes": 39,
      "cleared": true
     },
     {
@@ -2068,7 +2068,7 @@
      "game_id": "22600440",
      "opponent": "Indiana Pacers",
      "value": 3,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": true
     },
     {
@@ -2076,7 +2076,7 @@
      "game_id": "22600451",
      "opponent": "Sacramento Kings",
      "value": 6,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -2286,7 +2286,7 @@
      "game_id": "22600371",
      "opponent": "Golden State Warriors",
      "value": 3,
-     "minutes": 23,
+     "minutes": 22,
      "cleared": true
     },
     {
@@ -2294,7 +2294,7 @@
      "game_id": "22600381",
      "opponent": "Portland Trail Blazers",
      "value": 3,
-     "minutes": 33,
+     "minutes": 32,
      "cleared": true
     },
     {
@@ -2318,7 +2318,7 @@
      "game_id": "22600434",
      "opponent": "Phoenix Suns",
      "value": 3,
-     "minutes": 26,
+     "minutes": 25,
      "cleared": true
     },
     {
@@ -2326,7 +2326,7 @@
      "game_id": "22600440",
      "opponent": "Utah Jazz",
      "value": 4,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -2334,7 +2334,7 @@
      "game_id": "22600464",
      "opponent": "LA Clippers",
      "value": 2,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -2342,7 +2342,7 @@
      "game_id": "22600480",
      "opponent": "Orlando Magic",
      "value": 1,
-     "minutes": 25,
+     "minutes": 24,
      "cleared": false
     }
    ],
@@ -2399,7 +2399,7 @@
      "game_id": "22600345",
      "opponent": "Miami Heat",
      "value": 4,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -2415,7 +2415,7 @@
      "game_id": "22600377",
      "opponent": "New Orleans Pelicans",
      "value": 1,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": false
     },
     {
@@ -2423,7 +2423,7 @@
      "game_id": "22600386",
      "opponent": "Washington Wizards",
      "value": 4,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -2447,7 +2447,7 @@
      "game_id": "22600010",
      "opponent": "San Antonio Spurs",
      "value": 0,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": false
     },
     {
@@ -2455,7 +2455,7 @@
      "game_id": "22600449",
      "opponent": "Brooklyn Nets",
      "value": 3,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -2463,7 +2463,7 @@
      "game_id": "22600475",
      "opponent": "Utah Jazz",
      "value": 2,
-     "minutes": 33,
+     "minutes": 32,
      "cleared": true
     },
     {
@@ -2528,7 +2528,7 @@
      "game_id": "22600349",
      "opponent": "Boston Celtics",
      "value": 4,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -2536,7 +2536,7 @@
      "game_id": "22600356",
      "opponent": "Detroit Pistons",
      "value": 3,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -2552,7 +2552,7 @@
      "game_id": "22600388",
      "opponent": "Orlando Magic",
      "value": 4,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -2560,7 +2560,7 @@
      "game_id": "22600400",
      "opponent": "Washington Wizards",
      "value": 4,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -2568,7 +2568,7 @@
      "game_id": "22600427",
      "opponent": "San Antonio Spurs",
      "value": 2,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": false
     },
     {
@@ -2600,7 +2600,7 @@
      "game_id": "22600482",
      "opponent": "Sacramento Kings",
      "value": 3,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     }
    ],
@@ -2673,7 +2673,7 @@
      "game_id": "22601221",
      "opponent": "Milwaukee Bucks",
      "value": 10,
-     "minutes": 23,
+     "minutes": 22,
      "cleared": true
     },
     {
@@ -2713,7 +2713,7 @@
      "game_id": "22600442",
      "opponent": "Orlando Magic",
      "value": 5,
-     "minutes": 24,
+     "minutes": 23,
      "cleared": false
     },
     {
@@ -2721,7 +2721,7 @@
      "game_id": "22600458",
      "opponent": "New Orleans Pelicans",
      "value": 20,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -2786,7 +2786,7 @@
      "game_id": "22600352",
      "opponent": "Houston Rockets",
      "value": 5,
-     "minutes": 24,
+     "minutes": 23,
      "cleared": true
     },
     {
@@ -2794,7 +2794,7 @@
      "game_id": "22600359",
      "opponent": "Miami Heat",
      "value": 6,
-     "minutes": 25,
+     "minutes": 24,
      "cleared": true
     },
     {
@@ -2818,7 +2818,7 @@
      "game_id": "22600398",
      "opponent": "Dallas Mavericks",
      "value": 4,
-     "minutes": 22,
+     "minutes": 21,
      "cleared": false
     },
     {
@@ -2826,7 +2826,7 @@
      "game_id": "22600414",
      "opponent": "Miami Heat",
      "value": 9,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -2834,7 +2834,7 @@
      "game_id": "22600428",
      "opponent": "Miami Heat",
      "value": 9,
-     "minutes": 20,
+     "minutes": 19,
      "cleared": true
     },
     {
@@ -2850,7 +2850,7 @@
      "game_id": "22600462",
      "opponent": "Atlanta Hawks",
      "value": 10,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -2915,7 +2915,7 @@
      "game_id": "22600344",
      "opponent": "Golden State Warriors",
      "value": 10,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -2939,7 +2939,7 @@
      "game_id": "22600389",
      "opponent": "Detroit Pistons",
      "value": 6,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": false
     },
     {
@@ -2947,7 +2947,7 @@
      "game_id": "22600403",
      "opponent": "Utah Jazz",
      "value": 9,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -2955,7 +2955,7 @@
      "game_id": "22600411",
      "opponent": "New York Knicks",
      "value": 12,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -2987,7 +2987,7 @@
      "game_id": "22600479",
      "opponent": "LA Clippers",
      "value": 10,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     }
    ],
@@ -3084,7 +3084,7 @@
      "game_id": "22600427",
      "opponent": "Brooklyn Nets",
      "value": 7,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -3100,7 +3100,7 @@
      "game_id": "22600453",
      "opponent": "Atlanta Hawks",
      "value": 8,
-     "minutes": 23,
+     "minutes": 22,
      "cleared": true
     },
     {
@@ -3108,7 +3108,7 @@
      "game_id": "22600466",
      "opponent": "Memphis Grizzlies",
      "value": 6,
-     "minutes": 28,
+     "minutes": 27,
      "cleared": true
     },
     {
@@ -3181,7 +3181,7 @@
      "game_id": "22600356",
      "opponent": "Detroit Pistons",
      "value": 8,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -3197,7 +3197,7 @@
      "game_id": "22600388",
      "opponent": "Orlando Magic",
      "value": 13,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": true
     },
     {
@@ -3205,7 +3205,7 @@
      "game_id": "22600400",
      "opponent": "Washington Wizards",
      "value": 5,
-     "minutes": 27,
+     "minutes": 26,
      "cleared": false
     },
     {
@@ -3221,7 +3221,7 @@
      "game_id": "22600441",
      "opponent": "New Orleans Pelicans",
      "value": 8,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -3237,7 +3237,7 @@
      "game_id": "22600468",
      "opponent": "Portland Trail Blazers",
      "value": 9,
-     "minutes": 29,
+     "minutes": 28,
      "cleared": true
     },
     {
@@ -3334,7 +3334,7 @@
      "game_id": "22600405",
      "opponent": "Oklahoma City Thunder",
      "value": 3,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -3342,7 +3342,7 @@
      "game_id": "22600423",
      "opponent": "Detroit Pistons",
      "value": 3,
-     "minutes": 31,
+     "minutes": 30,
      "cleared": true
     },
     {
@@ -3350,7 +3350,7 @@
      "game_id": "22600439",
      "opponent": "Charlotte Hornets",
      "value": 3,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": true
     },
     {
@@ -3366,7 +3366,7 @@
      "game_id": "22600462",
      "opponent": "Chicago Bulls",
      "value": 5,
-     "minutes": 36,
+     "minutes": 35,
      "cleared": true
     },
     {
@@ -3431,7 +3431,7 @@
      "game_id": "22601228",
      "opponent": "Dallas Mavericks",
      "value": 4,
-     "minutes": 32,
+     "minutes": 31,
      "cleared": true
     },
     {
@@ -3455,7 +3455,7 @@
      "game_id": "22600381",
      "opponent": "Indiana Pacers",
      "value": 6,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": true
     },
     {
@@ -3479,7 +3479,7 @@
      "game_id": "22600426",
      "opponent": "Boston Celtics",
      "value": 6,
-     "minutes": 41,
+     "minutes": 40,
      "cleared": true
     },
     {
@@ -3487,7 +3487,7 @@
      "game_id": "22600438",
      "opponent": "Washington Wizards",
      "value": 2,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": false
     },
     {
@@ -3495,7 +3495,7 @@
      "game_id": "22600452",
      "opponent": "Detroit Pistons",
      "value": 6,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": true
     },
     {
@@ -3503,7 +3503,7 @@
      "game_id": "22600468",
      "opponent": "Brooklyn Nets",
      "value": 2,
-     "minutes": 37,
+     "minutes": 36,
      "cleared": false
     }
    ],
@@ -3560,7 +3560,7 @@
      "game_id": "22601224",
      "opponent": "Utah Jazz",
      "value": 1,
-     "minutes": 35,
+     "minutes": 34,
      "cleared": false
     },
     {
@@ -3576,7 +3576,7 @@
      "game_id": "22600380",
      "opponent": "Minnesota Timberwolves",
      "value": 4,
-     "minutes": 34,
+     "minutes": 33,
      "cleared": true
     },
     {
@@ -3584,7 +3584,7 @@
      "game_id": "22600393",
      "opponent": "Minnesota Timberwolves",
      "value": 2,
-     "minutes": 30,
+     "minutes": 29,
      "cleared": true
     },
     {
@@ -3616,7 +3616,7 @@
      "game_id": "22600012",
      "opponent": "Philadelphia 76ers",
      "value": 4,
-     "minutes": 28,
+     "minutes": 27,
      "cleared": true
     },
     {
@@ -3697,7 +3697,7 @@
      "game_id": "22600380",
      "opponent": "Minnesota Timberwolves",
      "value": 4,
-     "minutes": 39,
+     "minutes": 38,
      "cleared": false
     },
     {
@@ -3705,7 +3705,7 @@
      "game_id": "22600393",
      "opponent": "Minnesota Timberwolves",
      "value": 8,
-     "minutes": 38,
+     "minutes": 37,
      "cleared": true
     },
     {
@@ -3760,8 +3760,8 @@
      "date": "2026-12-31",
      "game_id": "22600483",
      "opponent": "New Orleans Pelicans",
-     "value": 7,
-     "minutes": 37,
+     "value": 8,
+     "minutes": 36,
      "cleared": true
     }
    ],
