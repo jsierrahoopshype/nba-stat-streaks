@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 
+import availability as A
 import build_site as BS
 import slates as S
 import streak_core as C
@@ -81,7 +82,7 @@ def load_schedule(season, network):
 
 
 def load_injuries(network, today):
-    """{normalized name: (status, injury, date)}: each player's latest row, this week's only."""
+    """{normalized name: [status, injury, date, how long]}: each player's latest row of the last 45 days."""
     if network:
         for u in INJURY_URLS:
             try:
@@ -93,7 +94,9 @@ def load_injuries(network, today):
                     if r.get("player") and since <= (r.get("date") or "")[:10] <= (today + datetime.timedelta(days=1)).isoformat():
                         k = BS.normname(r["player"])
                         if k not in last or r["date"] >= last[k][2]:
-                            last[k] = [r.get("status") or "", r.get("injury") or "", r["date"][:10]]
+                            was = last.get(k)
+                            long = r.get("eta") or (was[3] if was and was[0] == r.get("status") == "Out" else "")      # a later line can leave it out
+                            last[k] = [r.get("status") or "", r.get("injury") or "", r["date"][:10], long]
                 save("injuries.json", {"players": last})
                 break
             except Exception as e:
@@ -233,6 +236,12 @@ class Site:
 
     def status(self, pid):
         return self.inj.get(BS.normname(self.h.names[pid]))
+
+    def out(self, pid):
+        """Not playing now (availability.py): no place on a "right now" list."""
+        if not hasattr(self, "_missed"):
+            self._missed = A.missed(self.night.log(ALL).df, self.h.season)
+        return A.is_out(self._missed.get(int(pid)), self.status(pid))
 
     # ------------------------------------------------------------------ stories
     def story(self, s, night, pre=""):

@@ -387,5 +387,22 @@ class Published(unittest.TestCase):
                 self.assertEqual((tot[(g["gameId"], g["home"])], tot[(g["gameId"], g["away"])]), (g["homeScore"], g["awayScore"]), g["gameId"])
 
 
+class Out(unittest.TestCase):
+    """Jan. 1, 2027: a center out for the season was on the "On a run" page."""
+    def test_who_is_out(self):
+        import pandas as pd, availability as A
+        row = lambda p, t, d: {"personId": p, "franchise": t, "gameId": d + t, "day": d, "season": 2026}
+        days = ["2026-12-%02d" % d for d in (10, 12, 14, 16)]
+        df = pd.DataFrame([row(1, "A", d) for d in days] + [row(2, "A", days[0])] + [row(3, "A", d) for d in days[:3]] + [row(4, "A", d) for d in days[:2]])
+        m = A.missed(df, 2026)
+        self.assertEqual([m[p][0] for p in (1, 2, 3, 4)], [0, 3, 1, 2])
+        self.assertTrue(A.is_out(m[2], None))                                                     # three missed
+        self.assertFalse(A.is_out(m[4], ["Out", "Illness", "2026-12-16", ""]))                    # a cold
+        self.assertTrue(A.is_out(m[3], ["Out", "Torn tendon", "2026-12-15", "7-10 months"]))      # known to be long
+        self.assertTrue(A.is_out(m[1], ["Out", "Torn tendon", "2026-12-16", "2-4 weeks"]))        # hurt in his latest game
+        self.assertFalse(A.is_out(m[1], ["Out", "Sprain", "2026-12-01", "2-4 weeks"]))            # back since
+        self.assertTrue(A.is_out(None, None))
+
+
 if __name__ == "__main__":
     unittest.main()
