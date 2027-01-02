@@ -867,6 +867,13 @@
   "name": "Myron Gardner",
   "nba_id": 1642066
  },
+ "1057846535": {
+  "bdl_name": "Chucky Hepburn",
+  "first_seen": "2027-01-01",
+  "how": "name",
+  "name": "Chucky Hepburn",
+  "nba_id": 1642935
+ },
  "1057846840": {
   "bdl_name": "Chaney Johnson",
   "first_seen": "2026-10-21",
@@ -1356,6 +1363,13 @@
   "how": "name",
   "name": "Quadir Copeland",
   "nba_id": 1643595
+ },
+ "1092199635": {
+  "bdl_name": "Tarik Biberovic",
+  "first_seen": "2027-01-01",
+  "how": "name",
+  "name": "Tarik Biberović",
+  "nba_id": 1641844
  },
  "1092199652": {
   "bdl_name": "Nate Bittle",
